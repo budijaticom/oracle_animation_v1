@@ -1,0 +1,41 @@
+{
+  "name": "animation-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable 2D animation toolkit: Remotion + SVG component library",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Intro out/intro.mp4 --codec=h264 --crf=20",
+    "render:all": "node scripts/render-all.mjs",
+    "still": "remotion still src/index.ts Intro out/frame-0090.png --frame=90",
+    "svg": "svgr src/assets --out-dir src/components/brand --typescript --no-index",
+    "fonts": "node scripts/fonts.mjs",
+    "tts": "node scripts/tts.mjs",
+    "sfx": "node scripts/sfx.mjs",
+    "toon:build": "tsx scripts/toon/build.mts",
+    "toon:check": "toon validate src/toon/lab.scene.json && toon check src/toon/lab.scene.json",
+    "toon:sheet": "toon sheet src/toon/lab.scene.json -o out/toon-sheet.png",
+    "toon:video": "toon video src/toon/lab.scene.json -o out/toonlab.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anime-studio/core": "^0.7.0",
+    "@anime-studio/kit": "^0.7.0",
+    "@anime-studio/remotion": "^0.7.0",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media": "^4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@anime-studio/cli": "^0.7.0",
+    "@svgr/cli": "^8.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.6.3"
+  }
+}

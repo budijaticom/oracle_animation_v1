@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <g stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.32">
+    <!-- input layer -> hidden layer -->
+    <line x1="40" y1="70" x2="120" y2="48" />
+    <line x1="40" y1="70" x2="120" y2="96" />
+    <line x1="40" y1="70" x2="120" y2="144" />
+    <line x1="40" y1="70" x2="120" y2="192" />
+    <line x1="40" y1="120" x2="120" y2="48" />
+    <line x1="40" y1="120" x2="120" y2="96" />
+    <line x1="40" y1="120" x2="120" y2="144" />
+    <line x1="40" y1="120" x2="120" y2="192" />
+    <line x1="40" y1="170" x2="120" y2="48" />
+    <line x1="40" y1="170" x2="120" y2="96" />
+    <line x1="40" y1="170" x2="120" y2="144" />
+    <line x1="40" y1="170" x2="120" y2="192" />
+    <!-- hidden layer -> output layer -->
+    <line x1="120" y1="48" x2="200" y2="90" />
+    <line x1="120" y1="48" x2="200" y2="150" />
+    <line x1="120" y1="96" x2="200" y2="90" />
+    <line x1="120" y1="96" x2="200" y2="150" />
+    <line x1="120" y1="144" x2="200" y2="90" />
+    <line x1="120" y1="144" x2="200" y2="150" />
+    <line x1="120" y1="192" x2="200" y2="90" />
+    <line x1="120" y1="192" x2="200" y2="150" />
+  </g>
+  <g fill="currentColor">
+    <!-- input nodes -->
+    <circle cx="40" cy="70" r="13" opacity="0.55" />
+    <circle cx="40" cy="120" r="13" opacity="0.55" />
+    <circle cx="40" cy="170" r="13" opacity="0.55" />
+    <!-- hidden nodes -->
+    <circle cx="120" cy="48" r="13" opacity="0.85" />
+    <circle cx="120" cy="96" r="13" opacity="0.85" />
+    <circle cx="120" cy="144" r="13" opacity="0.85" />
+    <circle cx="120" cy="192" r="13" opacity="0.85" />
+    <!-- output nodes -->
+    <circle cx="200" cy="90" r="15" />
+    <circle cx="200" cy="150" r="15" />
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+How does AI actually learn? [pause 0.7]
+You feed it examples, with the right answers. [pause 0.5]
+It guesses. Checks. Adjusts. [pause 0.6]
+Repeat millions of times. [pause 1.0]
+Data in. Patterns out.
