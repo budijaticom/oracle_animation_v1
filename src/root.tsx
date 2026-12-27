@@ -15,6 +15,7 @@ import {ToonLab, toonCompositionMeta} from './videos/toon-lab';
 import {AiReplace} from './videos/ai-replace';
 import {Ghosts} from './videos/ghosts';
 import {AiMistake} from './videos/ai-mistake';
+import {VectorDb} from './videos/vector-db';
 
 /**
  * Sample video that exercises every primitive.
@@ -206,6 +207,15 @@ export const RemotionRoot: React.FC = () => {
         id="AiMistake"
         component={AiMistake}
         durationInFrames={2700} // 90s at 30fps
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      <Composition
+        id="VectorDb"
+        component={VectorDb}
+        durationInFrames={900} // 30s at 30fps
         fps={FPS}
         width={1080}
         height={1920}
