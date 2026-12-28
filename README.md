@@ -102,3 +102,9 @@ automatically.
 1. Copy the scene/component structure from `src/root.tsx` (or put scenes in a new file under `src/videos/`).
 2. Register the new `<Composition>` in `RemotionRoot` in `src/root.tsx`.
 3. `npm run render:all`
+
+## License
+
+Private — all rights reserved. No open-source license is granted; the
+intentionally missing LICENSE file is not an oversight (owner decision,
+2026-12-28).
