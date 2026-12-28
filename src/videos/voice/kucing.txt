@@ -1,0 +1,11 @@
+Kucing jatuh dari lantai lima. Berdiri. Jalan pulang.
+[pause 0.7]
+Dia punya refleks penerbalik: badannya berputar di udara dalam 0,03 detik.
+[pause 0.5]
+Membentang seperti payung — jatuhnya melambat.
+[pause 0.5]
+Angka sembilan? Mesir kuno menganggap kucing suci. Sembilan — tiga kali tiga — angka mistis.
+[pause 0.6]
+Bukan sembilan nyawa. Fisika — dan refleks yang bikin kita iri.
+[pause 0.5]
+Ikuti, untuk sains fenomena sehari-hari.

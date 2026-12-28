@@ -18,6 +18,8 @@ import {AiMistake} from './videos/ai-mistake';
 import {VectorDb} from './videos/vector-db';
 import {TakutGelap} from './videos/takut-gelap';
 import {DURATION_FRAMES as TakutGelapFrames} from './videos/takut-gelap-beats';
+import {KucingNyawa} from './videos/kucing-nyawa';
+import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats';
 
 /**
  * Sample video that exercises every primitive.
@@ -228,6 +230,16 @@ export const RemotionRoot: React.FC = () => {
         id="TakutGelap"
         component={TakutGelap}
         durationInFrames={TakutGelapFrames} // derived from the generated timeline
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* "Kenapa kucing punya 9 nyawa?" — kinetic poster, Bahasa Indonesia */}
+      <Composition
+        id="KucingNyawa"
+        component={KucingNyawa}
+        durationInFrames={KucingNyawaFrames} // derived from the generated timeline
         fps={FPS}
         width={1080}
         height={1920}

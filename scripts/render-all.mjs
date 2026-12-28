@@ -24,6 +24,7 @@ const FILE = {
   AiMistake: 'aimistake',
   VectorDb: 'vecdb',
   TakutGelap: 'takutgelap',
+  KucingNyawa: 'kucingnyawa',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})

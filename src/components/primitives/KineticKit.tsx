@@ -533,14 +533,17 @@ export interface KineticProps {
 interface BlockOpts {
   /** type scale multiplier (from the look). */
   scale?: number;
-  /** hard entrance — blocks are fully formed from their first frame. */
+  /** hard entrance — no spring pop; blocks cut in fully formed at their `at`. */
   instant?: boolean;
 }
+
+/** Hard-cut entrance: fully formed from `at` on, nothing before it. */
+const hardAt = (frame: number, at: number) => (frame >= at ? 1 : 0);
 
 const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = block.instant || opts?.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
+  const s = block.instant || opts?.instant ? hardAt(frame, block.at ?? 0) : springAt(frame, fps, block.at ?? 0, 13, 250);
   const size = Math.round((block.size ?? 66) * (opts?.scale ?? 1));
   const base = stamp(s, 'left center', block, frame, fps);
   const rot = block.rotate ? ` rotate(${block.rotate}deg)` : '';
@@ -594,7 +597,7 @@ const Type: React.FC<{block: Extract<BodyBlock, {kind: 'type'}>; palette: Kineti
 const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = block.instant || opts?.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
+  const s = block.instant || opts?.instant ? hardAt(frame, block.at ?? 0) : springAt(frame, fps, block.at ?? 0, 13, 250);
   return (
     <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center', block, frame, fps)}}>
       <KickerRow badge={block.badge} palette={palette}>
@@ -610,7 +613,7 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
   return (
     <div style={{display: 'flex', flexDirection: 'column', ...verbStyle(frame, fps, block)}}>
       {block.items.map((it, i) => {
-        const s = opts?.instant ? 1 : springAt(frame, fps, it.at, 13, 250);
+        const s = opts?.instant ? hardAt(frame, it.at) : springAt(frame, fps, it.at, 13, 250);
         const size = Math.round(it.size * (opts?.scale ?? 1));
         return (
           <div key={i} style={{position: 'relative', ...stamp(s, 'left center')}}>
@@ -657,7 +660,7 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: 20, marginTop: 30, ...verbStyle(frame, fps, block)}}>
       {block.rows.map((row, i) => {
-        const s = opts?.instant ? 1 : springAt(frame, fps, row.at, 13, 250);
+        const s = opts?.instant ? hardAt(frame, row.at) : springAt(frame, fps, row.at, 13, 250);
         return (
           <div
             key={i}
@@ -690,7 +693,7 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
 const Card: React.FC<{block: CardBlock; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = opts?.instant ? 1 : springAt(frame, fps, block.at, 14, 250);
+  const s = opts?.instant ? hardAt(frame, block.at) : springAt(frame, fps, block.at, 14, 250);
   const accent = block.accent;
   return (
     <div
