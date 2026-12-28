@@ -5,7 +5,8 @@ version: 4.0.551
 ---
 
 This is guidance for writing Remotion React Markup.
-If this is not relevant, load Remotion Best Practices (`remotion-best-practices` skill) instead.
+If this is not relevant, continue with the task using the repository's own
+docs (`AGENTS.md`, `SCRIPT_GUIDE.md`, README).
 
 `MUST` marks requirements, `SHOULD` recommendations, `MAY` optional actions, and `CAN` capabilities. Apply them to the requested task.
 
@@ -145,7 +146,7 @@ Use `<Marker>` from `remotion` to attach a note to a frame or range in Studio. S
 
 ## Maps
 
-See [Remotion Maps](./remotion-maps/REFERENCE.md) if wanting to include maps in the video.
+Maps are not covered by an installed skill in this repo. If a video needs static maps, animated routes and markers, geographic explainers, Mapbox, MapLibre, MapTiler, GeoJSON, or 3D geographic flyovers, the `remotion-maps` skill must be installed first.
 
 ## Text highlights and annotations
 
@@ -250,7 +251,7 @@ When needing to visualize audio (spectrum bars, waveforms, bass-reactive effects
 
 ## Maps
 
-For static maps, animated routes and markers, geographic explainers, Mapbox, MapLibre, MapTiler, GeoJSON, or 3D geographic flyovers, load [Remotion Maps](./remotion-maps/REFERENCE.md).
+For static maps, animated routes and markers, geographic explainers, Mapbox, MapLibre, MapTiler, GeoJSON, or 3D geographic flyovers, the `remotion-maps` skill is required (not installed in this repo).
 
 ## Captions
 

@@ -8,43 +8,24 @@ Remotion 4 + TypeScript + React 18 video toolkit on a 2-core headless VPS.
 Reusable SVG/React components are the core idea: author an asset once, reuse it
 in every video.
 
-## Remotion Agent Skills (installed)
+## Agent Skills (installed)
 
-This project has the official Remotion Agent Skills installed under
-`.agents/skills/` (from `remotion-dev/skills`). Before doing any video work,
-prefer using the matching skill over guessing. The most-used skills:
+Installed skills live under `.agents/skills/` — three from the official
+Remotion set (`remotion-dev/skills`) and five animeStudio skills. Before doing
+any video work, prefer the matching skill over guessing:
 
-- `/remotion-best-practices` — start here; it routes to the right sub-skill.
-- `/remotion-create` — new composition / video.
 - `/remotion-markup` — layout, typography, animation, media, timing.
 - `/remotion-render` — render a video, still, or OpenTimelineIO timeline.
-- `/remotion-elements` — import a reusable Element (lower thirds, captions,
-  charts, effects, etc.) into this project.
 - `/remotion-docs` — look up current Remotion API / package docs.
+- `/animestudio` — start here for animeStudio; routes to the four below.
+- `/animestudio-characters` — design, build and rig characters (incl. imports).
+- `/animestudio-sets` — sets, props, lighting, camera, composition.
+- `/animestudio-animation` — clips, walks, gestures, emotions, acting, timing.
+- `/animestudio-script` — script → beats → scenes → shots → dialogue.
 
-Other installed skills (`/remotion-captions`, `/remotion-interactivity`,
-`/remotion-studio`, `/remotion-multimedia`, `/remotion-maps`, `/remotion-saas`,
-`/remotion-upgrade`, `/remotion-license`) live in `.agents/skills/` — list them
-with `ls .agents/skills`. Keep skills up to date occasionally with
-`npx remotion skills update`.
-
-### Short-form viral skills (VYRAL content-skills)
-
-These are MIT agent skills (from `vyralcontent/content-skills`) for writing
-high-retention short-form video (TikTok, Reels, Shorts). Use them when *writing
-the script and on-screen copy* of a video, not when building components:
-
-- `viral-short-form` — hook → escalation → payoff → CTA script structure over
-  any format.
-- `viral-hooks` — the opening 1–3 seconds: three-layer hook (visual + verbal +
-  on-screen text), archetypes, anti-patterns.
-- `viral-captions-and-ctas` — captions, on-screen text, hashtags, CTAs,
-  pinned comments; avoids engagement-bait.
-- `viral-tiktok-content` — TikTok-specific script/hook/trend shaping.
-- `viral-short-form-ideas` — idea generation (pillars, mining, repurposing).
-
-Do not copy their content verbatim — use them to *structure* original copy.
-They improve the odds; they do not guarantee virality.
+The full caption/studio/maps/saas/license/viral skill sets were removed
+deliberately (2026-12-28) — do not reinstall them, and do not run
+`npx remotion skills update`, which would restore them.
 
 ## Layout
 
@@ -163,59 +144,9 @@ designing a video, choose a point of view — do not inherit defaults.
 - [ ] Does the copy sound spoken, not like a slogan?
 - [ ] Is there a moment that is deliberately still?
 
-## Short-form story & pacing rules
+## Script & story
 
-Retention — not beauty — decides whether a short gets distributed. The story
-beats below are distilled from viral short-form practice (see the `viral-*`
-skills above; pacing thresholds originate from the `anima` animation-director
-skill). Apply them to every explainer/story video, on top of the anti-slop
-rules:
-
-1. **Hook lands within the first 2 seconds.** One concrete claim, question, or
-   wrong assumption — not a logo, not a cold open of a slow title animation.
-   The first frame should already show motion and a readable hook.
-2. **A visual beat every 2–4 seconds.** One idea per beat; if a shot holds
-   longer than ~4s, something on screen must still be moving with intent.
-3. **Escalation, not listing.** Each beat raises the stakes or the specificity
-   (curiosity → tension → payoff), instead of repeating "step 1, step 2, step
-   3" with equal weight.
-4. **Payoff before the end.** Deliver the promised answer at ~70–85% of the
-   runtime; use the last beat for the loop/CTA, not new information.
-5. **Loop back where possible.** End on a frame that flows into the first
-   frame; loops are rewatched, and rewatch drives distribution.
-6. **Write to a speaking pace of ~2.5–2.8 words/second** if there is narration;
-   captions and voice must agree on word timings.
-7. **Caption everything** (many watch muted): word-synced captions in the safe
-   area, one line at a time, emphasising the word being said.
-8. **One CTA, earned.** Ask for the follow/save only after the payoff; avoid
-   "Follow for more" clichés — say why following gives more of *this specific*
-   thing.
-9. **Answer the hook's promise.** Never bait-and-switch; the payoff must be
-   what the hook promised, or viewers bounce and the algorithm learns.
-
-### Story-first workflow for a new video
-
-1. Write the script first (`viral-short-form` + `viral-hooks` skills): hook,
-   3–6 beats, payoff, loop/CTA — in plain text with word timings.
-2. Read it aloud against the runtime; cut until it fits the format (15s ≈
-   35–40 spoken words).
-3. Only then design scenes: one concrete visual per beat, composed per the
-   anti-slop rules.
-4. Render 3+ stills (start/middle/payoff), run the pre-render checklist and
-   this pacing list, then render the full video.
-
-## Reusing published Remotion Elements
-
-For standard overlays, captions, charts, and effects, prefer pulling a published
-Remotion Element instead of hand-building it (the `/remotion-elements` skill
-covers the flow):
-
-```bash
-npx remotion elements use https://www.remotion.dev/elements/overlays/name-lower-third/ --composition <id> --yes
-```
-
-The Element's source is copied into this project and installed as a dependency;
-treat it like any other local component, then customize it in place.
+Before any new video, follow `SCRIPT_GUIDE.md`.
 
 ## Audio pipeline (TTS + SFX + captions)
 
@@ -224,7 +155,7 @@ Videos should be voiced and captioned, not silent. The pipeline:
 1. **Write the voice script** next to the video: `src/videos/voice/<name>.txt`.
    - `[pause N]` inserts N s of silence (align lines to scene cuts).
    - `[voice <edge-voice>]…[/voice]` speaks a span with a different voice.
-   - Keep it to ~2.5–2.8 spoken words/sec (see the pacing rules above).
+   - Keep it to ~2.5–2.8 spoken words/sec (see `SCRIPT_GUIDE.md`).
 2. **Voice it**: `npm run tts -- --name howml --file src/videos/voice/how-ml.txt --voice en-US-AndrewNeural --gap 0.5`
    → `public/narration/<name>/narration.mp3` + `narration.json` (per-word
    timings: `{w, t0, t1}`). Requires `python3`, `edge-tts`, `ffmpeg`, `ffprobe`
