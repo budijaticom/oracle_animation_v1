@@ -15,6 +15,7 @@ import {execSync} from 'node:child_process';
 // Reset 2026-12-28: earlier videos were removed from the tip (git history
 // keeps their sources and filenames).
 const FILE = {
+  BintangLaut: 'bintanglaut',
   KucingNyawa: 'kucingnyawa',
   KucingPutar: 'kucingputar',
 };

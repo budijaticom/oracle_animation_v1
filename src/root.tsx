@@ -4,6 +4,7 @@ import {FPS} from './theme';
 import {KucingPutar, PUTAR_FRAMES} from './videos/kucing-putar';
 import {KucingNyawa} from './videos/kucing-nyawa';
 import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats';
+import {BintangLaut, BINTANG_FRAMES} from './videos/bintang-laut';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -19,6 +20,14 @@ export const RemotionRoot: React.FC = () => {
       id="KucingPutar"
       component={KucingPutar}
       durationInFrames={PUTAR_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BintangLaut"
+      component={BintangLaut}
+      durationInFrames={BINTANG_FRAMES}
       fps={FPS}
       width={1080}
       height={1920}
