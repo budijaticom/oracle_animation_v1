@@ -11,7 +11,7 @@ in every video.
 ## Agent Skills (installed)
 
 Installed skills live under `.agents/skills/` — three from the official
-Remotion set (`remotion-dev/skills`) and five animeStudio skills. Before doing
+Remotion set (`remotion-dev/skills`), plus `video-director`. Before doing
 any video work, prefer the matching skill over guessing:
 
 - `/video-director` — start here for any new video: brief → facts → picture
@@ -19,15 +19,12 @@ any video work, prefer the matching skill over guessing:
 - `/remotion-markup` — layout, typography, animation, media, timing.
 - `/remotion-render` — render a video, still, or OpenTimelineIO timeline.
 - `/remotion-docs` — look up current Remotion API / package docs.
-- `/animestudio` — start here for animeStudio; routes to the four below.
-- `/animestudio-characters` — design, build and rig characters (incl. imports).
-- `/animestudio-sets` — sets, props, lighting, camera, composition.
-- `/animestudio-animation` — clips, walks, gestures, emotions, acting, timing.
-- `/animestudio-script` — script → beats → scenes → shots → dialogue.
 
-The full caption/studio/maps/saas/license/viral skill sets were removed
-deliberately (2026-12-28) — do not reinstall them, and do not run
-`npx remotion skills update`, which would restore them.
+The full caption/studio/maps/saas/license/viral skill sets, and the five
+`animestudio` skills, were removed deliberately (2026-12-28) — do not
+reinstall them, and do not run `npx remotion skills update`, which would
+restore them. (The animeKit how-to they carried is documented in the
+"animeStudio" section below if a character rig is ever commissioned.)
 
 ## Layout
 
@@ -216,8 +213,8 @@ styles (SVG/typography primitives).
 ### Character styles (animeStudio kit)
 
 > **Not installed right now:** the 2026-12-28 repo reset removed the
-> `@anime-studio/*` packages and the trial scene. The five `animestudio`
-> agent skills under `.agents/skills/` carry the full how-to; reinstall
+> `@anime-studio/*` packages, the trial scene and the five `animestudio`
+> agent skills that carried the how-to. Reinstall
 > `@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`) when a character
 > video is commissioned. The table below documents what the kit offers
 > once reinstalled.
@@ -311,11 +308,10 @@ lip sync. It complements the Remotion toolkit — use it when a video needs an
 acting character, not just typography and diagrams.
 
 **Removed in the 2026-12-28 reset:** the `@anime-studio/*` packages, the
-`src/toon/` trial scene, `src/videos/toon-lab.tsx` and the `toon:*` npm
-scripts. The five `animestudio` agent skills (`.agents/skills/animestudio*`)
-carry the full workflow — rig building, sets, animation, scripts — for when a
-character video is next. To bring the toolchain back: reinstall
-`@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`), follow the skills, and
+`src/toon/` trial scene, `src/videos/toon-lab.tsx`, the `toon:*` npm
+scripts and the five `animestudio` agent skills (which carried the full
+workflow — rig building, sets, animation, scripts). To bring the toolchain
+back: reinstall `@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`), and
 re-add the npm scripts you need. The removed trial scene and rig live in git
 history (`git log --all -- src/toon`) as a working reference.
 

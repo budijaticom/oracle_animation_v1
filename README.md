@@ -55,9 +55,10 @@ scripts/render-all.mjs          # Batch render every composition
 | `npm run sfx` | Synthesise the tonal SFX library into `public/sfx/` |
 | `npm run typecheck` | tsc --noEmit |
 
-Note: animeStudio (character animation) was removed in the 2026-12-28 reset —
-the five `animestudio` agent skills under `.agents/skills/` document how to
-rebuild it when a character video is next (reinstall `@anime-studio/*` then).
+Note: animeStudio (character animation) was removed in the 2026-12-28 reset — its
+packages and the five `animestudio` agent skills are gone. Reinstall
+`@anime-studio/*` and follow the "animeStudio" section of `AGENTS.md` when a
+character video is next.
 
 ## Performance notes (this VPS: 2 cores, no GPU)
 

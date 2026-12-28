@@ -5,7 +5,7 @@ description: Use first for any new video request. Takes a topic or prompt to a c
 
 # Video director
 
-This skill owns the order of work. The remotion and animestudio skills cover how to build.
+This skill owns the order of work. The remotion skills cover how to build.
 
 ## 1. Brief (ask once, only what changes the result)
 Write four lines: audience, the one thing they should remember, runtime, look.
