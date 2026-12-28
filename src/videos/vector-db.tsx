@@ -12,7 +12,7 @@ const narration = narrationJson as Narration;
  *
  * Pure-data build on the KineticKit: beats + SFX live in `vector-db-beats`,
  * `Kinetic` renders them. No hand-written scene components.
- * Look: full-bleed poster — huge centred type, no header (concept payoff).
+ * Look: full-bleed poster — centred type, no header (concept payoff).
  */
 export const VectorDb: React.FC = () => {
   return (

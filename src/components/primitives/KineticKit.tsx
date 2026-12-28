@@ -83,7 +83,9 @@ export interface KineticLook {
   grid: {padTop: number; padSide: number; padBottom: number; justify: string; align: 'left' | 'center'};
   /** header/chrome style. */
   header: KineticHeader;
-  /** multiplier on head/lines font sizes (kicker/labels stay small for hierarchy). */
+  /** multiplier on head font sizes. DANGER: beat heads are authored to fit
+   *  the grid width — presets stay at 1.0; only raise this for beats that
+   *  were authored (or verified) with headroom at a wider grid. */
   typeScale: number;
   /** 'pop' = spring pop-in per block; 'hard' = blocks cut in fully formed. */
   entrance: KineticEntrance;
@@ -105,25 +107,26 @@ export const reportLook = (palette: KineticPalette): KineticLook => ({
   background: 'dots',
 });
 
-/** Full-bleed poster: huge centred type, no header, hard cuts, clean paper. */
+/** Full-bleed poster: centred type, no header, hard cuts, clean paper.
+ *  typeScale stays 1.0 — poster heads are authored-to-fit lines. */
 export const posterLook = (palette: KineticPalette): KineticLook => ({
   name: 'full-bleed poster',
   palette,
   grid: {padTop: 200, padSide: 56, padBottom: 440, justify: 'center', align: 'center'},
   header: 'none',
-  typeScale: 1.45,
+  typeScale: 1,
   entrance: 'hard',
   caption: {bottom: 300, textSize: 66},
   background: 'plain',
 });
 
-/** Object-on-desk collage: tab header, roomier grid, slight type bump. */
+/** Object-on-desk collage: tab header, roomier grid. */
 export const deskLook = (palette: KineticPalette): KineticLook => ({
   name: 'object-on-desk collage',
   palette,
   grid: {padTop: 250, padSide: 96, padBottom: 460, justify: 'center', align: 'left'},
   header: 'tab',
-  typeScale: 1.12,
+  typeScale: 1,
   entrance: 'pop',
   caption: {bottom: 360, textSize: 60},
   background: 'plain',
