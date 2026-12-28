@@ -61,3 +61,4 @@ Append to `VIDEO_LOG.md`. Add one line below for each mistake worth not repeatin
 - KucingNyawa: the last payoff line showed for about 1 s because the end card was marked
   `silent` although the voice still spoke it. Spoken lines need a spoken beat.
 - KucingNyawa: a video about a falling cat had no cat. Plan pictures before type.
+- When a video feels flat, fix the script and the picture plan first; timing fixes alone change nothing a viewer notices.

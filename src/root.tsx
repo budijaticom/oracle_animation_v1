@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {FPS} from './theme';
+import {KucingPutar, PUTAR_FRAMES} from './videos/kucing-putar';
 import {KucingNyawa} from './videos/kucing-nyawa';
 import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats';
 
@@ -13,6 +14,15 @@ import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats'
  */
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+    <Composition
+      id="KucingPutar"
+      component={KucingPutar}
+      durationInFrames={PUTAR_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="KucingNyawa"
       component={KucingNyawa}
@@ -22,5 +32,6 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
       defaultProps={{}}
     />
+    </>
   );
 };
