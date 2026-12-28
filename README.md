@@ -69,16 +69,20 @@ scripts/toon/build.mts          # Build + validate animeStudio character & scene
 
 ## Fonts
 
-Inter is loaded once for the whole project through `@remotion/google-fonts`
-(`src/lib/fonts.ts`), and exposed via `theme.fonts.sans` so every component
-(and future video) picks it up automatically.
+Inter is bundled locally via `@fontsource/inter` and imported once for the
+whole project in `src/lib/fonts.ts` (weights 400/500/700/800/900), exposed via
+`theme.fonts.sans` so every component (and future video) picks it up
+automatically.
 
-- To change weights/subsets, edit `src/lib/fonts.ts` — never load fonts in
-  individual videos.
+- To change weights, edit the `@fontsource/inter` imports in `src/lib/fonts.ts`
+  — never load fonts in individual videos. Captions use weight 900; keep that
+  import present.
 - `npm run fonts` prints the current font config and where to edit it.
-- Google Fonts are fetched at render time, so renders need network access.
-  The CSS stack falls back to Helvetica Neue / Segoe UI / DejaVu Sans if a
-  glyph is missing.
+- No network is needed at render time — Inter ships in `node_modules`. The CSS
+  stack falls back to Helvetica Neue / Segoe UI / DejaVu Sans if a glyph is
+  missing.
+- Mono labels use DejaVu Sans Mono (system font; check `fc-list -q "DejaVu
+  Sans Mono"` on a new machine).
 
 ## Adding a new video
 

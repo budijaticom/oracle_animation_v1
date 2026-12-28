@@ -22,6 +22,7 @@
     "@anime-studio/core": "^0.7.0",
     "@anime-studio/kit": "^0.7.0",
     "@anime-studio/remotion": "^0.7.0",
+    "@fontsource/inter": "^6.0.1",
     "@remotion/cli": "4.0.551",
     "@remotion/google-fonts": "4.0.551",
     "@remotion/media": "^4.0.551",

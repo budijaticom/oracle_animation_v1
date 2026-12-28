@@ -60,7 +60,8 @@ They improve the odds; they do not guarantee virality.
 - `src/assets/` — Raw source assets (SVGs, images, fonts) that agents should
   **save to when creating new assets**.
 - `src/theme.ts` — Single source of truth for colors, fonts, sizes.
-- `src/lib/fonts.ts` — Loads Inter via `@remotion/google-fonts` once for all videos.
+- `src/lib/fonts.ts` — Loads Inter (bundled `@fontsource/inter`, weights
+  400–900, works offline) once for all videos.
 - `src/lib/kinetic-gen.ts` — `generateVideo()`: turns narration word-timings +
   content-only beat specs into a fully-timed `Beat[]` + SFX cues. The fast
   authoring path — blocks voice-lock to the narration with `say: "phrase"`;
@@ -463,9 +464,10 @@ renders. Policy:
   avoiding time-based or side-effect-driven motion.
 - Prefer existing primitives (`FadeSlide`, `Scene`, `SVGFrame`) over custom
   wrapper components.
-- **Fonts**: Inter is the project font, loaded once in `src/lib/fonts.ts` and
-  exposed as `theme.fonts.sans`. Use `theme.fonts.sans` in components instead
-  of hardcoding font stacks. Change weights/subsets in `src/lib/fonts.ts` only.
+- **Fonts**: Inter is the project font, loaded once in `src/lib/fonts.ts`
+  (bundled `@fontsource/inter`, works offline) and exposed as
+  `theme.fonts.sans`. Use `theme.fonts.sans` in components instead of
+  hardcoding font stacks. Change weights in `src/lib/fonts.ts` only.
 
 ## What not to do
 

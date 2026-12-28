@@ -5,8 +5,8 @@ export const VIDEO_WIDTH = 1920;
 export const VIDEO_HEIGHT = 1080;
 export const FPS = 30;
 
-// Inter is loaded via @remotion/google-fonts in src/lib/fonts.ts (works on a
-// headless VPS, no system fonts required). The stack below is the fallback.
+// Inter is bundled via @fontsource/inter in src/lib/fonts.ts (works offline —
+// no Google Fonts fetch at render time). The stack below is the fallback.
 import {FONT_FAMILY} from './lib/fonts';
 
 const SANS = `${FONT_FAMILY}, 'Helvetica Neue', 'Segoe UI', 'DejaVu Sans', sans-serif`;
