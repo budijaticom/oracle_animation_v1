@@ -33,7 +33,7 @@ const T = {
   done: at('Selesai'),
   care: at('Tapi kucing'),
   guess: at('Sekarang tebak'),
-  asked: at('muter?'),
+  asked: at('masih bisa muter?'),
   answer: at('Bisa. Yang'),
   ask: at('Tadi'),
 };
