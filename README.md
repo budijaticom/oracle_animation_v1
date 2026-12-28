@@ -50,7 +50,7 @@ scripts/toon/build.mts          # Build + validate animeStudio character & scene
 | `npm run studio` | Interactive preview at localhost:3000 (heavy; use on laptop, not VPS) |
 | `npm run render` | Renders the `Intro` composition to `out/intro.mp4` |
 | `npm run render:all` | Renders every registered `<Composition>` |
-| `npm run still` | Grabs a single PNG frame — fastest way to check motion |
+| `npm run still` | Grabs a single PNG frame — fastest way to check motion. Usage: `npm run still -- <CompositionId> out/check.png --frame=200` |
 | `npm run svg` | `src/assets/*.svg` → typed React components in `src/components/brand/` |
 | `npm run fonts` | Print the current font config (edit `src/lib/fonts.ts`) |
 | `npm run toon:build` | Generate + validate animeStudio character/scene JSON |
@@ -64,7 +64,7 @@ scripts/toon/build.mts          # Build + validate animeStudio character & scene
 - `remotion.config.ts` already sets: `concurrency=2`, `swangle` software WebGL, jpeg frame images.
 - Render at **1920x1080 / 30fps** (defaults here). 4K will be slow.
 - Avoid heavy CSS `filter: blur()`; prefer box-shadows and opacity.
-- Check motion with `npm run still --frame=90` instead of full renders while iterating.
+- Check motion with `npm run still -- <CompositionId> out/check.png --frame=200` instead of full renders while iterating.
 - H.264 CRF 20 is a good quality/size balance; raise CRF for faster, smaller previews.
 
 ## Fonts

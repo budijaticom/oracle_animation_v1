@@ -7,7 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Intro out/intro.mp4 --codec=h264 --crf=20",
     "render:all": "node scripts/render-all.mjs",
-    "still": "remotion still src/index.ts Intro out/frame-0090.png --frame=90",
+    "still": "remotion still src/index.ts",
     "svg": "svgr src/assets --out-dir src/components/brand --typescript --no-index",
     "fonts": "node scripts/fonts.mjs",
     "tts": "node scripts/tts.mjs",

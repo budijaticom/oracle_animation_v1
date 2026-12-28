@@ -426,7 +426,8 @@ Gotchas:
 ## Rendering
 
 - Use `npm run render` for the `Intro` demo, `npm run render:all` for every
-  composition, or `npm run still --frame=N` for quick single-frame checks.
+  composition, or `npm run still -- <CompositionId> out/check.png --frame=N`
+  for quick single-frame checks.
 - `remotion.config.ts` already sets VPS-friendly options (`concurrency=2`,
   `swangle`, jpeg frames). Do not raise concurrency beyond the CPU core count
   unless the VPS changes.
