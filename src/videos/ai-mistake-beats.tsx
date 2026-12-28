@@ -272,7 +272,7 @@ export const beats: Beat[] = [
     body: [
       {kind: 'head', text: 'Average speed = distance ÷ time', at: 0, size: 58},
       {kind: 'card', at: 30, head: ['THE MATH, BY HAND:', ''], big: {value: '60 ÷ 1.5'}, foot: 'the check: 40 × 1.5 = 60 ✓'},
-      {kind: 'head', text: '90 × 1.5 = 135 km. Not 60.', at: 140, size: 56, accent: true},
+      {kind: 'head', text: '90 × 1.5 = 135 km. Not 60.', at: 140, size: 56, accent: true, mt: 36},
     ],
   },
   {
