@@ -16,6 +16,8 @@ import {AiReplace} from './videos/ai-replace';
 import {Ghosts} from './videos/ghosts';
 import {AiMistake} from './videos/ai-mistake';
 import {VectorDb} from './videos/vector-db';
+import {TakutGelap} from './videos/takut-gelap';
+import {DURATION_FRAMES as TakutGelapFrames} from './videos/takut-gelap-beats';
 
 /**
  * Sample video that exercises every primitive.
@@ -216,6 +218,16 @@ export const RemotionRoot: React.FC = () => {
         id="VectorDb"
         component={VectorDb}
         durationInFrames={900} // 30s at 30fps
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* "Kenapa kita takut gelap?" — kinetic, night print, Bahasa Indonesia */}
+      <Composition
+        id="TakutGelap"
+        component={TakutGelap}
+        durationInFrames={TakutGelapFrames} // derived from the generated timeline
         fps={FPS}
         width={1080}
         height={1920}

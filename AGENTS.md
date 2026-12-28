@@ -52,13 +52,22 @@ They improve the odds; they do not guarantee virality.
   compositions here.
 - `src/root.tsx` — Registers all `<Composition>` entries (one per video).
 - `src/components/primitives/` — Generic building blocks (`Scene`, `FadeSlide`,
-  `Backdrop`, `Caption`, `Card`, `SVGFrame`).
+  `Backdrop`, `Caption`, `Card`, `SVGFrame`, `KaraokeCaption`, `KineticKit`).
+  `KineticKit.tsx` is the risograph kinetic-typography renderer: a video is a
+  declarative `Beat[]` + palette, not hand-written scenes.
 - `src/components/brand/` — Reusable brand assets (generated via `npm run svg`
   or hand-written typed components).
 - `src/assets/` — Raw source assets (SVGs, images, fonts) that agents should
   **save to when creating new assets**.
 - `src/theme.ts` — Single source of truth for colors, fonts, sizes.
 - `src/lib/fonts.ts` — Loads Inter via `@remotion/google-fonts` once for all videos.
+- `src/lib/kinetic-gen.ts` — `generateVideo()`: turns narration word-timings +
+  content-only beat specs into a fully-timed `Beat[]` + SFX cues. The fast
+  authoring path — blocks voice-lock to the narration with `say: "phrase"`;
+  no hand-timed frames. See `src/videos/vector-db-beats.tsx`.
+- `src/audio/` — `SfxCue.tsx` (one-shot effects) + `types.ts` (narration types).
+- `src/videos/` — One file per video (`*-beats.tsx` = data-driven beat specs);
+  `voice/<name>.txt` are the TTS scripts.
 - `scripts/render-all.mjs` — Renders every registered `<Composition>` to `out/`.
 - `scripts/fonts.mjs` — `npm run fonts`: prints active font config / where to edit.
 - `scripts/toon/build.mts` — `npm run toon:build`: generates animeStudio assets
@@ -66,7 +75,9 @@ They improve the odds; they do not guarantee virality.
 - `src/toon/` — animeStudio documents (character rig + scene). `src/videos/toon-lab.tsx`
   renders `lab.scene.json` via `ToonComposition` (composition id `ToonLab`).
 - `.agents/skills/` — Installed Remotion + animeStudio Agent Skills (see above).
-- `out/` — Rendered output (gitignored). Do not commit large renders.
+- `out/` — Rendered output. Final `.mp4` renders are tracked via Git LFS (see
+  "Render delivery" under Rendering); PNGs and other intermediates are
+  gitignored — never commit them.
 - `VIDEO_LOG.md` — production log, one row per finished video (date, style,
   video duration, size, total wall-clock creation time). Append after every
   render so the time estimates in "Visual styles & style selection" stay
@@ -242,10 +253,14 @@ SFX must be **clean, short, tonal events** — never noise beds. A viewer report
 "background static / unclear noise" most often because a `random()`/noise
 generator ended up in the mix, not because of real music:
 
-- **Noise generators are banned in SFX**: no `random()`, no `anoisesrc`, no
-  white/pink/brown-noise beds, no noise-based "riser", "whoosh", "wind", or
-  "tick" loops. Build sounds from sine partials / filtered tonal sweeps and a
-  fast envelope instead (`aevalsrc` with `sin(2*PI*...)`).
+- **Noise beds are banned in SFX**: no `random()`, no white/pink/brown-noise
+  beds, no noise-based "riser", "wind", or "tick" loops. Sustained sounds must
+  be built from sine partials / filtered tonal sweeps and a fast envelope
+  (`aevalsrc` with `sin(2*PI*...)`).
+  *Exception*: short (≤0.5 s) band-limited, enveloped noise **transients** are
+  allowed — the `whoosh` is pink noise through `bandpass=f=1400` with a sine
+  envelope and reads as a swish, not a hiss. Check the spectrogram: a clean
+  transient is a narrow band; a bed is broad-band haze across all frequencies.
 - **Keep every SFX ≤ ~0.5 s** (a riser may stretch to ~0.9 s). Long sustained
   cues overlap scene cuts and read as a hiss bed. `SfxCue` plays 90 frames by
   default, so author the WAV short; the file's length ends the sound.
@@ -287,7 +302,7 @@ styles (SVG/typography primitives).
 
 | Style | Tools | Est. time* | Best for |
 |---|---|---|---|
-| **Kinetic typography / diagram** | `Scene`, `FadeSlide`, `Caption`, `SVGFrame`, `KaraokeCaption` (see `HowMLWorks`) | ~15–30 min | tech, finance, process and data explainers; no recurring actor |
+| **Kinetic typography / diagram** | `KineticKit` + `kinetic-gen` (data-only beats, voice-locked; see `vector-db-beats.tsx`) | ~7–30 min | tech, finance, process and data explainers; no recurring actor |
 | **Whiteboard / hand-drawn** | Remotion SVG + grain/rough textures, or imported SVG art (`importSvg`) — **no built-in kit style** | ~30–60 min setup | teaching, sketch explainers, whiteboard lessons |
 | **Stick figure** | Hand-built SVG / `.toon.json` rig — **not a kit style** | ~30–60 min setup | fast physics/demo explainers |
 
@@ -417,6 +432,27 @@ Gotchas:
   unless the VPS changes.
 - Default output is 1920×1080 @ 30fps. Only change resolution/fps in a
   composition when there is a clear reason.
+
+### Render delivery (getting videos off the VPS)
+
+The VPS has no GUI; GitHub (`git pull`) is the delivery channel for finished
+renders. Policy:
+
+- **Final `.mp4` renders are tracked with Git LFS** so `git pull` brings the
+  videos. Stills, contact sheets and intermediates (`out/*.png`) stay
+  gitignored — they are bulk without being deliverables.
+- One-time setup (if a clone lacks it):
+  `sudo apt install git-lfs && git lfs install && git lfs track "*.mp4"`,
+  then commit the resulting `.gitattributes`.
+- GitHub LFS free quota is ~1 GB storage + ~1 GB bandwidth/month; at ~2–10 MB
+  per video that is fine for one reviewer. If it ever binds, switch to
+  GitHub Release assets (2 GB/file, no LFS quota) instead of growing LFS.
+- Quick one-off pulls without git: `scp <host>:<repo>/out/<video>.mp4 .`
+  For a browser download, run `python3 -m http.server 8000` inside `out/` and
+  tunnel: `ssh -L 8000:localhost:8000 <host>`, then open
+  `http://localhost:8000`.
+- Note: blobs already committed before LFS stay in git history; LFS affects
+  new commits only.
 
 ## Code style
 

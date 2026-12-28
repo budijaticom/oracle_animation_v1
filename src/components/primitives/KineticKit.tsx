@@ -47,6 +47,9 @@ export interface KineticPalette {
   sans: string;
   /** seconds → composition frame (default fps 30). */
   S?: (seconds: number) => number;
+  /** dot-grid colour override — default is dark ink dots for light paper.
+   *  Night palettes pass a faint light tone so the grid reads as stars. */
+  dots?: string;
 }
 
 /** Default = the risograph / 1970s-report look. */
@@ -67,16 +70,73 @@ export const springAt = (frame: number, fps: number, at: number, damping = 14, s
   return spring({frame: frame - at, fps, config: {damping, stiffness, mass: 0.7}});
 };
 
-/** Hard pop-in: no fade, quick rise + settle. 0 before `at`. */
-export const stamp = (s: number, origin = 'left center'): React.CSSProperties => ({
-  opacity: s > 0 ? 1 : 0,
-  transform: `translateY(${interpolate(s, [0, 1], [40, 0])}px) scale(${interpolate(
-    s,
-    [0, 1],
-    [1.06, 1],
-  )})`,
-  transformOrigin: origin,
-});
+/* --------------------------------- Verbs ----------------------------------- */
+/* Motion AFTER the entrance settles, so a beat never goes fully static:
+   - pulseAt: one scale punch (fast attack, spring back) — e.g. exactly when the
+     emphasised word is spoken.
+   - shakeAt: quick decaying horizontal shake — a hit/exclamation.
+   - drift:   slow continuous translate [dx, dy] px per second — keeps long
+     holds alive (end cards, waiting beats).                                  */
+
+export interface Verb {
+  /** local frame for a scale punch. */
+  pulseAt?: number;
+  /** local frame for a quick decaying shake. */
+  shakeAt?: number;
+  /** local frame for a decaying rotate oscillation (alarm-ring wobble). */
+  wobbleAt?: number;
+  /** slow continuous drift [dx, dy] px per second. */
+  drift?: [number, number];
+}
+
+/** Offset (px), extra scale and extra rotation contributed by the verbs at `frame`. */
+export const verbOffset = (frame: number, fps: number, v?: Verb): {x: number; y: number; scale: number; rot: number} => {
+  let x = 0;
+  let y = 0;
+  let scale = 1;
+  let rot = 0;
+  if (!v) return {x, y, scale, rot};
+  if (v.drift) {
+    const t = frame / fps;
+    x += v.drift[0] * t;
+    y += v.drift[1] * t;
+  }
+  if (v.shakeAt !== undefined && frame >= v.shakeAt) {
+    const t = frame - v.shakeAt;
+    const decay = Math.max(0, 1 - t / 9);
+    x += Math.sin(t * 2.7) * 9 * decay;
+  }
+  if (v.wobbleAt !== undefined && frame >= v.wobbleAt) {
+    const t = frame - v.wobbleAt;
+    const decay = Math.max(0, 1 - t / 16);
+    rot += Math.sin(t * 1.9) * 2.4 * decay;
+  }
+  if (v.pulseAt !== undefined && frame >= v.pulseAt) {
+    const t = frame - v.pulseAt;
+    const punch = t < 3 ? t / 3 : Math.max(0, 1 - (t - 3) / 10);
+    scale = 1 + 0.12 * punch;
+  }
+  return {x, y, scale, rot};
+};
+
+/** Verb-only CSS (for containers that have no entrance animation). */
+export const verbStyle = (frame: number, fps: number, v?: Verb): React.CSSProperties => {
+  const {x, y, scale, rot} = verbOffset(frame, fps, v);
+  if (x === 0 && y === 0 && scale === 1 && rot === 0) return {};
+  return {transform: `translate(${x}px, ${y}px) scale(${scale}) rotate(${rot}deg)`};
+};
+
+/** Hard pop-in: no fade, quick rise + settle. 0 before `at`. Composes with verbs. */
+export const stamp = (s: number, origin = 'left center', v?: Verb, frame = 0, fps = 30): React.CSSProperties => {
+  const {x, y, scale: vs, rot} = verbOffset(frame, fps, v);
+  const enterY = interpolate(s, [0, 1], [40, 0]);
+  const enterScale = interpolate(s, [0, 1], [1.06, 1]) * vs;
+  return {
+    opacity: s > 0 ? 1 : 0,
+    transform: `translateY(${enterY}px) translate(${x}px, ${y}px) scale(${enterScale}) rotate(${rot}deg)`,
+    transformOrigin: origin,
+  };
+};
 
 /* ------------------------------- Backgrounds -------------------------------- */
 
@@ -92,7 +152,7 @@ export const PaperStage: React.FC<{palette: KineticPalette}> = ({palette}) => {
     <AbsoluteFill style={{backgroundColor: palette.paper}}>
       <AbsoluteFill
         style={{
-          backgroundImage: 'radial-gradient(rgba(26,23,18,0.09) 1.3px, transparent 1.4px)',
+          backgroundImage: `radial-gradient(${palette.dots ?? 'rgba(26,23,18,0.09)'} 1.3px, transparent 1.4px)`,
           backgroundSize: '11px 11px',
           opacity: 0.5,
         }}
@@ -248,7 +308,7 @@ export interface RowItem {
   at: number;
 }
 
-export interface CardBlock {
+export interface CardBlock extends Verb {
   kind: 'card';
   at: number;
   accent?: boolean;
@@ -261,7 +321,7 @@ export interface CardBlock {
   footColor?: 'ink' | 'accent';
 }
 
-export interface StampBlock {
+export interface StampBlock extends Verb {
   kind: 'stamp';
   at: number;
   text: string;
@@ -278,13 +338,37 @@ export interface StampBlock {
 }
 
 export type BodyBlock =
-  | {kind: 'head'; text: string; at?: number; size?: number; accent?: boolean; mt?: number}
-  | {kind: 'kicker'; text: string; badge?: string; at?: number; mb?: number}
-  | {kind: 'lines'; items: LineItem[]}
-  | {kind: 'rows'; rows: RowItem[]; noColor?: boolean}
+  | ({kind: 'head'; text: string; at?: number; size?: number; accent?: boolean; mt?: number;
+      /** slight decorative rotation (deg). */
+      rotate?: number;
+      /** hollow outline text (transparent fill, accent stroke). */
+      hollow?: boolean;
+      /** amber sticker: accent background block behind the text. */
+      bg?: boolean} & Verb)
+  | ({kind: 'kicker'; text: string; badge?: string; at?: number; mb?: number} & Verb)
+  | ({kind: 'lines'; items: LineItem[]} & Verb)
+  | ({kind: 'rows'; rows: RowItem[]; noColor?: boolean} & Verb)
+  | ({kind: 'type'; text: string; at?: number; size?: number; accent?: boolean;
+      /** characters per second for the typewriter reveal (default 15). */
+      cps?: number} & Verb)
   | CardBlock
   | StampBlock
-  | {kind: 'custom'; render: React.ReactNode};
+  | ({kind: 'custom'; render: React.ReactNode; /** hidden until this local frame (set by `say`/`at` pins). */ at?: number} & Verb);
+
+/** Beat-level composition presets — vary the layout so not every beat is the
+ *  same centred left column.
+ *  - `column` (default): the classic left-aligned column, vertically centred.
+ *  - `top`:    content hugs the top, right under the chrome rule.
+ *  - `bottom`: content sits low, above the captions.
+ *  - `bleed`:  full-width, tighter padding — for payoff / end-card punches.  */
+export type KineticLayout = 'column' | 'top' | 'bottom' | 'bleed';
+
+export const KINETIC_LAYOUTS: Record<KineticLayout, {padTop: number; padSide: number; padBottom: number; justify: string}> = {
+  column: {padTop: 188, padSide: 76, padBottom: 420, justify: 'center'},
+  top: {padTop: 236, padSide: 76, padBottom: 420, justify: 'flex-start'},
+  bottom: {padTop: 188, padSide: 76, padBottom: 560, justify: 'flex-end'},
+  bleed: {padTop: 150, padSide: 44, padBottom: 390, justify: 'center'},
+};
 
 export interface Beat {
   /** seconds the beat starts (composition-relative). */
@@ -297,6 +381,10 @@ export interface Beat {
   no?: string;
   /** the on-screen body layout, top to bottom. */
   body: BodyBlock[];
+  /** composition preset (default `column`). */
+  layout?: KineticLayout;
+  /** set false to hide the chrome rule (label + page number) for this beat. */
+  chrome?: boolean;
 }
 
 export interface KineticSfx {
@@ -328,9 +416,51 @@ const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: Kineti
   const {fps} = useVideoConfig();
   const s = springAt(frame, fps, block.at ?? 0, 13, 250);
   const size = block.size ?? 66;
+  const base = stamp(s, 'left center', block, frame, fps);
+  const rot = block.rotate ? ` rotate(${block.rotate}deg)` : '';
+  const text = block.hollow ? (
+    <span style={{color: 'transparent', WebkitTextStroke: `3px ${palette.accent}`}}>{block.text}</span>
+  ) : block.bg ? (
+    <span style={{background: palette.accent, color: palette.paper, padding: '2px 18px 8px', boxShadow: `6px 6px 0 ${palette.ink}`, display: 'inline-block'}}>
+      {block.text}
+    </span>
+  ) : block.accent ? (
+    <span style={{color: palette.accent}}>{block.text}</span>
+  ) : (
+    block.text
+  );
   return (
-    <div style={{fontSize: size, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, marginTop: block.mt, ...stamp(s)}}>
-      {block.accent ? <span style={{color: palette.accent}}>{block.text}</span> : block.text}
+    <div style={{fontSize: size, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginTop: block.mt, ...base, transform: `${base.transform ?? ''}${rot}`}}>
+      {text}
+    </div>
+  );
+};
+
+/** Typewriter line: characters reveal at `cps`, amber cursor blinks until done. */
+const Type: React.FC<{block: Extract<BodyBlock, {kind: 'type'}>; palette: KineticPalette}> = ({block, palette}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const at = block.at ?? 0;
+  const s = springAt(frame, fps, at, 13, 250);
+  const cps = block.cps ?? 15;
+  const chars = frame < at ? 0 : Math.min(block.text.length, Math.floor(((frame - at) / fps) * cps));
+  const done = chars >= block.text.length;
+  const halfPeriod = Math.max(6, Math.round(fps / 3));
+  const cursorOn = (frame % (halfPeriod * 2)) < halfPeriod;
+  return (
+    <div
+      style={{
+        fontFamily: MONO,
+        fontSize: block.size ?? 40,
+        fontWeight: 700,
+        letterSpacing: '0.02em',
+        whiteSpace: 'nowrap',
+        color: block.accent ? palette.accent : palette.ink,
+        ...stamp(s, 'left center', block, frame, fps),
+      }}
+    >
+      {block.text.slice(0, chars)}
+      <span style={{color: palette.accent, opacity: cursorOn || !done ? 1 : 0}}>|</span>
     </div>
   );
 };
@@ -340,7 +470,7 @@ const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: Ki
   const {fps} = useVideoConfig();
   const s = springAt(frame, fps, block.at ?? 0, 13, 250);
   return (
-    <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center')}}>
+    <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center', block, frame, fps)}}>
       <KickerRow badge={block.badge} palette={palette}>
         {block.text}
       </KickerRow>
@@ -352,7 +482,7 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{display: 'flex', flexDirection: 'column'}}>
+    <div style={{display: 'flex', flexDirection: 'column', ...verbStyle(frame, fps, block)}}>
       {block.items.map((it, i) => {
         const s = springAt(frame, fps, it.at, 13, 250);
         return (
@@ -398,7 +528,7 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div style={{display: 'flex', flexDirection: 'column', gap: 20, marginTop: 30}}>
+    <div style={{display: 'flex', flexDirection: 'column', gap: 20, marginTop: 30, ...verbStyle(frame, fps, block)}}>
       {block.rows.map((row, i) => {
         const s = springAt(frame, fps, row.at, 13, 250);
         return (
@@ -446,7 +576,7 @@ const Card: React.FC<{block: CardBlock; palette: KineticPalette}> = ({block, pal
         boxShadow: accent ? `14px 14px 0 ${palette.accent}` : `12px 12px 0 ${palette.ink}`,
         padding: '30px 38px 34px',
         transform: 'rotate(-0.7deg)',
-        ...stamp(s, 'left center'),
+        ...stamp(s, 'left center', block, frame, fps),
       }}
     >
       {block.head ? (
@@ -490,7 +620,7 @@ const Stamp: React.FC<{block: StampBlock; palette: KineticPalette}> = ({block, p
   const size = block.size ?? 104;
   const hidden = block.showAt !== undefined && frame < block.showAt;
   return (
-    <div style={{position: 'absolute', left: block.left, top: block.top, opacity: hidden ? 0 : 1, ...stamp(s, 'left center')}}>
+    <div style={{position: 'absolute', left: block.left, top: block.top, opacity: hidden ? 0 : 1, ...stamp(s, 'left center', block, frame, fps)}}>
       {block.mono ? (
         <div
           style={{
@@ -537,16 +667,29 @@ const Stamp: React.FC<{block: StampBlock; palette: KineticPalette}> = ({block, p
 
 /* ------------------------------ Beat renderer ------------------------------ */
 
-const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: number; index: number}> = ({beat, palette, total, index}) => {
-  const S = palette.S ?? ((sec: number) => Math.round(sec * 30));
+/** `custom` slot: renders author JSX, applies verbs so bespoke visuals can
+ *  drift/pulse with everything else. A pinned `at` hides it until its time. */
+const CustomSlot: React.FC<{render: React.ReactNode; verb?: Verb; at?: number}> = ({render, verb, at}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const hidden = at !== undefined && frame < at;
+  return <div style={{opacity: hidden ? 0 : 1, ...verbStyle(frame, fps, verb)}}>{render}</div>;
+};
+
+/** Renders one beat's body layout (also used by custom wrappers that need
+ *  stage-level control around the beat sequences). */
+export const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: number; index: number}> = ({beat, palette, total, index}) => {
+  const L = KINETIC_LAYOUTS[beat.layout ?? 'column'];
   return (
-    <Stage palette={palette}>
-      {beat.label ? <SceneChrome label={beat.label} no={beat.no ?? String(index + 1).padStart(2, '0') + ' / ' + total} palette={palette} /> : null}
-      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+    <Stage palette={palette} padTop={L.padTop} padSide={L.padSide} padBottom={L.padBottom}>
+      {beat.label && beat.chrome !== false ? <SceneChrome label={beat.label} no={beat.no ?? String(index + 1).padStart(2, '0') + ' / ' + total} palette={palette} /> : null}
+      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: L.justify}}>
         {beat.body.map((block, i) => {
           switch (block.kind) {
             case 'head':
               return <Head key={i} block={block} palette={palette} />;
+            case 'type':
+              return <Type key={i} block={block} palette={palette} />;
             case 'kicker':
               return <Kicker key={i} block={block} palette={palette} />;
             case 'lines':
@@ -558,7 +701,7 @@ const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: number; in
             case 'stamp':
               return <Stamp key={i} block={block} palette={palette} />;
             case 'custom':
-              return <div key={i}>{block.render}</div>;
+              return <CustomSlot key={i} render={block.render} verb={block} at={block.at} />;
             default:
               return null;
           }

@@ -1,5 +1,5 @@
 import type React from 'react';
-import type {Beat, BodyBlock, KineticSfx} from '../components/primitives/KineticKit';
+import type {Beat, BodyBlock, KineticLayout, KineticSfx, Verb} from '../components/primitives/KineticKit';
 import type {NarrationWord} from '../audio/types';
 
 /**
@@ -12,6 +12,21 @@ import type {NarrationWord} from '../audio/types';
  * author only needs to say WHAT to show, and which span of spoken words it
  * belongs to. This module computes all the seconds/frames for you.
  *
+ * Entrances (per block, in order of priority):
+ *   - `at`: author-pinned local frame (escape hatch).
+ *   - `say: "exact words"`: the block pops in exactly when that phrase starts
+ *     being spoken (matched against the narration words). This is the default
+ *     way to lock visuals to the voice.
+ *   - neither: auto — the block joins an even distribution across the beat.
+ *     Auto blocks are placed after the last pinned entrance, so explicit
+ *     timings never get visually reordered by autos.
+ *   - `after`: extra delay (seconds) on top of `at`/`say`.
+ *
+ * Motion verbs keep a beat from going static after its entrances:
+ *   - `pulseOn`: scale punch when the phrase is spoken (accent word hits).
+ *   - `shakeOn`: quick decaying shake when the phrase is spoken.
+ *   - `drift`:   slow continuous [dx, dy] px/s float for long holds.
+ *
  * Usage:
  *   import {generateVideo, splitClauses} from './kinetic-gen';
  *   const {beats, sfx} = generateVideo({
@@ -20,8 +35,8 @@ import type {NarrationWord} from '../audio/types';
  *     beats: [
  *       // blocks carry content only — `at`/`showAt`/`start`/`end` are computed
  *       { clause: [0, 0], no: '01 / 07', blocks: [
- *           {kind:'kicker', text:'SEARCH ENGINES', badge:'Q'},
- *           {kind:'head', text:'MATCH EXACT WORDS', size:84},
+ *           {kind:'kicker', text:'SEARCH ENGINES', badge:'Q', say:'Most programs'},
+ *           {kind:'head', text:'MATCH EXACT WORDS', size:84, say:'exact words'},
  *         ] },
  *       { clause: [4, 6], blocks: [{kind:'head', text:'ASK:', size:48}, ...] },
  *       // no clause → auto-assigned to the next unused clause, in order
@@ -53,15 +68,45 @@ export function splitClauses(words: NarrationWord[], gapThreshold = 0.25): Claus
   return out;
 }
 
-/** A body block with content but no timing — the author-facing input. */
-export interface ContentBlock {
-  kind: 'head' | 'kicker' | 'lines' | 'rows' | 'card' | 'stamp' | 'custom';
+/** Normalise a narration word / phrase token for matching. */
+const normWord = (w: string) => w.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']+/g, '');
+
+/** First word index where `phrase` starts being spoken (exact token match), or null. */
+export function findPhrase(words: NarrationWord[], phrase: string): number | null {
+  const toks = phrase.split(/\s+/).map(normWord).filter(Boolean);
+  if (!toks.length) return null;
+  const hay = words.map((w) => normWord(w.w));
+  outer: for (let i = 0; i + toks.length <= hay.length; i++) {
+    for (let j = 0; j < toks.length; j++) {
+      if (hay[i + j] !== toks[j]) continue outer;
+    }
+    return i;
+  }
+  return null;
+}
+
+/** Frames between staggered units of a pinned `lines`/`rows` block. */
+const STAGGER = 4;
+
+/** A body block with content but no timing — the author-facing input.
+ *  Timing fields (`at`/`say`/`after`) and verbs (`pulseOn`/`shakeOn`/`drift`)
+ *  are resolved by `generateVideo` into local frames on the output block. */
+export interface ContentBlock extends Omit<Verb, 'pulseAt' | 'shakeAt' | 'wobbleAt'> {
+  kind: 'head' | 'kicker' | 'type' | 'lines' | 'rows' | 'card' | 'stamp' | 'custom';
   text?: string;
   badge?: string;
   mt?: number;
   mb?: number;
   size?: number;
   accent?: boolean;
+  /** slight decorative rotation for `head` (deg). */
+  rotate?: number;
+  /** hollow outline text for `head`. */
+  hollow?: boolean;
+  /** accent sticker background for `head`. */
+  bg?: boolean;
+  /** typewriter speed for `type` (chars/sec, default 15). */
+  cps?: number;
   items?: Array<{text: string; size?: number; accent?: boolean; ls?: string; underline?: [number, number]; dimAt?: number; strike?: [number, number]}>;
   rows?: Array<{no?: string; label: string}>;
   head?: [string, string];
@@ -70,10 +115,21 @@ export interface ContentBlock {
   footColor?: 'ink' | 'accent';
   top?: number;
   left?: number;
-  rotate?: number;
   mono?: boolean;
   showAt?: number;
   render?: React.ReactNode;
+  /** author-pinned entrance, local frame inside the beat (escape hatch). */
+  at?: number;
+  /** voice lock: pop in exactly when this phrase starts being spoken. */
+  say?: string;
+  /** extra delay (seconds) added to the `at`/`say` entrance. */
+  after?: number;
+  /** scale punch when this phrase starts being spoken. */
+  pulseOn?: string;
+  /** quick decaying shake when this phrase starts being spoken. */
+  shakeOn?: string;
+  /** decaying rotate wobble when this phrase starts being spoken. */
+  wobbleOn?: string;
 }
 
 export interface BeatSpec {
@@ -89,6 +145,10 @@ export interface BeatSpec {
   /** seconds this beat lasts (used with `silent`, or as extra hold at the end
    *  of a spoken beat). */
   hold?: number;
+  /** composition preset for this beat (default `column`). */
+  layout?: KineticLayout;
+  /** set false to hide the chrome rule (label + page number) on this beat. */
+  chrome?: boolean;
 }
 
 export interface GenerateSpec {
@@ -117,12 +177,14 @@ function slotsOf(b: ContentBlock): number {
 }
 
 /** Rebuild a body block with an `at` (local frame) assigned to each of its timed units. */
-function timedBlock(b: ContentBlock, frames: number[], idx0: number): BodyBlock {
+function timedBlock(b: ContentBlock, frames: number[], verb: Verb): BodyBlock {
   switch (b.kind) {
     case 'head':
-      return {kind: 'head', text: b.text ?? '', at: frames[idx0], size: b.size, accent: b.accent, mt: b.mt};
+      return {kind: 'head', text: b.text ?? '', at: frames[0], size: b.size, accent: b.accent, mt: b.mt, rotate: b.rotate, hollow: b.hollow, bg: b.bg, ...verb};
     case 'kicker':
-      return {kind: 'kicker', text: b.text ?? '', badge: b.badge, at: frames[idx0], mb: b.mb};
+      return {kind: 'kicker', text: b.text ?? '', badge: b.badge, at: frames[0], mb: b.mb, ...verb};
+    case 'type':
+      return {kind: 'type', text: b.text ?? '', at: frames[0], size: b.size, accent: b.accent, cps: b.cps, ...verb} as BodyBlock;
     case 'lines': {
       const items = (b.items ?? []).map((it, i) => ({
         text: it.text,
@@ -132,31 +194,37 @@ function timedBlock(b: ContentBlock, frames: number[], idx0: number): BodyBlock 
         underline: it.underline,
         dimAt: it.dimAt,
         strike: it.strike,
-        at: frames[idx0 + i],
+        at: frames[i],
       }));
-      return {kind: 'lines', items};
+      return {kind: 'lines', items, ...verb};
     }
     case 'rows': {
       const rows = (b.rows ?? []).map((r, i) => ({
         no: r.no,
         label: r.label,
-        at: frames[idx0 + i],
+        at: frames[i],
       }));
-      return {kind: 'rows', rows};
+      return {kind: 'rows', rows, ...verb};
     }
     case 'card':
       return {
-        kind: 'card', at: frames[idx0], accent: b.accent,
-        head: b.head, big: b.big, foot: b.foot, footColor: b.footColor,
+        kind: 'card', at: frames[0], accent: b.accent,
+        head: b.head, big: b.big, foot: b.foot, footColor: b.footColor, ...verb,
       } as BodyBlock;
     case 'stamp':
       return {
-        kind: 'stamp', at: frames[idx0], text: b.text ?? '',
+        kind: 'stamp', at: frames[0], text: b.text ?? '',
         top: b.top ?? 0, left: b.left, accent: b.accent, size: b.size,
-        rotate: b.rotate, mono: b.mono, showAt: b.showAt,
+        rotate: b.rotate, mono: b.mono, showAt: b.showAt, ...verb,
       } as BodyBlock;
     case 'custom':
-      return {kind: 'custom', render: b.render ?? null} as BodyBlock;
+      // opt-in entrance: a pinned (`at`/`say`) custom is hidden until its time;
+      // unpinned customs stay visible from the beat start (old behaviour).
+      return {
+        kind: 'custom', render: b.render ?? null,
+        ...(b.at !== undefined || b.say ? {at: frames[0]} : {}),
+        ...verb,
+      } as BodyBlock;
     default:
       return {kind: 'custom', render: null} as BodyBlock;
   }
@@ -214,31 +282,71 @@ export function generateVideo(spec: GenerateSpec): GeneratedVideo {
   const outBeats: Beat[] = [];
   for (const {spec, start, end} of resolved) {
     const span = Math.max(1, (end - start) * fps);
-    // collect timing slots per block, in order
-    const slots: number[] = [];
-    let acc = 0;
-    for (const blk of spec.blocks) {
+    const local = (t: number) => Math.max(0, Math.round((t - start) * fps));
+    const clampF = (f: number) => Math.max(0, Math.min(span - 1, Math.round(f)));
+
+    // Voice phrases → beat-local frames (for `say` locks and verbs).
+    const verbsOf = (b: ContentBlock): Verb => {
+      const v: Verb = {};
+      if (b.drift) v.drift = b.drift;
+      if (b.pulseOn) {
+        const i = findPhrase(words, b.pulseOn);
+        if (i !== null) v.pulseAt = local(words[i].t0);
+      }
+      if (b.shakeOn) {
+        const i = findPhrase(words, b.shakeOn);
+        if (i !== null) v.shakeAt = local(words[i].t0);
+      }
+      if (b.wobbleOn) {
+        const i = findPhrase(words, b.wobbleOn);
+        if (i !== null) v.wobbleAt = local(words[i].t0);
+      }
+      return v;
+    };
+
+    // 1. explicit entrances: author pin (`at`) or voice lock (`say`).
+    const pins = spec.blocks.map((b) => {
+      let f: number | null = null;
+      if (b.at !== undefined) {
+        f = b.at + (b.after ?? 0) * fps;
+      } else if (b.say) {
+        const i = findPhrase(words, b.say);
+        if (i !== null) f = local(words[i].t0) + (b.after ?? 0) * fps;
+      }
+      return f === null ? null : clampF(f);
+    });
+    // Autos are distributed after the LAST pinned entrance, so explicit
+    // timings are never visually reordered by auto blocks.
+    const floor = pins.reduce<number>((m, f) => (f !== null ? Math.max(m, f) : m), 0);
+
+    // 2. auto blocks: their slots spread evenly across [floor, span].
+    //    (No pins → floor 0 → identical to the old even distribution.)
+    const totalAuto = Math.max(1, spec.blocks.reduce((n, b, i) => (pins[i] === null ? n + slotsOf(b) : n), 0));
+    let autoK = 0;
+    const body: BodyBlock[] = spec.blocks.map((blk, i) => {
       const n = slotsOf(blk);
-      for (let i = 0; i < n; i++) slots.push(acc + i);
-      acc += n;
-    }
-    const total = Math.max(1, slots.length);
-    // distribute: unit k lands at frame round((k+1)*span/(total+1)), clamped into the beat
-    const unitFrames = slots.map((k) => Math.round(((k + 1) * span) / (total + 1)));
-    const body: BodyBlock[] = [];
-    let offset = 0;
-    for (const blk of spec.blocks) {
-      const n = slotsOf(blk);
-      const frames = unitFrames.slice(offset, offset + n);
-      body.push(timedBlock(blk, frames, 0));
-      offset += n;
-    }
+      const pin = pins[i];
+      const frames: number[] = [];
+      if (pin !== null) {
+        // pinned: first unit lands on the pin, siblings stagger (lines/rows).
+        for (let k = 0; k < n; k++) frames.push(clampF(pin + k * STAGGER));
+      } else {
+        for (let k = 0; k < n; k++) {
+          frames.push(clampF(floor + ((autoK + 1) * (span - floor)) / (totalAuto + 1)));
+          autoK++;
+        }
+      }
+      return timedBlock(blk, frames, verbsOf(blk));
+    });
+
     outBeats.push({
       start: +start.toFixed(3),
       end: +end.toFixed(3),
       label: spec.label,
       no: spec.no,
       body,
+      layout: spec.layout,
+      chrome: spec.chrome,
     });
   }
 
