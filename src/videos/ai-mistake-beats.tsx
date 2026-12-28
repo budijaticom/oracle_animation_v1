@@ -257,8 +257,8 @@ export const beats: Beat[] = [
     label: 'An AI answer',
     no: '01 / 18',
     body: [
-      {kind: 'kicker', text: "A train covers 60 km in 1.5 hours.", badge: 'Q', at: 0, mb: 20},
-      {kind: 'head', text: "What's its average speed?", at: 8, size: 66},
+      {kind: 'kicker', text: "A train covers 60 km in 1.5 hours.", badge: 'Q', instant: true, mb: 20},
+      {kind: 'head', text: "What's its average speed?", instant: true, size: 66},
       {kind: 'custom', render: <AnswerCard p={risograph} />},
       {kind: 'stamp', at: 30, text: 'WRONG', top: 736, left: 76, accent: true, size: 112, rotate: -3},
       {kind: 'stamp', at: 150, text: 'SOUNDS SURE ✓', top: 736, left: 560, mono: true, showAt: 150},

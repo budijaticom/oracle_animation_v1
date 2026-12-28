@@ -168,8 +168,6 @@ const Kicker: React.FC<{children: React.ReactNode}> = ({children}) => (
 const HookChatbot: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s1 = springAt(frame, fps, 0, 16, 230);
-  const s2 = springAt(frame, fps, 8, 16, 230);
   const s3 = springAt(frame, fps, 20, 14, 230);
   const strike = interpolate(frame, [40, 52], [0, 1], {
     ...CLAMP,
@@ -199,8 +197,8 @@ const HookChatbot: React.FC = () => {
         <div style={{marginBottom: 30}}>
           <Kicker>What changed</Kicker>
         </div>
-        <div style={{...headline, ...stamp(s1)}}>YOUR</div>
-        <div style={{...headline, ...stamp(s2)}}>AI AGENT</div>
+        <div style={headline}>YOUR</div>
+        <div style={headline}>AI AGENT</div>
         <div
           style={{
             fontSize: 68,

@@ -39,22 +39,30 @@ const SCENE_STYLE: React.CSSProperties = {
 };
 
 /** Crossfades a scene in/out over 8 frames (relative to its Sequence). */
-const SceneShell: React.FC<{duration: number; children: React.ReactNode}> = ({
+const SceneShell: React.FC<{duration: number; enter?: boolean; children: React.ReactNode}> = ({
   duration,
+  enter = true,
   children,
 }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(
-    frame,
-    [0, 8, duration - 8, duration],
-    [0, 1, 1, 0],
-    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
-  );
-  const translateY = interpolate(frame, [0, 10], [26, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const opacity = enter
+    ? interpolate(
+        frame,
+        [0, 8, duration - 8, duration],
+        [0, 1, 1, 0],
+        {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+      )
+    : interpolate(frame, [duration - 8, duration], [1, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+  const translateY = enter
+    ? interpolate(frame, [0, 10], [26, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 0;
 
   return (
     <AbsoluteFill style={{opacity, transform: `translateY(${translateY}px)`}}>
@@ -68,24 +76,30 @@ const TitleLine: React.FC<{
   delay?: number;
   size?: number;
   color?: string;
+  /** no entrance — fully visible from the scene's first frame (hooks). */
+  instant?: boolean;
   style?: React.CSSProperties;
   children: React.ReactNode;
-}> = ({delay = 0, size = 120, color = theme.colors.text, style, children}) => {
+}> = ({delay = 0, size = 120, color = theme.colors.text, instant = false, style, children}) => {
+  const inner = (
+    <div
+      style={{
+        fontSize: size,
+        fontWeight: 800,
+        lineHeight: 0.98,
+        letterSpacing: '-0.035em',
+        color,
+        textAlign: 'center',
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+  if (instant) return inner;
   return (
     <FadeSlide delay={delay} distance={44} direction="down">
-      <div
-        style={{
-          fontSize: size,
-          fontWeight: 800,
-          lineHeight: 0.98,
-          letterSpacing: '-0.035em',
-          color,
-          textAlign: 'center',
-          ...style,
-        }}
-      >
-        {children}
-      </div>
+      {inner}
     </FadeSlide>
   );
 };
@@ -117,17 +131,17 @@ const HookScene: React.FC = () => {
   const pulse = 1 + Math.sin(frame / 10) * 0.03;
 
   return (
-    <SceneShell duration={80}>
+    <SceneShell duration={80} enter={false}>
       <AbsoluteFill style={SCENE_STYLE}>
         <FadeSlide delay={0} distance={24} direction="down">
           <StepPill label="Machine learning · 15 sec" color={theme.colors.warn} />
         </FadeSlide>
 
         <div style={{marginTop: 56, textAlign: 'center'}}>
-          <TitleLine delay={4} size={86} color={theme.colors.textDim}>
+          <TitleLine instant size={86} color={theme.colors.textDim}>
             How does
           </TitleLine>
-          <TitleLine delay={9} size={186} style={{marginTop: 10}}>
+          <TitleLine instant size={186} style={{marginTop: 10}}>
             <span style={{color: theme.colors.accent}}>AI</span> learn?
           </TitleLine>
         </div>

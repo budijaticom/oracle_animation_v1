@@ -36,8 +36,8 @@ const generated = generateVideo({
   words: narration.words,
   beats: [
     {label: 'The problem', no: '01 / 07', clause: [0, 0], blocks: [
-      {kind: 'kicker', text: 'SEARCH ENGINES', badge: 'Q', mb: 20, say: 'Most programs'},
-      {kind: 'head', text: 'MATCH EXACT WORDS', size: 84, say: 'exact words'},
+      {kind: 'kicker', text: 'SEARCH ENGINES', badge: 'Q', mb: 20, instant: true},
+      {kind: 'head', text: 'MATCH EXACT WORDS', size: 84, instant: true, pulseOn: 'exact words'},
       {kind: 'head', text: '— that’s the old way —', size: 40, accent: true},
     ]},
     {label: 'The gap', no: '02 / 07', clause: [1, 1], blocks: [

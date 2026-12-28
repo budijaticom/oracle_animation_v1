@@ -344,8 +344,13 @@ export type BodyBlock =
       /** hollow outline text (transparent fill, accent stroke). */
       hollow?: boolean;
       /** amber sticker: accent background block behind the text. */
-      bg?: boolean} & Verb)
-  | ({kind: 'kicker'; text: string; badge?: string; at?: number; mb?: number} & Verb)
+      bg?: boolean;
+      /** no entrance animation — fully visible from the beat's first frame
+       *  (hooks/thumbnails; animate emphasis with verbs instead). */
+      instant?: boolean} & Verb)
+  | ({kind: 'kicker'; text: string; badge?: string; at?: number; mb?: number;
+      /** no entrance animation — visible from the beat's first frame. */
+      instant?: boolean} & Verb)
   | ({kind: 'lines'; items: LineItem[]} & Verb)
   | ({kind: 'rows'; rows: RowItem[]; noColor?: boolean} & Verb)
   | ({kind: 'type'; text: string; at?: number; size?: number; accent?: boolean;
@@ -414,7 +419,7 @@ export interface KineticProps {
 const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: KineticPalette}> = ({block, palette}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = springAt(frame, fps, block.at ?? 0, 13, 250);
+  const s = block.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
   const size = block.size ?? 66;
   const base = stamp(s, 'left center', block, frame, fps);
   const rot = block.rotate ? ` rotate(${block.rotate}deg)` : '';
@@ -468,7 +473,7 @@ const Type: React.FC<{block: Extract<BodyBlock, {kind: 'type'}>; palette: Kineti
 const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: KineticPalette}> = ({block, palette}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = springAt(frame, fps, block.at ?? 0, 13, 250);
+  const s = block.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
   return (
     <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center', block, frame, fps)}}>
       <KickerRow badge={block.badge} palette={palette}>

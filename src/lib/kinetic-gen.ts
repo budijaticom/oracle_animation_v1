@@ -130,6 +130,9 @@ export interface ContentBlock extends Omit<Verb, 'pulseAt' | 'shakeAt' | 'wobble
   shakeOn?: string;
   /** decaying rotate wobble when this phrase starts being spoken. */
   wobbleOn?: string;
+  /** no entrance animation — fully visible from the beat's first frame
+   *  (use for the hook so frame 0 / the thumbnail is readable). */
+  instant?: boolean;
 }
 
 export interface BeatSpec {
@@ -180,9 +183,9 @@ function slotsOf(b: ContentBlock): number {
 function timedBlock(b: ContentBlock, frames: number[], verb: Verb): BodyBlock {
   switch (b.kind) {
     case 'head':
-      return {kind: 'head', text: b.text ?? '', at: frames[0], size: b.size, accent: b.accent, mt: b.mt, rotate: b.rotate, hollow: b.hollow, bg: b.bg, ...verb};
+      return {kind: 'head', text: b.text ?? '', at: frames[0], size: b.size, accent: b.accent, mt: b.mt, rotate: b.rotate, hollow: b.hollow, bg: b.bg, instant: b.instant, ...verb};
     case 'kicker':
-      return {kind: 'kicker', text: b.text ?? '', badge: b.badge, at: frames[0], mb: b.mb, ...verb};
+      return {kind: 'kicker', text: b.text ?? '', badge: b.badge, at: frames[0], mb: b.mb, instant: b.instant, ...verb};
     case 'type':
       return {kind: 'type', text: b.text ?? '', at: frames[0], size: b.size, accent: b.accent, cps: b.cps, ...verb} as BodyBlock;
     case 'lines': {

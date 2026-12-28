@@ -37,8 +37,8 @@ export const malam: KineticPalette = {
 const BEATS: BeatSpec[] = [
   {label: 'Mengapa kita?', no: '01 / 08', clause: 0, blocks: [
     {kind: 'custom', render: <FlashlightCone palette={malam} />},
-    {kind: 'kicker', text: 'PSIKOLOGI MALAM', badge: '?', mb: 20, say: 'Takut'},
-    {kind: 'head', text: 'TAKUT GELAP', size: 96, say: 'Takut gelap', rotate: -2},
+    {kind: 'kicker', text: 'PSIKOLOGI MALAM', badge: '?', mb: 20, instant: true},
+    {kind: 'head', text: 'TAKUT GELAP', size: 96, instant: true, rotate: -2},
     {kind: 'head', text: 'BUKAN KELEMAHAN.', size: 64, bg: true, say: 'bukan kelemahan'},
   ]},
   {label: 'Alarm kuno', no: '02 / 08', clause: 1, blocks: [
