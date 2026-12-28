@@ -434,6 +434,11 @@ Gotchas:
   unless the VPS changes.
 - Default output is 1920×1080 @ 30fps. Only change resolution/fps in a
   composition when there is a clear reason.
+- Measured on this VPS (Dec 2026): warm still ≈ 9.5 s (cold ≈ 14 s — the
+  webpack bundle cache in `node_modules/.remotion` saves ~4.5 s; batch stills
+  back-to-back), 300-frame 1080×1920 render ≈ 51 s (≈2.4× realtime at CRF 20).
+  Keep `render:all` sequential — parallel renders oversubscribe 2 cores. See
+  README "Performance notes".
 
 ### Render delivery (getting videos off the VPS)
 

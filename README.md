@@ -67,6 +67,19 @@ scripts/toon/build.mts          # Build + validate animeStudio character & scene
 - Check motion with `npm run still -- <CompositionId> out/check.png --frame=200` instead of full renders while iterating.
 - H.264 CRF 20 is a good quality/size balance; raise CRF for faster, smaller previews.
 
+Measured on this VPS (Dec 2026), don't re-derive:
+
+- **Still, warm bundle: ~9.5 s; cold (first call): ~14 s.** The webpack bundle
+  cache lives in `node_modules/.remotion` — batch your stills back-to-back and
+  don't wipe that folder.
+- **Full 1080×1920 render: ~2.4× realtime** (300 frames ≈ 51 s at CRF 20).
+- Concurrency is capped at CPU cores by Remotion; `2` in the config is optimal,
+  and running two renders in parallel oversubscribes the 2 cores — keep
+  `render:all` sequential.
+- Browser is `chrome-headless-shell` (auto-managed under `node_modules/.remotion`);
+  `npx remotion browser ensure` restores it if deleted.
+- Inter ships via `@fontsource` (see Fonts) — renders need no network.
+
 ## Fonts
 
 Inter is bundled locally via `@fontsource/inter` and imported once for the
