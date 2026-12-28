@@ -19,6 +19,7 @@ const FILE = {
   KucingNyawa: 'kucingnyawa',
   KucingPutar: 'kucingputar',
   WhyAi: 'whyai',
+  Burnout: 'burnout',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})

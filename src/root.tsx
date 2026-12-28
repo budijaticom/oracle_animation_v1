@@ -7,6 +7,7 @@ import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats'
 import {BintangLaut, BINTANG_FRAMES} from './videos/bintang-laut';
 import {DURATION_FRAMES as WhyAiFrames} from './videos/whyai-beats';
 import {WhyAi} from './videos/whyai';
+import {Burnout, BURNOUT_FRAMES} from './videos/burnout';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -47,6 +48,14 @@ export const RemotionRoot: React.FC = () => {
       id="WhyAi"
       component={WhyAi}
       durationInFrames={WhyAiFrames} // derived from the generated timeline
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Burnout"
+      component={Burnout}
+      durationInFrames={BURNOUT_FRAMES}
       fps={FPS}
       width={1080}
       height={1920}
