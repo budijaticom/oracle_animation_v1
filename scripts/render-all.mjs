@@ -18,6 +18,7 @@ const FILE = {
   BintangLaut: 'bintanglaut',
   KucingNyawa: 'kucingnyawa',
   KucingPutar: 'kucingputar',
+  WhyAi: 'whyai',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})

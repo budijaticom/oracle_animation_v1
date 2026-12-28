@@ -5,6 +5,8 @@ import {KucingPutar, PUTAR_FRAMES} from './videos/kucing-putar';
 import {KucingNyawa} from './videos/kucing-nyawa';
 import {DURATION_FRAMES as KucingNyawaFrames} from './videos/kucing-nyawa-beats';
 import {BintangLaut, BINTANG_FRAMES} from './videos/bintang-laut';
+import {DURATION_FRAMES as WhyAiFrames} from './videos/whyai-beats';
+import {WhyAi} from './videos/whyai';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -40,6 +42,14 @@ export const RemotionRoot: React.FC = () => {
       width={1080}
       height={1920}
       defaultProps={{}}
+    />
+    <Composition
+      id="WhyAi"
+      component={WhyAi}
+      durationInFrames={WhyAiFrames} // derived from the generated timeline
+      fps={FPS}
+      width={1080}
+      height={1920}
     />
     </>
   );
