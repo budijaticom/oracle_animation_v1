@@ -1,6 +1,6 @@
 import React from 'react';
 import type {Narration} from '../audio/types';
-import {Kinetic} from '../components/primitives/KineticKit';
+import {Kinetic, reportLook} from '../components/primitives/KineticKit';
 import {beats, sfx, risograph} from './ai-mistake-beats';
 import narrationJson from '../../public/narration/aimistake/narration.json';
 
@@ -12,12 +12,14 @@ const narration = narrationJson as Narration;
  *
  * Built on the KineticKit: this file is just the wiring — the 18 beats + SFX
  * live in `ai-mistake-beats.ts` as data, and `Kinetic` renders them.
+ * Look: technical report — a graded exam paper fits the topic.
  */
 export const AiMistake: React.FC = () => {
   return (
     <Kinetic
       beats={beats}
       palette={risograph}
+      look={reportLook(risograph)}
       sfx={sfx}
       audio={narration.audio}
       words={narration.words}

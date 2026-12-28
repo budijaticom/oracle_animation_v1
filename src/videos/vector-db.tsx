@@ -1,6 +1,6 @@
 import React from 'react';
 import type {Narration} from '../audio/types';
-import {Kinetic} from '../components/primitives/KineticKit';
+import {Kinetic, posterLook} from '../components/primitives/KineticKit';
 import {beats, sfx, rio} from './vector-db-beats';
 import narrationJson from '../../public/narration/vecdb/narration.json';
 
@@ -12,12 +12,14 @@ const narration = narrationJson as Narration;
  *
  * Pure-data build on the KineticKit: beats + SFX live in `vector-db-beats`,
  * `Kinetic` renders them. No hand-written scene components.
+ * Look: full-bleed poster — huge centred type, no header (concept payoff).
  */
 export const VectorDb: React.FC = () => {
   return (
     <Kinetic
       beats={beats}
       palette={rio}
+      look={posterLook(rio)}
       sfx={sfx}
       audio={narration.audio}
       words={narration.words}

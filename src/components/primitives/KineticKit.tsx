@@ -64,6 +64,71 @@ export const risograph: KineticPalette = {
   S: (seconds) => Math.round(seconds * 30),
 };
 
+/* --------------------------------- Looks ----------------------------------- */
+/* A `look` is the video-level art direction — grid, header style, type scale,
+   entrance style, caption placement, background texture. Content (Beat[])
+   stays independent of it, so the same beats can wear different looks.
+   Rule of thumb: pick the look by topic and don't reuse the same look on two
+   videos in a row; log it in VIDEO_LOG.md. */
+
+export type KineticHeader = 'rule' | 'none' | 'tab';
+export type KineticBackground = 'dots' | 'plain';
+export type KineticEntrance = 'pop' | 'hard';
+
+export interface KineticLook {
+  /** display name for VIDEO_LOG.md, e.g. "technical report". */
+  name: string;
+  palette: KineticPalette;
+  /** page grid: paddings, vertical justification, block alignment. */
+  grid: {padTop: number; padSide: number; padBottom: number; justify: string; align: 'left' | 'center'};
+  /** header/chrome style. */
+  header: KineticHeader;
+  /** multiplier on head/lines font sizes (kicker/labels stay small for hierarchy). */
+  typeScale: number;
+  /** 'pop' = spring pop-in per block; 'hard' = blocks cut in fully formed. */
+  entrance: KineticEntrance;
+  /** karaoke caption placement + size. */
+  caption: {bottom: number; textSize: number};
+  /** background texture. */
+  background: KineticBackground;
+}
+
+/** The 1970s technical report / risograph print (current default). */
+export const reportLook = (palette: KineticPalette): KineticLook => ({
+  name: 'technical report',
+  palette,
+  grid: {padTop: 188, padSide: 76, padBottom: 420, justify: 'center', align: 'left'},
+  header: 'rule',
+  typeScale: 1,
+  entrance: 'pop',
+  caption: {bottom: 330, textSize: 62},
+  background: 'dots',
+});
+
+/** Full-bleed poster: huge centred type, no header, hard cuts, clean paper. */
+export const posterLook = (palette: KineticPalette): KineticLook => ({
+  name: 'full-bleed poster',
+  palette,
+  grid: {padTop: 200, padSide: 56, padBottom: 440, justify: 'center', align: 'center'},
+  header: 'none',
+  typeScale: 1.45,
+  entrance: 'hard',
+  caption: {bottom: 300, textSize: 66},
+  background: 'plain',
+});
+
+/** Object-on-desk collage: tab header, roomier grid, slight type bump. */
+export const deskLook = (palette: KineticPalette): KineticLook => ({
+  name: 'object-on-desk collage',
+  palette,
+  grid: {padTop: 250, padSide: 96, padBottom: 460, justify: 'center', align: 'left'},
+  header: 'tab',
+  typeScale: 1.12,
+  entrance: 'pop',
+  caption: {bottom: 360, textSize: 60},
+  background: 'plain',
+});
+
 /** Spring that stays at 0 before its start frame (local to the sequence). */
 export const springAt = (frame: number, fps: number, at: number, damping = 14, stiffness = 240) => {
   if (frame < at) return 0;
@@ -141,7 +206,7 @@ export const stamp = (s: number, origin = 'left center', v?: Verb, frame = 0, fp
 /* ------------------------------- Backgrounds -------------------------------- */
 
 /** Cream paper, faint dot grid, registration corner ticks. */
-export const PaperStage: React.FC<{palette: KineticPalette}> = ({palette}) => {
+export const PaperStage: React.FC<{palette: KineticPalette; background?: KineticBackground}> = ({palette, background = 'dots'}) => {
   const corners: [number, number, number, number][] = [
     [44, 44, 1, 1],
     [1036, 44, -1, 1],
@@ -150,13 +215,15 @@ export const PaperStage: React.FC<{palette: KineticPalette}> = ({palette}) => {
   ];
   return (
     <AbsoluteFill style={{backgroundColor: palette.paper}}>
-      <AbsoluteFill
-        style={{
-          backgroundImage: `radial-gradient(${palette.dots ?? 'rgba(26,23,18,0.09)'} 1.3px, transparent 1.4px)`,
-          backgroundSize: '11px 11px',
-          opacity: 0.5,
-        }}
-      />
+      {background === 'dots' ? (
+        <AbsoluteFill
+          style={{
+            backgroundImage: `radial-gradient(${palette.dots ?? 'rgba(26,23,18,0.09)'} 1.3px, transparent 1.4px)`,
+            backgroundSize: '11px 11px',
+            opacity: 0.5,
+          }}
+        />
+      ) : null}
       <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         {corners.map(([x, y, dx, dy], i) => (
           <g key={i} stroke={palette.ink} strokeWidth="2" opacity="0.35">
@@ -169,19 +236,22 @@ export const PaperStage: React.FC<{palette: KineticPalette}> = ({palette}) => {
   );
 };
 
-/** The safe-area frame: top/side/bottom padding, left-aligned column. */
+/** The safe-area frame: top/side/bottom padding, block alignment. */
 export const Stage: React.FC<{
   children: React.ReactNode;
   palette: KineticPalette;
   padTop?: number;
   padSide?: number;
   padBottom?: number;
-}> = ({children, palette, padTop = 188, padSide = 76, padBottom = 420}) => (
+  align?: 'left' | 'center';
+}> = ({children, palette, padTop = 188, padSide = 76, padBottom = 420, align = 'left'}) => (
   <AbsoluteFill
     style={{
       padding: `${padTop}px ${padSide}px ${padBottom}px`,
       display: 'flex',
       flexDirection: 'column',
+      alignItems: align === 'center' ? 'center' : undefined,
+      textAlign: align === 'center' ? 'center' : undefined,
       fontFamily: palette.sans,
       color: palette.ink,
     }}
@@ -192,31 +262,68 @@ export const Stage: React.FC<{
 
 /* ------------------------------ Shared chrome ------------------------------ */
 
-export const SceneChrome: React.FC<{label: string; no: string; palette: KineticPalette}> = ({
+export const SceneChrome: React.FC<{label: string; no: string; palette: KineticPalette; variant?: KineticHeader}> = ({
   label,
   no,
   palette,
-}) => (
-  <div
-    style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      borderBottom: `3px solid ${palette.ink}`,
-      paddingBottom: 14,
-      marginBottom: 30,
-      fontFamily: MONO,
-      fontSize: 25,
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
-      whiteSpace: 'nowrap',
-    }}
-  >
-    <span>{label}</span>
-    <span>{no}</span>
-  </div>
-);
+  variant = 'rule',
+}) => {
+  if (variant === 'none') return null;
+  if (variant === 'tab') {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          marginBottom: 34,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        <span
+          style={{
+            background: palette.accent,
+            color: palette.paper,
+            fontFamily: MONO,
+            fontSize: 24,
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            padding: '10px 20px 8px',
+            boxShadow: `6px 6px 0 ${palette.ink}`,
+            transform: 'rotate(-1.2deg)',
+          }}
+        >
+          {label}
+        </span>
+        <span style={{fontFamily: MONO, fontSize: 24, fontWeight: 700, letterSpacing: '0.12em', color: palette.inkSoft, marginTop: 10}}>
+          {no}
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        borderBottom: `3px solid ${palette.ink}`,
+        paddingBottom: 14,
+        marginBottom: 30,
+        fontFamily: MONO,
+        fontSize: 25,
+        fontWeight: 700,
+        letterSpacing: '0.1em',
+        textTransform: 'uppercase',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      <span>{label}</span>
+      <span>{no}</span>
+    </div>
+  );
+};
 
 export const Badge: React.FC<{children: React.ReactNode; palette: KineticPalette}> = ({children, palette}) => (
   <span
@@ -401,6 +508,9 @@ export interface KineticSfx {
 export interface KineticProps {
   beats: Beat[];
   palette: KineticPalette;
+  /** art direction (grid/header/type/entrance/caption/background).
+   *  Defaults to the `technical report` look built from `palette`. */
+  look?: KineticLook;
   sfx?: KineticSfx[];
   /** narration audio path (relative to `public/`); omitted = silent. */
   audio?: string;
@@ -416,11 +526,19 @@ export interface KineticProps {
 
 /* --------------------------- Block renderers -------------------------------- */
 
-const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: KineticPalette}> = ({block, palette}) => {
+/** Common look-derived options handed to block renderers by BeatView. */
+interface BlockOpts {
+  /** type scale multiplier (from the look). */
+  scale?: number;
+  /** hard entrance — blocks are fully formed from their first frame. */
+  instant?: boolean;
+}
+
+const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = block.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
-  const size = block.size ?? 66;
+  const s = block.instant || opts?.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
+  const size = Math.round((block.size ?? 66) * (opts?.scale ?? 1));
   const base = stamp(s, 'left center', block, frame, fps);
   const rot = block.rotate ? ` rotate(${block.rotate}deg)` : '';
   const text = block.hollow ? (
@@ -470,10 +588,10 @@ const Type: React.FC<{block: Extract<BodyBlock, {kind: 'type'}>; palette: Kineti
   );
 };
 
-const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: KineticPalette}> = ({block, palette}) => {
+const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = block.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
+  const s = block.instant || opts?.instant ? 1 : springAt(frame, fps, block.at ?? 0, 13, 250);
   return (
     <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center', block, frame, fps)}}>
       <KickerRow badge={block.badge} palette={palette}>
@@ -483,19 +601,20 @@ const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: Ki
   );
 };
 
-const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: KineticPalette}> = ({block, palette}) => {
+const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <div style={{display: 'flex', flexDirection: 'column', ...verbStyle(frame, fps, block)}}>
       {block.items.map((it, i) => {
-        const s = springAt(frame, fps, it.at, 13, 250);
+        const s = opts?.instant ? 1 : springAt(frame, fps, it.at, 13, 250);
+        const size = Math.round(it.size * (opts?.scale ?? 1));
         return (
           <div key={i} style={{position: 'relative', ...stamp(s, 'left center')}}>
             <span
               style={{
                 display: 'inline-block',
-                fontSize: it.size,
+                fontSize: size,
                 fontWeight: 800,
                 letterSpacing: it.ls ?? '-0.05em',
                 lineHeight: 0.92,
@@ -506,7 +625,7 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
               {it.text}
             </span>
             {it.strike ? (
-              <Strike s={interpolate(frame, it.strike, [0, 1], {...CLAMP, easing: Easing.out(Easing.cubic)})} color={palette.accent} height={Math.max(12, it.size * 0.14)} />
+              <Strike s={interpolate(frame, it.strike, [0, 1], {...CLAMP, easing: Easing.out(Easing.cubic)})} color={palette.accent} height={Math.max(12, size * 0.14)} />
             ) : null}
             {it.underline ? (
               <span
@@ -529,13 +648,13 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
   );
 };
 
-const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: KineticPalette}> = ({block, palette}) => {
+const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
     <div style={{display: 'flex', flexDirection: 'column', gap: 20, marginTop: 30, ...verbStyle(frame, fps, block)}}>
       {block.rows.map((row, i) => {
-        const s = springAt(frame, fps, row.at, 13, 250);
+        const s = opts?.instant ? 1 : springAt(frame, fps, row.at, 13, 250);
         return (
           <div
             key={i}
@@ -565,10 +684,10 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
   );
 };
 
-const Card: React.FC<{block: CardBlock; palette: KineticPalette}> = ({block, palette}) => {
+const Card: React.FC<{block: CardBlock; palette: KineticPalette; opts?: BlockOpts}> = ({block, palette, opts}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = springAt(frame, fps, block.at, 14, 250);
+  const s = opts?.instant ? 1 : springAt(frame, fps, block.at, 14, 250);
   const accent = block.accent;
   return (
     <div
@@ -683,28 +802,39 @@ const CustomSlot: React.FC<{render: React.ReactNode; verb?: Verb; at?: number}> 
 
 /** Renders one beat's body layout (also used by custom wrappers that need
  *  stage-level control around the beat sequences). */
-export const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: number; index: number}> = ({beat, palette, total, index}) => {
+export const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: number; index: number; look?: KineticLook}> = ({beat, palette, total, index, look: lookProp}) => {
+  const look = lookProp ?? reportLook(palette);
   const L = KINETIC_LAYOUTS[beat.layout ?? 'column'];
+  const g = look.grid;
+  const opts: BlockOpts = {scale: look.typeScale, instant: look.entrance === 'hard'};
   return (
-    <Stage palette={palette} padTop={L.padTop} padSide={L.padSide} padBottom={L.padBottom}>
-      {beat.label && beat.chrome !== false ? <SceneChrome label={beat.label} no={beat.no ?? String(index + 1).padStart(2, '0') + ' / ' + total} palette={palette} /> : null}
-      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: L.justify}}>
+    <Stage
+      palette={look.palette}
+      padTop={beat.layout ? L.padTop : g.padTop}
+      padSide={beat.layout ? L.padSide : g.padSide}
+      padBottom={beat.layout ? L.padBottom : g.padBottom}
+      align={g.align}
+    >
+      {beat.label && beat.chrome !== false ? (
+        <SceneChrome label={beat.label} no={beat.no ?? String(index + 1).padStart(2, '0') + ' / ' + total} palette={look.palette} variant={look.header} />
+      ) : null}
+      <div style={{flex: 1, display: 'flex', flexDirection: 'column', justifyContent: beat.layout ? L.justify : g.justify}}>
         {beat.body.map((block, i) => {
           switch (block.kind) {
             case 'head':
-              return <Head key={i} block={block} palette={palette} />;
+              return <Head key={i} block={block} palette={look.palette} opts={opts} />;
             case 'type':
-              return <Type key={i} block={block} palette={palette} />;
+              return <Type key={i} block={block} palette={look.palette} />;
             case 'kicker':
-              return <Kicker key={i} block={block} palette={palette} />;
+              return <Kicker key={i} block={block} palette={look.palette} opts={opts} />;
             case 'lines':
-              return <Lines key={i} block={block} palette={palette} />;
+              return <Lines key={i} block={block} palette={look.palette} opts={opts} />;
             case 'rows':
-              return <Rows key={i} block={block} palette={palette} />;
+              return <Rows key={i} block={block} palette={look.palette} opts={opts} />;
             case 'card':
-              return <Card key={i} block={block} palette={palette} />;
+              return <Card key={i} block={block} palette={look.palette} opts={opts} />;
             case 'stamp':
-              return <Stamp key={i} block={block} palette={palette} />;
+              return <Stamp key={i} block={block} palette={look.palette} />;
             case 'custom':
               return <CustomSlot key={i} render={block.render} verb={block} at={block.at} />;
             default:
@@ -721,25 +851,27 @@ export const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: num
 export const Kinetic: React.FC<KineticProps> = ({
   beats,
   palette,
+  look: lookProp,
   sfx = [],
   audio,
   audioVolume = 0.9,
   words,
   captionsHiddenFrom,
   captionsWordsPerLine = 4,
-  captionsBottom = 330,
-  captionsTextSize = 62,
+  captionsBottom: captionsBottomProp,
+  captionsTextSize: captionsTextSizeProp,
 }) => {
-  const S = palette.S ?? ((sec: number) => Math.round(sec * 30));
+  const look = lookProp ?? reportLook(palette);
+  const S = look.palette.S ?? ((sec: number) => Math.round(sec * 30));
   const frame = useCurrentFrame();
   const hideCaptions = captionsHiddenFrom !== undefined && frame >= S(captionsHiddenFrom);
 
   return (
-    <AbsoluteFill style={{backgroundColor: palette.paper}}>
-      <PaperStage palette={palette} />
+    <AbsoluteFill style={{backgroundColor: look.palette.paper}}>
+      <PaperStage palette={look.palette} background={look.background} />
       {beats.map((b, i) => (
         <Sequence key={i} from={S(b.start)} durationInFrames={S(b.end - b.start)}>
-          <BeatView beat={b} palette={palette} total={beats.length} index={i} />
+          <BeatView beat={b} palette={look.palette} look={look} total={beats.length} index={i} />
         </Sequence>
       ))}
       {audio ? <Audio src={staticFile(audio)} volume={audioVolume} /> : null}
@@ -750,10 +882,10 @@ export const Kinetic: React.FC<KineticProps> = ({
         <KaraokeCaption
           words={words}
           wordsPerLine={captionsWordsPerLine}
-          bottom={captionsBottom}
-          textSize={captionsTextSize}
-          highlightColor={palette.accent}
-          baseColor={palette.ink}
+          bottom={captionsBottomProp ?? look.caption.bottom}
+          textSize={captionsTextSizeProp ?? look.caption.textSize}
+          highlightColor={look.palette.accent}
+          baseColor={look.palette.ink}
           textShadow="none"
           hidden={hideCaptions}
         />

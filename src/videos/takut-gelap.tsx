@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import type {Narration} from '../audio/types';
-import {BeatView, CLAMP, PaperStage} from '../components/primitives/KineticKit';
+import {BeatView, CLAMP, PaperStage, deskLook} from '../components/primitives/KineticKit';
 import {KaraokeCaption} from '../components/primitives/KaraokeCaption';
 import {SfxCue} from '../audio/SfxCue';
 import {beats, DURATION_FRAMES, malam, sfx} from './takut-gelap-beats';
@@ -10,6 +10,9 @@ import {findPhrase} from '../lib/kinetic-gen';
 import narrationJson from '../../public/narration/takutgelap/narration.json';
 
 const narration = narrationJson as Narration;
+
+/** Look: object-on-desk collage (tab header, plain night paper, roomier grid). */
+const look = deskLook(malam);
 
 /** Word timing for the first occurrence of `phrase`, or null if not spoken. */
 const wordAt = (phrase: string) => {
@@ -52,10 +55,10 @@ export const TakutGelap: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: malam.paper}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 55%'}}>
-        <PaperStage palette={malam} />
+        <PaperStage palette={malam} background="plain" />
         {beats.map((b, i) => (
           <Sequence key={i} from={S(b.start)} durationInFrames={S(b.end - b.start)}>
-            <BeatView beat={b} palette={malam} total={beats.length} index={i} />
+            <BeatView beat={b} palette={malam} look={look} total={beats.length} index={i} />
           </Sequence>
         ))}
       </AbsoluteFill>
