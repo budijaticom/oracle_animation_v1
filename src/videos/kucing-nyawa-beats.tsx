@@ -38,13 +38,13 @@ const BEATS: BeatSpec[] = [
     {kind: 'head', text: 'BERDIRI. JALAN PULANG.', size: 46, bg: true, say: 'Berdiri', mt: 24, rotate: -0.8},
   ]},
   {label: 'Refleks', no: '02 / 06', clause: [3, 4], blocks: [
-    {kind: 'head', text: 'REFLEKS PENERBALIK', size: 64, say: 'refleks penerbalik', rotate: -1.2},
+    {kind: 'head', text: 'REFLEKS PENERBALIK', size: 64, at: 0, rotate: -1.2},
     {kind: 'head', text: 'BERPUTAR DI UDARA DALAM', size: 44, say: 'berputar di udara', mt: 16},
     {kind: 'head', text: '0,03 DETIK.', size: 96, accent: true, say: '0,03 detik', pulseOn: 'detik', mt: 8},
   ]},
   {label: 'Payung', no: '03 / 06', clause: [5, 6], blocks: [
     {kind: 'head', text: 'MEMBENTANG', size: 64, say: 'Membentang'},
-    {kind: 'head', text: 'SEPERTI PAYUNG.', size: 64, hollow: true, say: 'seperti payung', mt: 8, rotate: 1.2},
+    {kind: 'head', text: 'SEPERTI PAYUNG.', size: 64, say: 'seperti payung', mt: 8, rotate: 1.2},
     {kind: 'head', text: 'JATUHNYA MELAMBAT.', size: 42, bg: true, say: 'jatuhnya melambat', mt: 20},
   ]},
   {label: 'Sembilan', no: '04 / 06', clause: [7, 11], blocks: [
@@ -56,9 +56,9 @@ const BEATS: BeatSpec[] = [
   {label: 'Payoff', no: '05 / 06', clause: [12, 14], layout: 'bleed', chrome: false, blocks: [
     {kind: 'head', text: 'BUKAN SEMBILAN NYAWA.', size: 66, say: 'Bukan sembilan', rotate: -1.5},
     {kind: 'head', text: 'FISIKA.', size: 96, accent: true, say: 'Fisika', pulseOn: 'Fisika', mt: 8},
-    {kind: 'head', text: 'REFLEKS YANG BIKIN KITA IRI.', size: 40, hollow: true, say: 'bikin kita iri', mt: 16},
+    {kind: 'head', text: 'REFLEKS YANG BIKIN KITA IRI.', size: 40, say: 'bikin kita iri', mt: 16},
   ]},
-  {label: 'Ikuti', layout: 'bleed', chrome: false, silent: true, hold: 7.5, blocks: [
+  {label: 'Ikuti', clause: [15, 16], layout: 'bleed', chrome: false, hold: 3, blocks: [
     {kind: 'kicker', text: 'SIMPAN', badge: '★', mb: 20, at: 0},
     {kind: 'head', text: 'IKUTI.', size: 96, say: 'Ikuti', rotate: -1.5},
     {kind: 'head', text: 'SAINS FENOMENA SEHARI-HARI.', size: 40, bg: true, say: 'fenomena', rotate: -1, drift: [0, -2]},

@@ -14,6 +14,8 @@ Installed skills live under `.agents/skills/` — three from the official
 Remotion set (`remotion-dev/skills`) and five animeStudio skills. Before doing
 any video work, prefer the matching skill over guessing:
 
+- `/video-director` — start here for any new video: brief → facts → picture
+  plan → stills → motion → review of the render.
 - `/remotion-markup` — layout, typography, animation, media, timing.
 - `/remotion-render` — render a video, still, or OpenTimelineIO timeline.
 - `/remotion-docs` — look up current Remotion API / package docs.

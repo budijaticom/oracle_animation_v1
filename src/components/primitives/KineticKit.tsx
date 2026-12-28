@@ -348,12 +348,13 @@ export const Badge: React.FC<{children: React.ReactNode; palette: KineticPalette
   </span>
 );
 
-export const KickerRow: React.FC<{badge?: string; children: React.ReactNode; palette: KineticPalette}> = ({
+export const KickerRow: React.FC<{badge?: string; children: React.ReactNode; palette: KineticPalette; align?: 'left' | 'center'}> = ({
   badge,
   children,
   palette,
+  align,
 }) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+  <div style={{display: 'flex', alignItems: 'center', justifyContent: align === 'center' ? 'center' : undefined, gap: 18}}>
     {badge ? <Badge palette={palette}>{badge}</Badge> : <span style={{width: 20, height: 20, background: palette.accent}} />}
     <span
       style={{
@@ -535,6 +536,8 @@ interface BlockOpts {
   scale?: number;
   /** hard entrance — no spring pop; blocks cut in fully formed at their `at`. */
   instant?: boolean;
+  /** horizontal alignment of row-style blocks (from the look). */
+  align?: 'left' | 'center';
 }
 
 /** Hard-cut entrance: fully formed from `at` on, nothing before it. */
@@ -600,7 +603,7 @@ const Kicker: React.FC<{block: Extract<BodyBlock, {kind: 'kicker'}>; palette: Ki
   const s = block.instant || opts?.instant ? hardAt(frame, block.at ?? 0) : springAt(frame, fps, block.at ?? 0, 13, 250);
   return (
     <div style={{marginBottom: block.mb ?? 24, ...stamp(s, 'left center', block, frame, fps)}}>
-      <KickerRow badge={block.badge} palette={palette}>
+      <KickerRow badge={block.badge} palette={palette} align={opts?.align}>
         {block.text}
       </KickerRow>
     </div>
@@ -812,7 +815,7 @@ export const BeatView: React.FC<{beat: Beat; palette: KineticPalette; total: num
   const look = lookProp ?? reportLook(palette);
   const L = KINETIC_LAYOUTS[beat.layout ?? 'column'];
   const g = look.grid;
-  const opts: BlockOpts = {scale: look.typeScale, instant: look.entrance === 'hard'};
+  const opts: BlockOpts = {scale: look.typeScale, instant: look.entrance === 'hard', align: g.align};
   return (
     <Stage
       palette={look.palette}
