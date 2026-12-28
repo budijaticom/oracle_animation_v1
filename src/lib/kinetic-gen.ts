@@ -279,6 +279,10 @@ export function generateVideo(spec: GenerateSpec): GeneratedVideo {
     hasSpoken = true;
   }
 
+  // No empty screen during narration pauses: each beat lasts until the next one.
+  if (resolved.length) resolved[0].start = 0;
+  for (let i = 0; i < resolved.length - 1; i++) resolved[i].end = resolved[i + 1].start;
+
   const outBeats: Beat[] = [];
   for (const {spec, start, end} of resolved) {
     const span = Math.max(1, (end - start) * fps);
