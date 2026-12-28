@@ -260,8 +260,8 @@ export const beats: Beat[] = [
       {kind: 'kicker', text: "A train covers 60 km in 1.5 hours.", badge: 'Q', instant: true, mb: 20},
       {kind: 'head', text: "What's its average speed?", instant: true, size: 66},
       {kind: 'custom', render: <AnswerCard p={risograph} />},
-      {kind: 'stamp', at: 30, text: 'WRONG', top: 736, left: 76, accent: true, size: 112, rotate: -3},
-      {kind: 'stamp', at: 150, text: 'SOUNDS SURE ✓', top: 736, left: 560, mono: true, showAt: 150},
+      {kind: 'stamp', at: 30, text: 'WRONG', top: 856, left: 60, accent: true, size: 112, rotate: -3},
+      {kind: 'stamp', at: 150, text: 'SOUNDS SURE ✓', top: 1150, left: 560, mono: true, showAt: 150},
     ],
   },
   {
