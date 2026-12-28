@@ -1,8 +1,0 @@
-Your AI agent isn't just a chatbot. [pause 0.3]
-It's getting better, fast. [pause 0.3]
-Three reasons. [pause 0.3]
-One: the models underneath keep getting stronger. [pause 0.2]
-Two: agents use tools — write code, run it, read the error, try again. [pause 0.3]
-Three: they get dozens of attempts, checked against real results. [pause 0.4]
-A task that failed last year now gets ten tries, and keeps the fix. [pause 0.4]
-Better models. Real feedback. More attempts. That's why it's speeding up.

@@ -46,16 +46,12 @@ deliberately (2026-12-28) — do not reinstall them, and do not run
 - `src/lib/kinetic-gen.ts` — `generateVideo()`: turns narration word-timings +
   content-only beat specs into a fully-timed `Beat[]` + SFX cues. The fast
   authoring path — blocks voice-lock to the narration with `say: "phrase"`;
-  no hand-timed frames. See `src/videos/vector-db-beats.tsx`.
+  no hand-timed frames. See `src/videos/kucing-nyawa-beats.tsx`.
 - `src/audio/` — `SfxCue.tsx` (one-shot effects) + `types.ts` (narration types).
 - `src/videos/` — One file per video (`*-beats.tsx` = data-driven beat specs);
   `voice/<name>.txt` are the TTS scripts.
 - `scripts/render-all.mjs` — Renders every registered `<Composition>` to `out/`.
 - `scripts/fonts.mjs` — `npm run fonts`: prints active font config / where to edit.
-- `scripts/toon/build.mts` — `npm run toon:build`: generates animeStudio assets
-  (`src/toon/nova.toon.json`, `src/toon/lab.scene.json`) and validates the scene.
-- `src/toon/` — animeStudio documents (character rig + scene). `src/videos/toon-lab.tsx`
-  renders `lab.scene.json` via `ToonComposition` (composition id `ToonLab`).
 - `.agents/skills/` — Installed Remotion + animeStudio Agent Skills (see above).
 - `out/` — Rendered output. Final `.mp4` renders are tracked via Git LFS (see
   "Render delivery" under Rendering); PNGs and other intermediates are
@@ -156,7 +152,7 @@ Videos should be voiced and captioned, not silent. The pipeline:
    - `[pause N]` inserts N s of silence (align lines to scene cuts).
    - `[voice <edge-voice>]…[/voice]` speaks a span with a different voice.
    - Keep it to ~2.5–2.8 spoken words/sec (see `SCRIPT_GUIDE.md`).
-2. **Voice it**: `npm run tts -- --name howml --file src/videos/voice/how-ml.txt --voice en-US-AndrewNeural --gap 0.5`
+2. **Voice it**: `npm run tts -- --name kucing --file src/videos/voice/kucing.txt --voice id-ID-GadisNeural --rate=+20% --gap 0.5`
    → `public/narration/<name>/narration.mp3` + `narration.json` (per-word
    timings: `{w, t0, t1}`). Requires `python3`, `edge-tts`, `ffmpeg`, `ffprobe`
    and internet (edge-tts is free, no API key).
@@ -175,9 +171,9 @@ Videos should be voiced and captioned, not silent. The pipeline:
 5. Re-run `tts` whenever the script changes; timings in `narration.json` feed
    the captions, so they stay in sync.
 
-Example: `HowMLWorks` uses all of it (`src/videos/voice/how-ml.txt` →
-`public/narration/howml/`, SFX cues at scene cuts, karaoke captions over all
-scenes).
+Example: `KucingNyawa` uses the data-driven path end to end
+(`src/videos/voice/kucing.txt` → `public/narration/kucing/` →
+`kucing-nyawa-beats.tsx` → `Kinetic`).
 
 ### No-noise audio rule (mandatory)
 
@@ -215,7 +211,14 @@ Pick a style **before** designing any video or character. Styles come from two
 layers: animeStudio character styles (built in code) and Remotion motion-graphics
 styles (SVG/typography primitives).
 
-### Character styles (animeStudio kit, built in code — fastest)
+### Character styles (animeStudio kit)
+
+> **Not installed right now:** the 2026-12-28 repo reset removed the
+> `@anime-studio/*` packages and the trial scene. The five `animestudio`
+> agent skills under `.agents/skills/` carry the full how-to; reinstall
+> `@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`) when a character
+> video is commissioned. The table below documents what the kit offers
+> once reinstalled.
 
 | Style | Call | Look | Est. time* | Best for |
 |---|---|---|---|---|
@@ -234,7 +237,7 @@ styles (SVG/typography primitives).
 
 | Style | Tools | Est. time* | Best for |
 |---|---|---|---|
-| **Kinetic typography / diagram** | `KineticKit` + `kinetic-gen` (data-only beats, voice-locked; see `vector-db-beats.tsx`) | ~7–30 min | tech, finance, process and data explainers; no recurring actor |
+| **Kinetic typography / diagram** | `KineticKit` + `kinetic-gen` (data-only beats, voice-locked; see `kucing-nyawa-beats.tsx`) | ~7–30 min | tech, finance, process and data explainers; no recurring actor |
 | **Whiteboard / hand-drawn** | Remotion SVG + grain/rough textures, or imported SVG art (`importSvg`) — **no built-in kit style** | ~30–60 min setup | teaching, sketch explainers, whiteboard lessons |
 | **Stick figure** | Hand-built SVG / `.toon.json` rig — **not a kit style** | ~30–60 min setup | fast physics/demo explainers |
 
@@ -298,67 +301,40 @@ After every finished video, append one row to `VIDEO_LOG.md` (newest last)
 
 Use the accumulated rows to refine the AGENTS.md time estimates when they drift.
 
-## animeStudio (character animation layer, adopted)
+## animeStudio (character animation layer)
 
-animeStudio (`@anime-studio/*@0.7.0`, MIT) is our 2D/2.5D cartoon character
+animeStudio (`@anime-studio/*@0.7.0`, MIT) is a 2D/2.5D cartoon character
 engine: a look → full rig with ~50 clips, 26 emotions, 12 views, IK walks and
 lip sync. It complements the Remotion toolkit — use it when a video needs an
-acting character, not just typography and diagrams. Start with
-`.agents/skills/animestudio/SKILL.md` (plus `-characters`, `-sets`,
-`-animation`, `-script`); never guess clip/emotion/fx names — read them with
-`npx toon describe <char>.toon.json`.
+acting character, not just typography and diagrams.
 
-Workflow (see `scripts/toon/build.mts` for the working example):
+**Removed in the 2026-12-28 reset:** the `@anime-studio/*` packages, the
+`src/toon/` trial scene, `src/videos/toon-lab.tsx` and the `toon:*` npm
+scripts. The five `animestudio` agent skills (`.agents/skills/animestudio*`)
+carry the full workflow — rig building, sets, animation, scripts — for when a
+character video is next. To bring the toolchain back: reinstall
+`@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`), follow the skills, and
+re-add the npm scripts you need. The removed trial scene and rig live in git
+history (`git log --all -- src/toon`) as a working reference.
 
-1. **Choose the style** (see "Visual styles & style selection" above): if the
-   user didn't name one, present the style options with estimated times and a
-   `**Recommended**` label first.
-2. **Build assets in code**: `scripts/toon/build.mts` generates
-   `src/toon/nova.toon.json` (`cartoonCharacter(look)`) and
-   `src/toon/lab.scene.json` (9:16 set, actors, script actions), then runs
-   `validateScene(scene, {characters})`. Run with `npm run toon:build`.
-3. **Validate + measure**: `npm run toon:check` (`toon validate` → schema,
-   assets, full compile; `toon check` → feet sliding, reaches, looks, hints).
-4. **Look at frames**: `npm run toon:sheet` writes `out/toon-sheet.png`
-   (contact sheet + face close-ups). Fix acting before rendering.
-5. **Render**:
-   - Remotion (`ToonComposition` + `toonMetadata`, see
-     `src/videos/toon-lab.tsx` and `ToonLab` in `src/root.tsx`): layer React
-     overlays (e.g. `KaraokeCaption`) or share the Remotion timeline.
-     `npx remotion render src/index.ts ToonLab out/toonlab.mp4 --crf=20`.
-   - Browserless (`npm run toon:video` → `toon video`): faster (~42s vs 60s
-     for the 10s demo on this VPS), no Chrome, CRF 14 default; no React
-     overlays. Pick it for plain scene/sequence videos.
-
-Gotchas:
+Gotchas that stay true whenever it is reinstalled:
 
 - `@anime-studio/*` is ESM-only, Node ≥22: run TS via `npx tsx` with a
   **`.mts`** extension; plain `.ts` fails `ERR_PACKAGE_PATH_NOT_EXPORTED`.
-- Character paths in a scene are relative to the scene file (`nova.toon.json`
-  next to `lab.scene.json`). Import JSON in Remotion and pass `assets`
-  explicitly (schema has no `characters` resolution there).
-- `rsvg-convert` and ImageMagick are NOT installed on this VPS. Use
-  `toon render`, `toon sheet`, `toon video` (they bundle resvg); skip the
-  skill's ad-hoc shell examples that call rsvg-convert/magick.
+- `rsvg-convert` and ImageMagick are NOT installed on this VPS. Use the
+  `toon` CLI's own `render`/`sheet`/`video` commands (they bundle resvg);
+  skip the skills' ad-hoc shell examples that call rsvg-convert/magick.
 - Golden rules: every actor needs a looping base clip at `t=0`
   (`{at:0, action:"play", clip:"idle", loop:true, layer:-1}`); give channels
   explicit `t=0` values; `walkTo` one at a time; coordinates are px, y down,
   degrees clockwise, seconds; actor `x,y` is between the feet; characters face
   right unless `flip: true`; never patch the engine — if it can't do it, say so.
-- Scene files are validated strictly: unknown fields / pose values are
-  errors; with assets loaded, invalid clip/emotion/view names list valid ones.
-- `ToonComposition` plays scene `audio`/`sound` tracks itself (via
-  `@remotion/media`), so you can either author dialogue in the scene
-  (`say` + `lipsync` cues) or layer our `public/narration/` audio + captions
-  on top.
-- Current trial scene: `src/toon/lab.scene.json` — walk-in → wave → think →
-  lightbulb → present → cheer, camera push/punch. `toon check` reports 0
-  errors/warnings (1 hint: no-anticipation on big hand moves).
 
 ## Rendering
 
-- Use `npm run render` for the `Intro` demo, `npm run render:all` for every
-  composition, or `npm run still -- <CompositionId> out/check.png --frame=N`
+- Use `npm run render` for `KucingNyawa` (the only registered composition),
+  `npm run render:all` for every composition, or
+  `npm run still -- <CompositionId> out/check.png --frame=N`
   for quick single-frame checks.
 - `remotion.config.ts` already sets VPS-friendly options (`concurrency=2`,
   `swangle`, jpeg frames). Do not raise concurrency beyond the CPU core count

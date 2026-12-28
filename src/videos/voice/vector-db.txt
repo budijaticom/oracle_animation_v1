@@ -1,7 +1,0 @@
-Most programs match exact words.
-But meaning isn't a single word.
-A vector database turns each idea into numbers — an embedding — so similar meanings sit close together.
-Ask "movies like Dune" and it finds them by vibe, not keyword.
-Images, audio, text all become points you can compare.
-You're searching meaning itself.
-That's how AI remembers, relates, and pulls up the right context instantly.
