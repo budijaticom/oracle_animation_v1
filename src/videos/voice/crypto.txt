@@ -1,0 +1,13 @@
+Cryptography hides a message so only the right person can read it. The word is Greek for hidden writing.
+
+The Spartans wrapped a leather strip around a rod called a scytale. The rod's size was the key.
+
+Julius Caesar shifted every letter three places — A became D. But there are only 25 shifts to try.
+
+In 1918, Arthur Scherbius patented Enigma: spinning rotors, around ten to the twentieth settings. Polish mathematicians cracked it first, and Bletchley Park's bombes broke it through World War Two.
+
+Then in 1977, RSA used two keys. Anyone can lock a message with your public key, but only your private key opens it.
+
+Today AES encrypts in 128-bit blocks, with keys up to 256 bits. Every time you shop online, it runs quietly underneath.
+
+Hidden writing — from a wooden rod to the padlock in your browser.
