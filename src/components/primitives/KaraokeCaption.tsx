@@ -138,7 +138,6 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
               style={{
                 color: isActive ? highlightColor : baseColor,
                 opacity: isActive ? 1 : inactiveOpacity,
-                transform: isActive ? 'scale(1.06)' : 'scale(1)',
                 display: 'inline-block',
                 textShadow: scrim ? 'none' : textShadow,
               }}

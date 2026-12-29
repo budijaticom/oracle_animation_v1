@@ -11,6 +11,7 @@ import {Burnout, BURNOUT_FRAMES} from './videos/burnout';
 import {Crypto, CRYPTO_FRAMES} from './videos/crypto';
 import {Neuro, NEURO_FRAMES} from './videos/neuro';
 import {NeuralNetworkId, NID_FRAMES} from './videos/neuralnetwork-id';
+import {DeepfakeId, DEEPFAKE_FRAMES} from './videos/deepfake-id';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -83,6 +84,14 @@ export const RemotionRoot: React.FC = () => {
       id="NeuralNetworkId"
       component={NeuralNetworkId}
       durationInFrames={NID_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="DeepfakeId"
+      component={DeepfakeId}
+      durationInFrames={DEEPFAKE_FRAMES}
       fps={FPS}
       width={1080}
       height={1920}
