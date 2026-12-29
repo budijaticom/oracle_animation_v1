@@ -14,6 +14,7 @@ import {NeuralNetworkId, NID_FRAMES} from './videos/neuralnetwork-id';
 import {DeepfakeId, DEEPFAKE_FRAMES} from './videos/deepfake-id';
 
 import {DeepfakeIdVivid, DFV_FRAMES} from './videos/deepfake-id-vivid';
+import {SeminarMotivasi, SEMINAR_FRAMES} from './videos/seminar-motivasi';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -99,6 +100,7 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
     />
     <Composition id="DeepfakeIdVivid" component={DeepfakeIdVivid} durationInFrames={DFV_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="SeminarMotivasi" component={SeminarMotivasi} durationInFrames={SEMINAR_FRAMES} fps={FPS} width={1080} height={1920} />
     </>
   );
 };
