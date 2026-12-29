@@ -71,12 +71,15 @@ export function splitClauses(words: NarrationWord[], gapThreshold = 0.25): Claus
 /** Normalise a narration word / phrase token for matching. */
 const normWord = (w: string) => w.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']+/g, '');
 
-/** First word index where `phrase` starts being spoken (exact token match), or null. */
-export function findPhrase(words: NarrationWord[], phrase: string): number | null {
+/**
+ * First word index at or after `from` where `phrase` starts being spoken
+ * (exact token match), or null. Pass `from` when a word repeats in the script.
+ */
+export function findPhrase(words: NarrationWord[], phrase: string, from = 0): number | null {
   const toks = phrase.split(/\s+/).map(normWord).filter(Boolean);
   if (!toks.length) return null;
   const hay = words.map((w) => normWord(w.w));
-  outer: for (let i = 0; i + toks.length <= hay.length; i++) {
+  outer: for (let i = from; i + toks.length <= hay.length; i++) {
     for (let j = 0; j < toks.length; j++) {
       if (hay[i + j] !== toks[j]) continue outer;
     }
@@ -292,21 +295,25 @@ export function generateVideo(spec: GenerateSpec): GeneratedVideo {
     const local = (t: number) => Math.max(0, Math.round((t - start) * fps));
     const clampF = (f: number) => Math.max(0, Math.min(span - 1, Math.round(f)));
 
+    // A voice lock that matches nothing must fail loudly, not fall back to auto timing.
+    const locate = (phrase: string) => {
+      const i = findPhrase(words, phrase);
+      if (i === null) throw new Error(`kinetic-gen: phrase not in narration: ${phrase}`);
+      return i;
+    };
+
     // Voice phrases → beat-local frames (for `say` locks and verbs).
     const verbsOf = (b: ContentBlock): Verb => {
       const v: Verb = {};
       if (b.drift) v.drift = b.drift;
       if (b.pulseOn) {
-        const i = findPhrase(words, b.pulseOn);
-        if (i !== null) v.pulseAt = local(words[i].t0);
+        v.pulseAt = local(words[locate(b.pulseOn)].t0);
       }
       if (b.shakeOn) {
-        const i = findPhrase(words, b.shakeOn);
-        if (i !== null) v.shakeAt = local(words[i].t0);
+        v.shakeAt = local(words[locate(b.shakeOn)].t0);
       }
       if (b.wobbleOn) {
-        const i = findPhrase(words, b.wobbleOn);
-        if (i !== null) v.wobbleAt = local(words[i].t0);
+        v.wobbleAt = local(words[locate(b.wobbleOn)].t0);
       }
       return v;
     };
@@ -317,8 +324,7 @@ export function generateVideo(spec: GenerateSpec): GeneratedVideo {
       if (b.at !== undefined) {
         f = b.at + (b.after ?? 0) * fps;
       } else if (b.say) {
-        const i = findPhrase(words, b.say);
-        if (i !== null) f = local(words[i].t0) + (b.after ?? 0) * fps;
+        f = local(words[locate(b.say)].t0) + (b.after ?? 0) * fps;
       }
       return f === null ? null : clampF(f);
     });

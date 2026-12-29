@@ -11,7 +11,9 @@
     "svg": "svgr src/assets --out-dir src/components/brand --typescript --no-index",
     "fonts": "node scripts/fonts.mjs",
     "tts": "node scripts/tts.mjs",
+    "transcribe": "python3 scripts/transcribe.py",
     "sfx": "node scripts/sfx.mjs",
+    "sheet": "remotion still src/sheet/index.tsx CharacterSheet out/characters.png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

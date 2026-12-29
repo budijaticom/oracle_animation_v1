@@ -32,11 +32,31 @@ Build each beat's key frame with no animation. Render one still per beat and loo
 together. Fix composition and size here: the subject should fill the frame, and text must
 read on a phone. Show these to the user before animating when the direction is new.
 
+### Drawing characters
+Reuse first: `TabbyCat`, `Worker`, `StudentKid`, `HelperRobot` in `src/components/brand/`.
+For a new one:
+- Build it from a few large shapes, back to front: rear hair or tail, body, limbs, head, face.
+- One ink colour and outline weight across the cast; flat fills; one shade tone at most.
+- Big head and eyes. The silhouette must still read when the still is shrunk to phone size.
+- A mood changes brows or eyes AND mouth together. One changed line is not an expression.
+- Draw limbs as two strokes (thick ink, then thinner colour) so joints stay outlined.
+- Expose knobs as props (mood, blink, look, arm). The video drives them from the frame.
+- Render a sheet of every state (`npm run sheet` shows the pattern) and fix it before animating.
+
 ## 5. Motion
 - Give the main object a move that explains something. Decorative motion comes last.
 - Anticipate, act, settle. Vary easing: heavy things accelerate, light things drift.
 - Lock actions to the spoken word, then hold long enough to be read (about 1 s or more).
 - Keep one focal movement at a time.
+
+### Camera and cuts
+Primitives: `Camera` and `Transition` in `src/components/primitives/`.
+- Move the camera to explain: push in to show a detail, pull back to show the whole, pan to follow
+  something travelling. If you cannot say what the move shows, hold still.
+- Plan the move in the picture plan's "what CHANGES" column, and lock its keys to spoken phrases.
+- Draw the scene larger than the frame when you pan. Captions and background stay outside the camera.
+- Hard cuts stay the default. Use `Transition` at a change of idea, about one in three cuts.
+- Check the middle frame of every transition and frame 0 (the thumbnail), not only the key frames.
 
 ## 6. Review the render, not the code
 Render the whole video, then make a contact sheet:

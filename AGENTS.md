@@ -174,6 +174,14 @@ Example: `KucingNyawa` uses the data-driven path end to end
 (`src/videos/voice/kucing.txt` → `public/narration/kucing/` →
 `kucing-nyawa-beats.tsx` → `Kinetic`).
 
+### Recorded voice instead of TTS
+
+When the user supplies the voice (WAV/MP3), do not run `tts`. Run
+`npm run transcribe -- --name <name> --file <audio> --lang id`, read the
+printed text, and rerun with `--replace heard=correct` for misheard words.
+The output has the same shape as TTS narration, so captions and voice locks
+work unchanged. The voice sets the runtime; plan beats around its pauses.
+
 ### No-noise audio rule (mandatory)
 
 SFX must be **clean, short, tonal events** — never noise beds. A viewer reports
@@ -330,8 +338,8 @@ Gotchas that stay true whenever it is reinstalled:
 
 ## Rendering
 
-- Use `npm run render` for `KucingNyawa` (the only registered composition),
-  `npm run render:all` for every composition, or
+- Use `npm run render` for `KucingNyawa`, `npm run render:all` for every
+  composition in `src/root.tsx`, or
   `npm run still -- <CompositionId> out/check.png --frame=N`
   for quick single-frame checks.
 - `remotion.config.ts` already sets VPS-friendly options (`concurrency=2`,
