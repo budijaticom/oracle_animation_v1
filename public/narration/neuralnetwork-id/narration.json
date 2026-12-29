@@ -3,7 +3,6 @@
  "duration": 60.528,
  "voice": "user-upload",
  "lang": "id",
- "gap": null,
  "source": "user WAV, transcribed with faster-whisper small (id)",
  "words": [
   {

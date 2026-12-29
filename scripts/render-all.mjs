@@ -22,6 +22,7 @@ const FILE = {
   Burnout: 'burnout',
   Crypto: 'crypto',
   Neuro: 'neuro',
+  NeuralNetworkId: 'neuralnetworkid',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})
