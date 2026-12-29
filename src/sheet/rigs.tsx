@@ -1,0 +1,74 @@
+/** Every rig at the limits of its controls, one row per rig. Check joints, hands and faces by eye. */
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {CryptoKid} from '../characters/CryptoKid';
+import {HelperRobot} from '../characters/HelperRobot';
+import {NeuronKid} from '../characters/NeuronKid';
+import {Person} from '../characters/Person';
+import {Presenter} from '../characters/Presenter';
+import Starfish from '../characters/Starfish';
+import {StudentKid} from '../characters/StudentKid';
+import {TabbyCat} from '../characters/TabbyCat';
+import {Worker} from '../characters/Worker';
+import {theme} from '../theme';
+
+type Row = {name: string; scale: number; y: number; poses: [string, React.ReactNode][]};
+
+const ROWS: Row[] = [
+  {name: 'NeuronKid', scale: 0.6, y: 190, poses: [
+    ['point 0', <NeuronKid />], ['point .5', <NeuronKid point={0.5} />], ['point 1', <NeuronKid point={1} />],
+    ['surprised', <NeuronKid surprised point={0.7} />], ['thinking', <NeuronKid thinking />], ['blink, tilt', <NeuronKid blink tilt={-8} />],
+  ]},
+  {name: 'CryptoKid', scale: 0.6, y: 190, poses: [
+    ['point 0', <CryptoKid />], ['point .5', <CryptoKid point={0.5} />], ['point 1', <CryptoKid point={1} />],
+    ['surprised', <CryptoKid surprised />], ['happy', <CryptoKid happy />], ['no key, blink', <CryptoKid showKey={false} blink />],
+  ]},
+  {name: 'Worker', scale: 0.48, y: 180, poses: [
+    ['charge 1', <Worker charge={1} happy />], ['charge .5', <Worker charge={0.5} />], ['charge 0', <Worker charge={0} tired />],
+    ['slump 12', <Worker charge={0.2} worried slump={12} />], ['no desk', <Worker desk={false} />], ['no desk, slump', <Worker desk={false} charge={0.2} slump={12} tired />],
+  ]},
+  {name: 'Presenter', scale: 0.5, y: 260, poses: [
+    ['calm', <Presenter />], ['open .5', <Presenter open={0.5} />], ['open 1', <Presenter open={1} />],
+    ['shock, open 1', <Presenter mood="shock" open={1} />], ['confused', <Presenter mood="confused" />], ['blink / blank', <Presenter blank />],
+  ]},
+  {name: 'StudentKid', scale: 0.52, y: 300, poses: [
+    ['neutral', <StudentKid />], ['wave -40', <StudentKid mood="happy" wave={-40} />], ['wave -16', <StudentKid wave={-16} mood="curious" />],
+    ['wave 40', <StudentKid wave={40} mood="surprised" />], ['sad, look -1', <StudentKid mood="sad" look={-1} />], ['blink', <StudentKid blink />],
+  ]},
+  {name: 'HelperRobot', scale: 0.55, y: 210, poses: [
+    ['arm 0', <HelperRobot />], ['arm -45', <HelperRobot arm={-45} mood="happy" />], ['arm -90', <HelperRobot arm={-90} mood="surprised" />],
+    ['arm 60', <HelperRobot arm={60} mood="sad" />], ['curious', <HelperRobot mood="curious" />], ['blink', <HelperRobot blink />],
+  ]},
+  {name: 'TabbyCat', scale: 0.5, y: 190, poses: [
+    ['legs 1', <TabbyCat />], ['legs 0', <TabbyCat legs={0} />], ['hind .3, sway', <TabbyCat legs={0.55} hindLegs={0.3} sway={16} />],
+    ['front half', <TabbyCat part="front" />], ['rear half', <TabbyCat part="rear" sway={-16} />], ['scared, blink', <TabbyCat scared blink />],
+  ]},
+  {name: 'Starfish', scale: 0.65, y: 180, poses: [
+    ['open', <Starfish />], ['blink', <Starfish blink />], ['worried', <Starfish worried />],
+    ['worried, blink', <Starfish worried blink />], ['r 110', <Starfish r={110} />], ['outline', <Starfish outline fill="none" />],
+  ]},
+  {name: 'Person', scale: 0.42, y: 340, poses: [
+    ['sit', <Person pose="sit" />], ['walk a', <Person pose="walk" t={0.22} />], ['walk b', <Person pose="walk" t={0.67} />],
+    ['point left', <Person pose="point" facing={-1} role="teacher" />], ['talking', <Person open={0.8} role="mother" mood="sad" />], ['sit, scammer', <Person pose="sit" role="scammer" mood="sly" />],
+  ]},
+];
+
+export const RIGS_HEIGHT = ROWS.length * 420;
+
+export const RigSheet: React.FC = () => (
+  <AbsoluteFill style={{background: '#f5edda'}}>
+    <svg width={2400} height={RIGS_HEIGHT}>
+      {ROWS.map((row, r) => (
+        <g key={row.name} transform={`translate(0 ${r * 420})`}>
+          <path d="M0 418 h2400" stroke="#c9bda0" strokeWidth={4} />
+          {row.poses.map(([label, node], i) => (
+            <g key={label}>
+              <g transform={`translate(${200 + i * 400} ${row.y}) scale(${row.scale})`}>{node}</g>
+              <text x={200 + i * 400} y={406} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={800} fontSize={28} fill="#26180e">{`${row.name} · ${label}`}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+  </AbsoluteFill>
+);

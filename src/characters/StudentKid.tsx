@@ -18,7 +18,7 @@ type Props = {
   /** Where the eyes point, -1 (left) to 1 (right). */
   look?: number;
   blink?: boolean;
-  /** Raised arm angle in degrees (try sin(frame) * 16). Omit to keep the arm down. */
+  /** Swing of the raised forearm in degrees, limited to -16..45 (try sin(frame) * 16). Omit to keep the arm down. */
   wave?: number;
 };
 
@@ -45,19 +45,33 @@ export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, 
   const {line, skin, hair, shirt, shirtShade} = STUDENT;
   const ink = {stroke: line, strokeWidth: 11, strokeLinejoin: 'round' as const};
   const [left, right, both] = BROW[mood];
+  const sleeve = (d: string) => (
+    <>
+      <path d={d} fill="none" stroke={line} strokeWidth={86} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={shirt} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
   return (
     <g>
       <ellipse cx={150} cy={-215} rx={62} ry={105} transform="rotate(32 150 -215)" fill={hair} {...ink} />
       <ellipse cy={-175} rx={182} ry={190} fill={hair} {...ink} />
+      {/* arms hang from the shoulders, behind the shirt; the right one lifts to wave */}
+      {[-1, 1].map((side) =>
+        side === 1 && wave !== undefined ? null : (
+          <g key={side}>{sleeve(`M${side * 125} 95 Q${side * 212} 130 ${side * 215} 287`)}</g>
+        ),
+      )}
       <path d="M-190 330 Q-190 20 -60 -5 L60 -5 Q190 20 190 330 Z" fill={shirt} {...ink} />
-      <path d="M-112 140 L-122 320 M112 140 L122 320" stroke={shirtShade} strokeWidth={11} strokeLinecap="round" />
       <rect x={-36} y={-55} width={72} height={80} rx={30} fill={skin} {...ink} />
       <path d="M-70 -8 Q0 70 70 -8" fill="none" stroke={shirtShade} strokeWidth={26} strokeLinecap="round" />
       {wave === undefined ? null : (
-        <g transform={`translate(150 100) rotate(${wave})`}>
-          <path d="M0 0 L95 -20 L120 -170" fill="none" stroke={line} strokeWidth={86} strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M0 0 L95 -20 L120 -170" fill="none" stroke={shirt} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={123} cy={-205} r={44} fill={skin} {...ink} />
+        <g>
+          {sleeve('M140 105 L265 160')}
+          {/* the forearm swings from the elbow, out beside the head */}
+          <g transform={`translate(265 160) rotate(${Math.max(-16, Math.min(45, wave))})`}>
+            {sleeve('M0 0 L50 -175')}
+            <circle cx={55} cy={-205} r={44} fill={skin} {...ink} />
+          </g>
         </g>
       )}
       {[-145, 145].map((x) => <circle key={x} cx={x} cy={-150} r={28} fill={skin} {...ink} />)}

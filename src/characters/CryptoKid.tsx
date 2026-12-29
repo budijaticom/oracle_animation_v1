@@ -93,7 +93,7 @@ export const CryptoKid: React.FC<Props> = ({
       <line x1={0} y1={80} x2={0} y2={240} stroke={m.jacketShade} strokeWidth={8} />
 
       {/* left arm — down, or raised to point/wave */}
-      <g transform={`rotate(${-40 * point} -84 70)`}>
+      <g transform={`rotate(${110 * Math.max(0, Math.min(1, point))} -84 74)`}>
         <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
         <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.jacket} strokeWidth={44} strokeLinecap="round" />
         <circle cx={-104} cy={224} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
@@ -103,18 +103,17 @@ export const CryptoKid: React.FC<Props> = ({
       <g>
         <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
         <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.jacket} strokeWidth={44} strokeLinecap="round" />
-        <circle cx={118} cy={214} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
         {showKey ? (
-          <g transform="translate(150 190) rotate(-18)">
+          <g transform="translate(118 214) rotate(22) translate(0 -10)">
             {/* big brass key */}
             <rect x={-16} y={-96} width={32} height={150} rx={14} fill={m.ochre} stroke={m.ink} strokeWidth={9} />
-            <circle cx={0} cy={-96} r={44} fill="none" stroke={m.ink} strokeWidth={9} />
-            <circle cx={0} cy={-96} r={44} fill={m.ochre} opacity={0.92} />
+            <circle cx={0} cy={-96} r={44} fill={m.ochre} stroke={m.ink} strokeWidth={9} />
             <circle cx={0} cy={-96} r={20} fill={m.paper} stroke={m.ink} strokeWidth={7} />
             <rect x={-10} y={44} width={20} height={18} fill={m.ochre} stroke={m.ink} strokeWidth={7} />
             <rect x={-10} y={62} width={30} height={16} fill={m.ochre} stroke={m.ink} strokeWidth={7} />
           </g>
         ) : null}
+        <circle cx={118} cy={214} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
       </g>
 
       {/* ---- head ---- */}

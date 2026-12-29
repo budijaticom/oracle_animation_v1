@@ -15,7 +15,7 @@ export const ROBOT = {
 type Props = {
   mood?: Mood;
   blink?: boolean;
-  /** Right arm angle in degrees; 0 hangs out to the side, about -45 is a raised wave (beyond that the head hides the hand). */
+  /** Right arm angle in degrees; 0 hangs out to the side, about -45 is a raised wave. Limited to -50..90 so the hand stays in view. */
   arm?: number;
 };
 
@@ -59,7 +59,7 @@ export const HelperRobot: React.FC<Props> = ({mood = 'neutral', blink, arm = 0})
       <rect x={-95} y={110} width={190} height={150} rx={60} fill={shell} {...ink} />
       <circle cy={175} r={30} fill={trim} {...ink} />
       {limb('M-95 150 L-165 185', [-172, 188])}
-      <g transform={`translate(95 150) rotate(${arm})`}>{limb('M0 0 L80 20', [90, 23])}</g>
+      <g transform={`translate(95 150) rotate(${Math.max(-50, Math.min(90, arm))})`}>{limb('M0 0 L80 20', [90, 23])}</g>
       {[-175, 135].map((x) => <rect key={x} x={x} y={-40} width={40} height={90} rx={18} fill={trim} {...ink} />)}
       <rect x={-150} y={-135} width={300} height={250} rx={90} fill={shell} {...ink} />
       <rect x={-115} y={-90} width={230} height={160} rx={55} fill={screen} {...ink} />

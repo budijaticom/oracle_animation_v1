@@ -33,15 +33,15 @@ export const Presenter: React.FC<Props> = ({open = 0, mood = 'calm', blank, blin
             </g>
           ))}
           <path d="M0 -165 L-12 -118 L6 -112" fill="none" stroke="#b87a52" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-          {mood === 'shock' ? (
-            <ellipse cy={-62} rx={26} ry={32} fill="#7a2e3d" />
-          ) : mood === 'confused' ? (
-            <path d="M-40 -62 L-12 -72 L14 -60 L40 -68" fill="none" stroke="#7a2e3d" strokeWidth={10} strokeLinecap="round" />
-          ) : open > 0.08 ? (
+          {open > 0.08 ? (
             <g>
               <ellipse cy={-65} rx={46 - open * 8} ry={7 + open * 32} fill="#7a2e3d" />
               <rect x={-28} y={-70 - open * 25} width={56} height={11} rx={5} fill="#fff" />
             </g>
+          ) : mood === 'shock' ? (
+            <ellipse cy={-62} rx={26} ry={32} fill="#7a2e3d" />
+          ) : mood === 'confused' ? (
+            <path d="M-40 -62 L-12 -72 L14 -60 L40 -68" fill="none" stroke="#7a2e3d" strokeWidth={10} strokeLinecap="round" />
           ) : (
             <path d="M-40 -70 L0 -55 L40 -70" fill="none" stroke="#7a2e3d" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
           )}

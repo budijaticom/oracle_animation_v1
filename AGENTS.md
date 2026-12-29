@@ -82,6 +82,9 @@ Whenever you generate, draw, or export an asset, follow this checklist:
 
 ## Project structure
 
+The asset list is `ASSETS.md`; read it before drawing.
+
+
 ```
 src/characters/    people, animals, mascots (reuse before drawing a new one)
 src/props/         objects a scene uses: phone, shield, money, labels

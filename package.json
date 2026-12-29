@@ -14,7 +14,9 @@
     "transcribe": "python3 scripts/transcribe.py",
     "sfx": "node scripts/sfx.mjs",
     "sheet": "remotion still src/sheet/index.tsx CharacterSheet out/characters.png",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "gallery": "node scripts/gallery.mjs",
+    "check:assets": "node scripts/check-assets.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.1",

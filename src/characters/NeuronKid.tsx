@@ -100,13 +100,15 @@ export const NeuronKid: React.FC<Props> = ({
       <path d="M 30 44 L 6 120 L 0 60 Z" fill={m.coatShade} stroke={m.ink} strokeWidth={7} strokeLinejoin="round" />
       {/* coat pocket */}
       <rect x={44} y={150} width={56} height={44} rx={8} fill="none" stroke={m.ink} strokeWidth={7} />
-      {/* shirt + bow tie (accents the kid's chest) */}
-      <path d="M -14 60 q 14 20 28 0 l -6 -18 h -16 Z" fill={m.teal} stroke={m.ink} strokeWidth={6} />
-      <circle cx={-16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
-      <circle cx={16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
+      <g transform="translate(0 26)">
+        {/* shirt + bow tie (accents the kid's chest) */}
+        <path d="M -14 60 q 14 20 28 0 l -6 -18 h -16 Z" fill={m.teal} stroke={m.ink} strokeWidth={6} />
+        <circle cx={-16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
+        <circle cx={16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
+      </g>
 
       {/* left arm — down, or raised to point/sketch */}
-      <g transform={`rotate(${-40 * point} -84 70)`}>
+      <g transform={`rotate(${110 * Math.max(0, Math.min(1, point))} -84 74)`}>
         <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
         <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.coat} strokeWidth={44} strokeLinecap="round" />
         <circle cx={-104} cy={224} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
@@ -116,16 +118,16 @@ export const NeuronKid: React.FC<Props> = ({
       <g>
         <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
         <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.coat} strokeWidth={44} strokeLinecap="round" />
-        <circle cx={118} cy={214} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
         {showPencil ? (
-          <g transform="translate(140 192) rotate(24)">
+          <g transform="translate(118 214) rotate(24) translate(0 -10)">
             {/* red pencil */}
             <rect x={-13} y={-110} width={26} height={150} rx={10} fill={m.red} stroke={m.ink} strokeWidth={8} />
             <path d="M -13 40 h 26 l -13 44 Z" fill="#f7e3b0" stroke={m.ink} strokeWidth={8} strokeLinejoin="round" />
-            <path d="M -13 -110 h 26 l -6 -26 h -14 Z" fill="#f7e3b0" stroke={m.ink} strokeWidth={8} strokeLinejoin="round" />
+            <rect x={-13} y={-132} width={26} height={26} rx={8} fill="#f29bb0" stroke={m.ink} strokeWidth={8} />
             <line x1={0} y1={-106} x2={0} y2={34} stroke={m.ink} strokeWidth={5} opacity={0.25} />
           </g>
         ) : null}
+        <circle cx={118} cy={214} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
       </g>
 
       {/* ---- head ---- */}

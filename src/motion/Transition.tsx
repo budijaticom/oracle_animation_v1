@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 
-export type TransitionKind = 'zoom' | 'whip-left' | 'whip-up' | 'iris';
+export type TransitionKind = 'zoom' | 'whip-left' | 'whip-up' | 'iris' | 'swipe-down' | 'glitch';
 
 type Props = {
   /** Cut point in seconds. The move is centred on it. */
@@ -38,6 +38,14 @@ export const Transition: React.FC<Props> = ({at, kind, seconds = 0.5, from, to})
   } else if (kind === 'whip-up') {
     out = {transform: `translateY(${-height * e}px)`};
     into = {transform: `translateY(${height * (1 - e)}px)`};
+  } else if (kind === 'swipe-down') {
+    // The new scene drops over the old one.
+    into = {transform: `translateY(${-height * (1 - e)}px)`};
+  } else if (kind === 'glitch') {
+    // Sideways jumps, strongest at the middle, with a hard swap there.
+    const jump = Math.sin(frame * 12.9) * 90 * Math.sin(p * Math.PI);
+    out = {transform: `translateX(${jump}px)`, opacity: p < 0.5 ? 1 : 0};
+    into = {transform: `translateX(${-jump}px)`, opacity: p < 0.5 ? 0 : 1};
   } else {
     into = {clipPath: `circle(${(e * Math.hypot(width, height)) / 2}px at 50% 50%)`};
   }

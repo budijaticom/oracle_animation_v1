@@ -36,6 +36,10 @@ Also give every row a **camera** and a **background**. Then check:
 Lay out new videos as `src/videos/<name>/` (see `AGENTS.md`, Project structure) and copy the
 shape of `src/videos/deepfake-id-vivid/`: one file per scene, times in `timing.ts`.
 
+Before drawing anything, read `ASSETS.md`. Reuse what is there. A new drawing goes into
+`src/characters`, `props`, `backgrounds` or `motion`, then into `ASSETS.md` and the gallery
+(`npm run gallery`); finish with `npm run check:assets`.
+
 ## 4. Stills first
 Build each beat's key frame with no animation. Render one still per beat and look at them
 together. Fix composition and size here: the subject should fill the frame, and text must

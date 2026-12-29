@@ -5,6 +5,10 @@ import {HelperRobot} from '../characters/HelperRobot';
 import {Mood, StudentKid} from '../characters/StudentKid';
 import {theme} from '../theme';
 import '../lib/fonts';
+import {PeopleSheet, PlacesSheet, PropsSheet} from './gallery';
+import {MotionDemo, MOTION_FRAMES} from './motion-demo';
+import {OthersSheet} from './others';
+import {RigSheet, RIGS_HEIGHT} from './rigs';
 
 const MOODS: Mood[] = ['neutral', 'happy', 'curious', 'surprised', 'sad'];
 const EXTRA = ['blink', 'look / wave'];
@@ -33,4 +37,14 @@ const Sheet: React.FC = () => (
   </AbsoluteFill>
 );
 
-registerRoot(() => <Composition id="CharacterSheet" component={Sheet} durationInFrames={1} fps={30} width={1600} height={2480} />);
+registerRoot(() => (
+  <>
+    <Composition id="CharacterSheet" component={Sheet} durationInFrames={1} fps={30} width={1600} height={2480} />
+    <Composition id="People" component={PeopleSheet} durationInFrames={1} fps={30} width={2000} height={2500} />
+    <Composition id="Places" component={PlacesSheet} durationInFrames={1} fps={30} width={3240} height={960} />
+    <Composition id="Props" component={PropsSheet} durationInFrames={1} fps={30} width={2000} height={2040} />
+    <Composition id="Others" component={OthersSheet} durationInFrames={1} fps={30} width={2400} height={1900} />
+    <Composition id="Rigs" component={RigSheet} durationInFrames={1} fps={30} width={2400} height={RIGS_HEIGHT} />
+    <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
+  </>
+));

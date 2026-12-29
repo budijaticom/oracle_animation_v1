@@ -53,6 +53,18 @@ export const Worker: React.FC<Props> = ({
   const gauge = c >= 0.66 ? WORKER.good : c >= 0.33 ? WORKER.ok : WORKER.low;
   // body slumps as charge drops (or via slump prop)
   const droop = slump + (1 - c) * 8;
+  // At a desk the body bends at the hips and the desk and hands stay put.
+  const HIP = 280;
+  const lean = desk ? `rotate(${droop} 0 ${HIP})` : undefined;
+  const rad = (droop * Math.PI) / 180;
+  const shoulder = (x: number) => [
+    x * Math.cos(rad) - (70 - HIP) * Math.sin(rad),
+    HIP + x * Math.sin(rad) + (70 - HIP) * Math.cos(rad),
+  ];
+  const deskArms = [-1, 1].map((side) => {
+    const [x, y] = shoulder(side * 92);
+    return `M ${x} ${y} Q ${side * 195} 190 ${side * 172} 312`;
+  });
 
   // mouth by expression
   const mouth = worried
@@ -88,21 +100,26 @@ export const Worker: React.FC<Props> = ({
       : 'M -58 -36 l 30 -6 M 28 -42 l 30 6';
 
   return (
-    <g transform={`rotate(${droop})`}>
+    <g transform={desk ? undefined : `rotate(${droop})`}>
       {/* ---- body ---- */}
+      <g transform={lean}>
       {/* torso */}
       <path d="M -96 40 q -14 150 6 240 q 90 34 180 0 q 20 -90 6 -240 Z" fill={WORKER.shirt} stroke={WORKER.line} strokeWidth={10} strokeLinejoin="round" />
       {/* collar */}
       <path d="M -34 40 q 34 30 68 0" fill={WORKER.shirtShade} stroke={WORKER.line} strokeWidth={7} strokeLinecap="round" />
-      {/* left arm resting down */}
-      <path d="M -92 70 q -34 90 -18 176" fill="none" stroke={WORKER.line} strokeWidth={64} strokeLinecap="round" />
-      <path d="M -92 70 q -34 90 -18 176" fill="none" stroke={WORKER.shirt} strokeWidth={48} strokeLinecap="round" />
-      {/* right arm raised toward the keyboard */}
-      <path d="M 92 70 q 44 60 40 150" fill="none" stroke={WORKER.line} strokeWidth={64} strokeLinecap="round" />
-      <path d="M 92 70 q 44 60 40 150" fill="none" stroke={WORKER.shirt} strokeWidth={48} strokeLinecap="round" />
-      {/* hands */}
-      <circle cx={-112} cy={250} r={30} fill={WORKER.skin} stroke={WORKER.line} strokeWidth={9} />
-      <circle cx={136} cy={222} r={30} fill={WORKER.skin} stroke={WORKER.line} strokeWidth={9} />
+      {desk ? null : (
+        <g>
+          {/* left arm resting down */}
+          <path d="M -92 70 q -34 90 -18 176" fill="none" stroke={WORKER.line} strokeWidth={64} strokeLinecap="round" />
+          <path d="M -92 70 q -34 90 -18 176" fill="none" stroke={WORKER.shirt} strokeWidth={48} strokeLinecap="round" />
+          {/* right arm raised toward the keyboard */}
+          <path d="M 92 70 q 44 60 40 150" fill="none" stroke={WORKER.line} strokeWidth={64} strokeLinecap="round" />
+          <path d="M 92 70 q 44 60 40 150" fill="none" stroke={WORKER.shirt} strokeWidth={48} strokeLinecap="round" />
+          {/* hands */}
+          <circle cx={-112} cy={250} r={30} fill={WORKER.skin} stroke={WORKER.line} strokeWidth={9} />
+          <circle cx={136} cy={222} r={30} fill={WORKER.skin} stroke={WORKER.line} strokeWidth={9} />
+        </g>
+      )}
 
       {/* ---- chest battery gauge (the carrying visual) ---- */}
       <g transform="translate(0 150)">
@@ -121,6 +138,19 @@ export const Worker: React.FC<Props> = ({
         ))}
       </g>
 
+      </g>
+
+      {/* arms reaching to the desk */}
+      {desk
+        ? deskArms.map((d) => (
+            <g key={d} fill="none" strokeLinecap="round">
+              <path d={d} stroke={WORKER.line} strokeWidth={64} />
+              <path d={d} stroke={WORKER.shirt} strokeWidth={48} />
+            </g>
+          ))
+        : null}
+
+      <g transform={lean}>
       {/* ---- head ---- */}
       <g transform="translate(0 -10)">
         {/* neck */}
@@ -150,16 +180,20 @@ export const Worker: React.FC<Props> = ({
         ) : null}
       </g>
 
+      </g>
+
       {/* ---- desk + laptop in front ---- */}
       {desk ? (
         <g transform="translate(0 330)">
           <rect x={-320} y={0} width={640} height={30} rx={10} fill={WORKER.line} />
-          {/* laptop base + screen */}
-          <g transform="translate(0 -96)">
-            <path d="M -150 96 l 300 0 l -24 40 l -252 0 Z" fill="#8a99a6" stroke={WORKER.line} strokeWidth={9} strokeLinejoin="round" />
-            <rect x={-140} y={-70} width={280} height={170} rx={14} fill="#aab8c2" stroke={WORKER.line} strokeWidth={9} />
-            <rect x={-124} y={-54} width={248} height={138} rx={8} fill={c > 0.33 ? '#cfe3e0' : '#d8cdb8'} />
-          </g>
+          {/* laptop base + screen, low enough to leave the gauge in view */}
+          <path d="M -130 -12 l 260 0 l -16 14 l -228 0 Z" fill="#8a99a6" stroke={WORKER.line} strokeWidth={9} strokeLinejoin="round" />
+          <rect x={-115} y={-108} width={230} height={98} rx={12} fill="#aab8c2" stroke={WORKER.line} strokeWidth={9} />
+          <rect x={-101} y={-95} width={202} height={72} rx={7} fill={c > 0.33 ? '#cfe3e0' : '#d8cdb8'} />
+          {/* hands on the desk, either side of the laptop */}
+          {[-172, 172].map((x) => (
+            <circle key={x} cx={x} cy={-14} r={30} fill={WORKER.skin} stroke={WORKER.line} strokeWidth={9} />
+          ))}
         </g>
       ) : null}
     </g>

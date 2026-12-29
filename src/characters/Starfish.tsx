@@ -70,7 +70,7 @@ const Starfish: React.FC<StarfishProps> = ({
         <g>
           {[-1, 1].map((s) =>
             blink ? (
-              <path key={s} d={`M${s * r * 0.13} ${-r * 0.05} q${s * r * 0.1} ${r * 0.06} ${s * r * 0.2} 0`} fill="none" stroke={STAR.ink} strokeWidth={9} strokeLinecap="round" />
+              <path key={s} d={`M${s * r * 0.03} ${-r * 0.05} q${s * r * 0.1} ${r * 0.06} ${s * r * 0.2} 0`} fill="none" stroke={STAR.ink} strokeWidth={9} strokeLinecap="round" />
             ) : (
               <g key={s} transform={`translate(${s * r * 0.13} ${-r * 0.04})`}>
                 <ellipse rx={r * 0.07} ry={worried ? r * 0.085 : r * 0.07} fill="#fff" stroke={STAR.ink} strokeWidth={7} />
