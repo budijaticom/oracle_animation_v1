@@ -16,7 +16,8 @@
     "sheet": "remotion still src/sheet/index.tsx CharacterSheet out/characters.png",
     "typecheck": "tsc --noEmit",
     "gallery": "node scripts/gallery.mjs",
-    "check:assets": "node scripts/check-assets.mjs"
+    "check:assets": "node scripts/check-assets.mjs",
+    "check:renders": "node scripts/check-renders.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.1",
