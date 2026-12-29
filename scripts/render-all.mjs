@@ -16,6 +16,7 @@ import {execSync} from 'node:child_process';
 // keeps their sources and filenames).
 const FILE = {
   SeminarMotivasi: 'seminar-motivasi',
+  KeyboardLayouts: 'keyboard-layouts',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})
