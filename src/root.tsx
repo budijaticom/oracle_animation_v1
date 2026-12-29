@@ -9,6 +9,7 @@ import {DURATION_FRAMES as WhyAiFrames} from './videos/whyai-beats';
 import {WhyAi} from './videos/whyai';
 import {Burnout, BURNOUT_FRAMES} from './videos/burnout';
 import {Crypto, CRYPTO_FRAMES} from './videos/crypto';
+import {Neuro, NEURO_FRAMES} from './videos/neuro';
 
 /**
  * Register every video here. One <Composition> per finished video.
@@ -65,6 +66,14 @@ export const RemotionRoot: React.FC = () => {
       id="Crypto"
       component={Crypto}
       durationInFrames={CRYPTO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Neuro"
+      component={Neuro}
+      durationInFrames={NEURO_FRAMES}
       fps={FPS}
       width={1080}
       height={1920}

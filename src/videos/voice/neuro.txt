@@ -1,0 +1,11 @@
+Your brain runs on about 86 billion neurons. One neuron takes in signals through branches called dendrites, adds them up, and if the total is strong enough, it fires down one long cable, the axon.
+
+In 1943, Warren McCulloch and Walter Pitts copied that into a recipe. Number the inputs, give each one a weight, add them up, and fire if the total passes a threshold.
+
+In 1958, Frank Rosenblatt's perceptron learned by nudging those weights up and down until its answers stopped being wrong. Nobody typed a single rule.
+
+Today's networks stack millions of these units in layers: an input layer, hidden layers in the middle, and an output layer.
+
+In 1986, backpropagation showed how to trace each wrong answer back to the weights that caused it, and nudge them. See a dog, miss, adjust, repeat.
+
+It's a loose borrowing, not a copy. But it turned a cell biology fact into a recipe a computer could run.

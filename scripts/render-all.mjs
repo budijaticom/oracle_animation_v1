@@ -21,6 +21,7 @@ const FILE = {
   WhyAi: 'whyai',
   Burnout: 'burnout',
   Crypto: 'crypto',
+  Neuro: 'neuro',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})
