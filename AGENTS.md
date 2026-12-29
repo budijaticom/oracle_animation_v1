@@ -80,6 +80,34 @@ Whenever you generate, draw, or export an asset, follow this checklist:
 6. **Keep generated code minimal and focused**; do not add one-off styling in
    video files when a reusable primitive or brand component can carry it.
 
+## Project structure
+
+```
+src/characters/    people, animals, mascots (reuse before drawing a new one)
+src/props/         objects a scene uses: phone, shield, money, labels
+src/backgrounds/   full-frame backdrops, kept outside the camera
+src/motion/        Camera, Transition, timing helpers (useT, pop, slide, prog)
+src/styles/        palettes: notebook.ts, vivid.ts
+src/components/    older shared pieces (captions, diagrams, brand marks)
+src/videos/<name>/ index.tsx (order + audio), timing.ts, plan.md, scenes/*.tsx
+```
+
+New videos use the folder layout; older single-file videos move only when edited
+heavily. Reference implementation: `src/videos/deepfake-id-vivid/`.
+
+## Styles
+
+Pick one per video and name it in `plan.md`.
+
+- **notebook**: warm paper, dark ink, one accent. Calm, diagram-led.
+- **vivid**: a saturated background per place or mood, flat characters, white
+  cards, frequent camera moves. Story-led, made for TikTok.
+
+`vivid` is an approved exception to the anti-slop list below for gradients,
+drifting dots and navy/violet/cyan scene colours. Still forbidden in both: glow
+on everything, the same entrance on every element, slogan copy, and icon-only
+scenes.
+
 ## Anti-slop design rules
 
 "AI slop" is the default look you get when no point of view is chosen: dark

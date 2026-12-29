@@ -1,8 +1,8 @@
 /** Character sheet: every mood on one still. Run `npm run sheet`, then look at out/characters.png. */
 import React from 'react';
 import {AbsoluteFill, Composition, registerRoot} from 'remotion';
-import {HelperRobot} from '../components/brand/HelperRobot';
-import {Mood, StudentKid} from '../components/brand/StudentKid';
+import {HelperRobot} from '../characters/HelperRobot';
+import {Mood, StudentKid} from '../characters/StudentKid';
 import {theme} from '../theme';
 import '../lib/fonts';
 

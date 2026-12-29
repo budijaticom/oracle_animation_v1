@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrent
 import {SfxCue} from '../audio/SfxCue';
 import type {Narration} from '../audio/types';
 import {KaraokeCaption} from '../components/primitives/KaraokeCaption';
-import {WORKER, Worker} from '../components/brand/Worker';
+import {WORKER, Worker} from '../characters/Worker';
 import {findPhrase} from '../lib/kinetic-gen';
 import {theme} from '../theme';
 import narrationJson from '../../public/narration/burnout/narration.json';

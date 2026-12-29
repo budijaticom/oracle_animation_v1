@@ -23,6 +23,7 @@ const FILE = {
   Crypto: 'crypto',
   Neuro: 'neuro',
   NeuralNetworkId: 'neuralnetworkid',
+  DeepfakeIdVivid: 'deepfakeid-vivid',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})

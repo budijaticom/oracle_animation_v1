@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrent
 import {SfxCue} from '../audio/SfxCue';
 import type {Narration} from '../audio/types';
 import {KaraokeCaption} from '../components/primitives/KaraokeCaption';
-import Starfish from '../components/brand/Starfish';
+import Starfish from '../characters/Starfish';
 import {findPhrase} from '../lib/kinetic-gen';
 import {theme} from '../theme';
 import narrationJson from '../../public/narration/bintanglaut/narration.json';

@@ -1,5 +1,5 @@
 import React from 'react';
-import {theme} from '../../theme';
+import {theme} from '../theme';
 
 export const WORKER = {
   line: '#22303d', // ink — soft charcoal, not black

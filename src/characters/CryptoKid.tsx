@@ -1,5 +1,5 @@
 import React from 'react';
-import {theme} from '../../theme';
+import {theme} from '../theme';
 
 /** Mid-century "technical manual" palette shared by the crypto video + rig. */
 export const CRYPTO = {

@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrent
 import {SfxCue} from '../audio/SfxCue';
 import type {Narration} from '../audio/types';
 import {KaraokeCaption} from '../components/primitives/KaraokeCaption';
-import {NEURO, NeuronKid} from '../components/brand/NeuronKid';
+import {NEURO, NeuronKid} from '../characters/NeuronKid';
 import {findPhrase} from '../lib/kinetic-gen';
 import {theme} from '../theme';
 import narrationJson from '../../public/narration/neuro/narration.json';

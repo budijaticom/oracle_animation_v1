@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrent
 import {SfxCue} from '../audio/SfxCue';
 import type {Narration} from '../audio/types';
 import {KaraokeCaption} from '../components/primitives/KaraokeCaption';
-import {CryptoKid, CRYPTO} from '../components/brand/CryptoKid';
+import {CryptoKid, CRYPTO} from '../characters/CryptoKid';
 import {findPhrase} from '../lib/kinetic-gen';
 import {theme} from '../theme';
 import narrationJson from '../../public/narration/crypto/narration.json';

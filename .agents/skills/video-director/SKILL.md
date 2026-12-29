@@ -27,13 +27,22 @@ Write `src/videos/<name>.plan.md`, one row per beat:
 - Name one visual that carries through the video and transforms from beat to beat.
 - Captions already show the words. On-screen type is for a number, a name or a punchline.
 
+Also give every row a **camera** and a **background**. Then check:
+- Something acts in every scene: a call rings, money flies, a face is built. Icons with
+  labels are not a scene.
+- The background says where we are or how it feels.
+- The main subject is at least 60% of the frame width.
+
+Lay out new videos as `src/videos/<name>/` (see `AGENTS.md`, Project structure) and copy the
+shape of `src/videos/deepfake-id-vivid/`: one file per scene, times in `timing.ts`.
+
 ## 4. Stills first
 Build each beat's key frame with no animation. Render one still per beat and look at them
 together. Fix composition and size here: the subject should fill the frame, and text must
 read on a phone. Show these to the user before animating when the direction is new.
 
 ### Drawing characters
-Reuse first: `TabbyCat`, `Worker`, `StudentKid`, `HelperRobot` in `src/components/brand/`.
+Reuse first: `TabbyCat`, `Worker`, `StudentKid`, `HelperRobot` in `src/characters/`.
 For a new one:
 - Build it from a few large shapes, back to front: rear hair or tail, body, limbs, head, face.
 - One ink colour and outline weight across the cast; flat fills; one shade tone at most.
@@ -50,7 +59,10 @@ For a new one:
 - Keep one focal movement at a time.
 
 ### Camera and cuts
-Primitives: `Camera` and `Transition` in `src/components/primitives/`.
+Primitives: `Camera` and `Transition` in `src/motion/`.
+- A push of 1.03 to 1.06 is invisible on a phone. To show a detail, go to 1.25 to 2.
+- Inside `Transition`, pass live scenes that read the clock (`useT`). A scene frozen at one
+  time makes the cut look stuck.
 - Move the camera to explain: push in to show a detail, pull back to show the whole, pan to follow
   something travelling. If you cannot say what the move shows, hold still.
 - Plan the move in the picture plan's "what CHANGES" column, and lock its keys to spoken phrases.

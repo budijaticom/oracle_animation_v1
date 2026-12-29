@@ -1,5 +1,5 @@
 import React from 'react';
-import {theme} from '../../theme';
+import {theme} from '../theme';
 
 /**
  * A flat, friendly 2D sea star (starfish), centre at (0,0), radius `r` px.
