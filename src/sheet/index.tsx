@@ -41,8 +41,8 @@ registerRoot(() => (
   <>
     <Composition id="CharacterSheet" component={Sheet} durationInFrames={1} fps={30} width={1600} height={2480} />
     <Composition id="People" component={PeopleSheet} durationInFrames={1} fps={30} width={2000} height={2500} />
-    <Composition id="Places" component={PlacesSheet} durationInFrames={1} fps={30} width={3240} height={960} />
-    <Composition id="Props" component={PropsSheet} durationInFrames={1} fps={30} width={2000} height={2040} />
+    <Composition id="Places" component={PlacesSheet} durationInFrames={1} fps={30} width={3780} height={960} />
+    <Composition id="Props" component={PropsSheet} durationInFrames={1} fps={30} width={2000} height={2660} />
     <Composition id="Others" component={OthersSheet} durationInFrames={1} fps={30} width={2400} height={1900} />
     <Composition id="Rigs" component={RigSheet} durationInFrames={1} fps={30} width={2400} height={RIGS_HEIGHT} />
     <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />

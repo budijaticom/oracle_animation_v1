@@ -1,20 +1,29 @@
 // Renders stills at several frames and tiles them into one contact sheet,
 // so a whole video can be eyeballed before a full render.
-// Usage: npm run contact-sheet -- <CompositionId> [--frames=30,150,300,450,600,750]
-// Frames must exist in the composition; pick frames inside its duration.
+// Usage: npm run contact-sheet -- <CompositionId> [--frames=30,150,300] [--duration=900]
+// With --duration=<totalFrames>, six frames are picked evenly inside the composition.
+// Without it, default frames suit a long video; pass --frames for short compositions.
 import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
 
 const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith('--'));
 const framesArg = args.find((a) => a.startsWith('--frames='));
+const durationArg = args.find((a) => a.startsWith('--duration='));
 if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) {
-  console.error('Usage: npm run contact-sheet -- <CompositionId> [--frames=30,150,300,450,600,750]');
+  console.error('Usage: npm run contact-sheet -- <CompositionId> [--frames=30,150,300] [--duration=900]');
   process.exit(2);
 }
-const frames = (framesArg ? framesArg.slice('--frames='.length).split(',') : ['30', '150', '300', '450', '600', '750'])
-  .map((f) => Number(f.trim()))
-  .filter((f) => Number.isInteger(f) && f >= 0);
+const duration = durationArg ? Number(durationArg.slice('--duration='.length)) : NaN;
+if (durationArg && (!Number.isInteger(duration) || duration < 2)) {
+  console.error('--duration must be the composition length in frames, for example --duration=900.');
+  process.exit(2);
+}
+const defaultFrames = Number.isInteger(duration)
+  ? [0.04, 0.22, 0.4, 0.58, 0.76, 0.94].map((p) => Math.min(duration - 1, Math.max(0, Math.round(duration * p))))
+  : [30, 150, 300, 450, 600, 750];
+const frames = [...new Set((framesArg ? framesArg.slice('--frames='.length).split(',').map((f) => Number(f.trim())) : defaultFrames)
+  .filter((f) => Number.isInteger(f) && f >= 0 && (!Number.isInteger(duration) || f < duration)))];
 if (frames.length === 0) {
   console.error('No valid frames given.');
   process.exit(2);
@@ -24,7 +33,12 @@ mkdirSync('out/contact', {recursive: true});
 const stills = frames.map((frame) => {
   const file = `out/contact/${id}-${frame}.png`;
   console.log(`>> Still ${id} frame ${frame} to ${file} ...`);
-  execFileSync('npx', ['remotion', 'still', 'src/index.ts', id, file, `--frame=${frame}`], {stdio: 'inherit'});
+  try {
+    execFileSync('npx', ['remotion', 'still', 'src/index.ts', id, file, `--frame=${frame}`], {stdio: 'inherit'});
+  } catch {
+    console.error(`Still failed at frame ${frame}. If the composition is shorter, pass --duration=<totalFrames> or explicit --frames inside its duration.`);
+    process.exit(1);
+  }
   return file;
 });
 

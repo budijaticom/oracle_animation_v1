@@ -108,3 +108,25 @@ export const ServerRoom: React.FC<{t?: number}> = ({t = 0}) => (
     ))}
   </Room>
 );
+
+export const DiningRoom: React.FC = () => (
+  <Room wall="#f7e3c3" floor="#b07a54" trim="#8a5a3c">
+    <rect x={92} y={300} width={330} height={430} rx={28} fill="#bfe3ef" stroke="#fff" strokeWidth={16} />
+    <path d="M257 300 v430 M92 515 h330" stroke="#fff" strokeWidth={14} />
+    <circle cx={330} cy={400} r={48} fill="#ffe1a0" />
+    <rect x={650} y={430} width={340} height={22} rx={10} fill="#a9764d" />
+    {[690, 790, 890].map((x) => (
+      <g key={x}>
+        <rect x={x} y={350} width={58} height={80} rx={12} fill="#fff" stroke="#c9a27e" strokeWidth={8} />
+        <path d={`M${x + 58} 372 q34 10 0 42`} fill="none" stroke="#c9a27e" strokeWidth={8} />
+      </g>
+    ))}
+    <path d="M540 250 v150" stroke="#8a5a3c" strokeWidth={12} />
+    <path d="M440 470 a100 76 0 0 1 200 0 Z" fill="#e2a13b" stroke="#a9764d" strokeWidth={10} />
+    <circle cx={540} cy={492} r={24} fill="#ffe9a8" />
+    {/* table edge in the foreground; characters sit behind it in a scene */}
+    <rect x={120} y={FLOOR - 170} width={840} height={52} rx={18} fill="#8a5a3c" />
+    <rect x={190} y={FLOOR - 118} width={54} height={118} fill="#6e4636" />
+    <rect x={836} y={FLOOR - 118} width={54} height={118} fill="#6e4636" />
+  </Room>
+);

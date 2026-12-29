@@ -202,7 +202,7 @@ export const Cert: React.FC<{
   );
 };
 
-/** Main participant: StudentKid bust plus optional trousers/legs. Origin at neck base. */
+/** Main participant: StudentKid bust, or the completed full-body rig when legs are on. Origin at neck base. */
 export const Peserta: React.FC<{
   x?: number;
   y?: number;
@@ -215,29 +215,19 @@ export const Peserta: React.FC<{
   stride?: number;
   flip?: boolean;
   rot?: number;
-}> = ({x = 540, y = 960, scale = 0.72, mood = 'neutral', look = 0, blink, wave, legs = false, stride = 0, flip = false, rot = 0}) => {
-  const legSwing = Math.sin(stride * Math.PI) * 24;
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale * (flip ? -1 : 1)} ${scale})`}>
-      {legs ? (
-        <g>
-          {/* shadow */}
-          <ellipse cx={0} cy={640} rx={130} ry={18} fill={P.ink} opacity={0.14} />
-          {/* back leg + front leg, swinging from the hip */}
-          <g transform={`rotate(${-legSwing} -42 320)`}>
-            <rect x={-75} y={300} width={66} height={302} rx={24} fill={P.teal} stroke={P.ink} strokeWidth={11} />
-            <path d="M-80 594 q-8 34 6 42 h86 q18 -6 8 -44 Z" fill={P.ink} />
-          </g>
-          <g transform={`rotate(${legSwing} 42 320)`}>
-            <rect x={9} y={300} width={66} height={302} rx={24} fill={P.teal} stroke={P.ink} strokeWidth={11} />
-            <path d="M4 594 q-8 34 6 42 h86 q18 -6 8 -44 Z" fill={P.ink} />
-          </g>
-        </g>
-      ) : null}
-      <StudentKid mood={mood} look={look} blink={blink} wave={wave} />
-    </g>
-  );
-};
+}> = ({x = 540, y = 960, scale = 0.72, mood = 'neutral', look = 0, blink, wave, legs = false, stride = 0, flip = false, rot = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale * (flip ? -1 : 1)} ${scale})`}>
+    <StudentKid
+      mood={mood}
+      look={look}
+      blink={blink}
+      wave={wave}
+      body={legs ? 'full' : 'bust'}
+      pose={legs && stride !== 0 ? 'walk' : 'stand'}
+      t={stride / 2}
+    />
+  </g>
+);
 
 /** Simple desk / counter with optional laptop and mug. */
 export const Desk: React.FC<{x?: number; y?: number; w?: number; laptop?: boolean; mug?: boolean}> = ({

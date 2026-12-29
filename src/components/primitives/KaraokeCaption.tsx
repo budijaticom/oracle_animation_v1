@@ -7,7 +7,7 @@ type KaraokeCaptionProps = {
   words: NarrationWord[];
   /** Max words per caption line. Default 4. */
   wordsPerLine?: number;
-  /** Distance from the bottom edge in px. Default 330 (above TikTok UI). */
+  /** Distance from the bottom edge in px. Default 380 (above TikTok UI). */
   bottom?: number;
   /** Font size in px. Default 64. */
   textSize?: number;
@@ -75,7 +75,7 @@ const displayWord = (w: string) => w.replace(/[.,!?;:]+$/u, '');
 export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
   words,
   wordsPerLine = 4,
-  bottom = 330,
+  bottom = 380,
   textSize = 64,
   highlightColor = theme.colors.accent,
   baseColor = '#ffffff',

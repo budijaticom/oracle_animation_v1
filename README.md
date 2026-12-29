@@ -76,8 +76,8 @@ scripts/check-audio.mjs         # Duration, streams, loudness, silence check
 | `npm run render` | Same as `render:all` |
 | `npm run render:all` | Renders every registered `<Composition>` |
 | `npm run render:one -- <Id> [out.mp4]` | Renders one composition only |
-| `npm run contact-sheet -- <Id> [--frames=30,150,...]` | Stills tiled into `out/contact/<Id>-sheet.png` |
-| `npm run check:audio -- out/<file>.mp4` | Duration, streams, loudness, silence warning |
+| `npm run contact-sheet -- <Id> [--duration=900]` | Stills tiled into `out/contact/<Id>-sheet.png`; duration picks six safe frames |
+| `npm run check:audio -- out/<file>.mp4 [--strict]` | Duration, streams, loudness, silence check; strict fails final files outside the loudness band |
 | `npm run still` | Grabs a single PNG frame - fastest way to check motion. Usage: `npm run still -- <CompositionId> out/check.png --frame=200` |
 | `npm run svg` | `src/assets/*.svg` → typed React components in `src/components/brand/` |
 | `npm run fonts` | Print the current font config (edit `src/lib/fonts.ts`) |

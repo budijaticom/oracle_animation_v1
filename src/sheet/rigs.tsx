@@ -31,9 +31,10 @@ const ROWS: Row[] = [
     ['calm', <Presenter />], ['open .5', <Presenter open={0.5} />], ['open 1', <Presenter open={1} />],
     ['shock, open 1', <Presenter mood="shock" open={1} />], ['confused', <Presenter mood="confused" />], ['blink / blank', <Presenter blank />],
   ]},
-  {name: 'StudentKid', scale: 0.52, y: 300, poses: [
-    ['neutral', <StudentKid />], ['wave -40', <StudentKid mood="happy" wave={-40} />], ['wave -16', <StudentKid wave={-16} mood="curious" />],
-    ['wave 40', <StudentKid wave={40} mood="surprised" />], ['sad, look -1', <StudentKid mood="sad" look={-1} />], ['blink', <StudentKid blink />],
+  {name: 'StudentKid', scale: 0.3, y: 190, poses: [
+    ['full stand', <StudentKid body="full" mood="happy" />], ['full walk', <StudentKid body="full" pose="walk" t={0.24} />],
+    ['full sit', <StudentKid body="full" pose="sit" mood="curious" />], ['eat spoon', <StudentKid body="full" pose="eat" hold="spoon" />],
+    ['book', <StudentKid body="full" hold="book" mood="happy" />], ['cry turn', <StudentKid body="full" pose="turn" mood="cry" />],
   ]},
   {name: 'HelperRobot', scale: 0.55, y: 210, poses: [
     ['arm 0', <HelperRobot />], ['arm -45', <HelperRobot arm={-45} mood="happy" />], ['arm -90', <HelperRobot arm={-90} mood="surprised" />],

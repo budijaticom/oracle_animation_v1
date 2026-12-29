@@ -1,12 +1,14 @@
 // Reports duration, streams, loudness, and silence warnings for a media file.
 // Target for finished videos: about -16 LUFS integrated, true peak <= -1 dBFS.
-// Usage: npm run check:audio -- out/<file>.mp4
+// Usage: npm run check:audio -- out/<file>.mp4 [--strict]
+// --strict fails final files outside -20 to -12 LUFS or above -1 dBFS true peak.
 import {spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
 
-const file = process.argv[2];
+const strict = process.argv.includes('--strict');
+const file = process.argv.slice(2).find((a) => a !== '--strict');
 if (!file || !existsSync(file)) {
-  console.error('Usage: npm run check:audio -- <file.mp4|file.mp3|file.wav>');
+  console.error('Usage: npm run check:audio -- <file.mp4|file.mp3|file.wav> [--strict]');
   process.exit(2);
 }
 
@@ -50,12 +52,15 @@ if (match) {
     console.error('FAIL: audio looks silent or near silent.');
     failed = true;
   } else if (integrated < -20 || integrated > -12) {
-    console.warn('warn: loudness is outside the -20 to -12 LUFS comfort band.');
+    console[strict ? 'error' : 'warn'](`${strict ? 'FAIL' : 'warn'}: loudness is outside the -20 to -12 LUFS comfort band.`);
+    if (strict) failed = true;
   }
   if (Number.isFinite(truePeak) && truePeak > -1) {
-    console.warn('warn: true peak above -1 dBFS can clip on phones.');
+    console[strict ? 'error' : 'warn'](`${strict ? 'FAIL' : 'warn'}: true peak above -1 dBFS can clip on phones.`);
+    if (strict) failed = true;
   }
 } else {
-  console.warn('warn: could not parse loudnorm output; check the file by ear.');
+  console[strict ? 'error' : 'warn'](`${strict ? 'FAIL' : 'warn'}: could not parse loudnorm output; check the file by ear.`);
+  if (strict) failed = true;
 }
 process.exit(failed ? 1 : 0);

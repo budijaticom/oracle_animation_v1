@@ -9,9 +9,15 @@ export const STUDENT = {
   mouth: '#8c2f45',
   cheek: '#e89279',
   clip: '#e2a13b',
+  pants: '#3b5b8c',
+  pantsShade: '#2e4770',
+  shoe: '#f7f1e3',
+  sole: '#2a1a12',
 };
 
-export type Mood = 'neutral' | 'happy' | 'curious' | 'surprised' | 'sad';
+export type Mood = 'neutral' | 'happy' | 'curious' | 'surprised' | 'sad' | 'cry';
+export type StudentPose = 'stand' | 'walk' | 'sit' | 'eat' | 'turn';
+export type StudentHold = 'none' | 'spoon' | 'book' | 'backpack';
 
 type Props = {
   mood?: Mood;
@@ -20,6 +26,16 @@ type Props = {
   blink?: boolean;
   /** Swing of the raised forearm in degrees, limited to -16..45 (try sin(frame) * 16). Omit to keep the arm down. */
   wave?: number;
+  /** bust keeps the original close-up. full adds hips, legs, socks, shoes and a ground shadow. */
+  body?: 'bust' | 'full';
+  /** Full-body pose. sit and eat include a simple stool; eat raises a spoon hand. */
+  pose?: StudentPose;
+  /** Seconds. Drives walk swing and a small idle bob in full-body poses. */
+  t?: number;
+  /** -1 faces left, 1 faces right. */
+  facing?: 1 | -1;
+  /** Optional prop in the front hand, or a backpack behind the torso. */
+  hold?: StudentHold;
 };
 
 // Each mood changes brows AND mouth, so it reads at phone size.
@@ -30,6 +46,7 @@ const BROW: Record<Mood, [number, number, number]> = {
   curious: [-4, 14, 4],
   surprised: [0, 0, 22],
   sad: [18, 18, 0],
+  cry: [22, 22, 0],
 };
 
 const Mouth: React.FC<{mood: Mood}> = ({mood}) => {
@@ -37,11 +54,49 @@ const Mouth: React.FC<{mood: Mood}> = ({mood}) => {
   if (mood === 'happy') return <path d="M-38 -86 Q0 -36 38 -86 Z" fill={STUDENT.mouth} {...ink} />;
   if (mood === 'surprised') return <ellipse cy={-70} rx={21} ry={27} fill={STUDENT.mouth} {...ink} />;
   if (mood === 'curious') return <ellipse cx={8} cy={-72} rx={14} ry={12} fill={STUDENT.mouth} {...ink} />;
+  if (mood === 'cry') return <path d="M-34 -58 Q0 -96 34 -58 Q0 -78 -34 -58 Z" fill={STUDENT.mouth} {...ink} />;
   return <path d={mood === 'sad' ? 'M-28 -62 Q0 -90 28 -62' : 'M-28 -78 Q0 -58 28 -78'} fill="none" {...ink} />;
 };
 
-/** Head-and-shoulders student, origin at the base of the neck, about 700 px tall. */
-export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, wave}) => {
+
+type Pt = [number, number];
+const limbPath = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+
+/** One complete leg: shorts thigh, skin shin, sock, shoe with a sole on the ground line. */
+const Leg: React.FC<{hip: Pt; knee: Pt; ankle: Pt; back?: boolean}> = ({hip, knee, ankle, back}) => {
+  const ink = {stroke: STUDENT.line, strokeWidth: 10, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  const pants = back ? STUDENT.pantsShade : STUDENT.pants;
+  const shoeX = ankle[0];
+  const shoeY = ankle[1] + 18;
+  return (
+    <g>
+      {/* shin first, so the shorts hem overlaps the knee cleanly */}
+      <path d={limbPath([knee, ankle])} fill="none" stroke={STUDENT.line} strokeWidth={62} strokeLinecap="round" />
+      <path d={limbPath([knee, ankle])} fill="none" stroke={STUDENT.skin} strokeWidth={44} strokeLinecap="round" />
+      {/* sock */}
+      <path d={limbPath([[ankle[0], ankle[1] - 34], ankle])} fill="none" stroke="#fff" strokeWidth={46} strokeLinecap="round" />
+      {/* thigh in shorts, with a hem band at the knee */}
+      <path d={limbPath([hip, knee])} fill="none" stroke={STUDENT.line} strokeWidth={92} strokeLinecap="round" />
+      <path d={limbPath([hip, knee])} fill="none" stroke={pants} strokeWidth={72} strokeLinecap="round" />
+      <circle cx={knee[0]} cy={knee[1]} r={38} fill={pants} {...ink} />
+      {/* shoe: toe points forward, sole sits on y = ankle + 44 */}
+      <path d={`M${shoeX - 42} ${shoeY + 24} q-6 -42 34 -46 l58 4 q42 4 44 28 q1 18 -24 20 l-96 4 q-18 0 -16 -10 Z`} fill={STUDENT.shoe} {...ink} />
+      <path d={`M${shoeX - 44} ${shoeY + 30} h138`} stroke={STUDENT.sole} strokeWidth={13} strokeLinecap="round" />
+      <path d={`M${shoeX - 8} ${shoeY - 12} l34 8 M${shoeX + 2} ${shoeY + 2} l34 6`} stroke={STUDENT.shirt} strokeWidth={9} strokeLinecap="round" />
+    </g>
+  );
+};
+
+const Stool: React.FC = () => (
+  <g>
+    <path d="M-132 300 L-158 612 M132 300 L158 612" stroke={STUDENT.line} strokeWidth={34} strokeLinecap="round" />
+    <path d="M-132 300 L-158 612 M132 300 L158 612" stroke="#a9764d" strokeWidth={18} strokeLinecap="round" />
+    <rect x={-188} y={278} width={376} height={42} rx={20} fill="#c9905f" stroke={STUDENT.line} strokeWidth={10} />
+  </g>
+);
+
+/** Student, origin at the base of the neck. Default is the original head-and-shoulders bust, origin at the base of the neck, about 700 px tall. body="full" extends to shoes at about y = 650. */
+export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, wave, body = 'bust', pose = 'stand', t = 0, facing = 1, hold = 'none'}) => {
   const {line, skin, hair, shirt, shirtShade} = STUDENT;
   const ink = {stroke: line, strokeWidth: 11, strokeLinejoin: 'round' as const};
   const [left, right, both] = BROW[mood];
@@ -51,17 +106,43 @@ export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, 
       <path d={d} fill="none" stroke={shirt} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
+  const full = body === 'full';
+  const sitting = full && (pose === 'sit' || pose === 'eat');
+  const swing = pose === 'walk' ? Math.sin(t * 7) : 0;
+  const bob = full ? (pose === 'walk' ? -Math.abs(Math.cos(t * 7)) * 12 : Math.sin(t * 2.2) * 3) : 0;
+  const legPts = (side: -1 | 1): {hip: Pt; knee: Pt; ankle: Pt} => {
+    if (sitting) return {hip: [side * 62, 282], knee: [side * 138, 442], ankle: [side * 130, 606]};
+    const step = swing * side;
+    return {
+      hip: [side * 62, 282 + bob],
+      knee: [side * 72 + step * 58, 458 + bob - Math.max(0, step) * 18],
+      ankle: [side * 78 + step * 112, 606 - Math.max(0, step) * 42],
+    };
+  };
+  const groundY = 650;
   return (
-    <g>
+    <g transform={`scale(${facing * (pose === 'turn' ? -1 : 1)} 1)`}>
+      {full ? <ellipse cx={0} cy={groundY} rx={178} ry={24} fill="#00000030" /> : null}
+      {sitting ? <Stool /> : null}
+      {full ? <Leg {...legPts(-1)} back /> : null}
+      {full ? <Leg {...legPts(1)} /> : null}
+      {full && hold === 'backpack' ? (
+        <g transform="translate(-178 92) rotate(-6)">
+          <rect x={-72} y={0} width={144} height={218} rx={48} fill="#3b7d84" {...ink} />
+          <rect x={-48} y={92} width={96} height={82} rx={28} fill="#e2a13b" {...ink} />
+          <path d="M-38 4 q38 -44 76 0" fill="none" stroke={line} strokeWidth={16} strokeLinecap="round" />
+        </g>
+      ) : null}
       <ellipse cx={150} cy={-215} rx={62} ry={105} transform="rotate(32 150 -215)" fill={hair} {...ink} />
       <ellipse cy={-175} rx={182} ry={190} fill={hair} {...ink} />
       {/* arms hang from the shoulders, behind the shirt; the right one lifts to wave */}
       {[-1, 1].map((side) =>
         side === 1 && wave !== undefined ? null : (
-          <g key={side}>{sleeve(`M${side * 125} 95 Q${side * 212} 130 ${side * 215} 287`)}</g>
+          <g key={side}>{sleeve(`M${side * 125} 95 Q${side * 212} 130 ${side * 215} 287`)}<circle cx={side * 215} cy={300} r={38} fill={skin} {...ink} /></g>
         ),
       )}
-      <path d="M-190 330 Q-190 20 -60 -5 L60 -5 Q190 20 190 330 Z" fill={shirt} {...ink} />
+      <path d={full ? "M-190 292 Q-190 20 -60 -5 L60 -5 Q190 20 190 292 Z" : "M-190 330 Q-190 20 -60 -5 L60 -5 Q190 20 190 330 Z"} fill={shirt} {...ink} />
+      {full ? <path d="M-132 258 h264 l-10 42 h-244 Z" fill={STUDENT.pants} {...ink} /> : null}
       <rect x={-36} y={-55} width={72} height={80} rx={30} fill={skin} {...ink} />
       <path d="M-70 -8 Q0 70 70 -8" fill="none" stroke={shirtShade} strokeWidth={26} strokeLinecap="round" />
       {wave === undefined ? null : (
@@ -74,6 +155,22 @@ export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, 
           </g>
         </g>
       )}
+      {full && (pose === 'eat' || hold === 'spoon') ? (
+        <g>
+          {sleeve('M138 118 Q238 190 252 292')}
+          <circle cx={252} cy={300} r={38} fill={skin} {...ink} />
+          <path d="M252 292 L322 196" stroke={line} strokeWidth={15} strokeLinecap="round" />
+          <ellipse cx={338} cy={180} rx={34} ry={20} transform="rotate(-48 338 180)" fill="#cdd3ee" {...ink} />
+        </g>
+      ) : null}
+      {full && hold === 'book' ? (
+        <g transform="translate(0 218)">
+          <path d="M0 0 C-70 -34 -150 -30 -205 8 v150 c55 -38 135 -42 205 -8 C70 116 150 120 205 158 V8 C150 -30 70 -34 0 0 Z" fill="#fff" {...ink} />
+          <path d="M0 0 v150 M-160 42 q70 -24 128 4 M32 46 q62 -28 128 -4 M-160 92 q70 -24 128 4 M32 96 q62 -28 128 -4" fill="none" stroke="#b9bfd8" strokeWidth={12} strokeLinecap="round" />
+          <circle cx={-196} cy={132} r={36} fill={skin} {...ink} />
+          <circle cx={196} cy={132} r={36} fill={skin} {...ink} />
+        </g>
+      ) : null}
       {[-145, 145].map((x) => <circle key={x} cx={x} cy={-150} r={28} fill={skin} {...ink} />)}
       <ellipse cy={-160} rx={145} ry={150} fill={skin} {...ink} />
       <path d="M-152 -150 C-175 -380 175 -380 152 -150 C130 -225 105 -255 75 -270 C30 -242 -70 -232 -138 -225 Z" fill={hair} {...ink} />
@@ -101,6 +198,7 @@ export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, 
         );
       })}
       {[-94, 94].map((x) => <ellipse key={x} cx={x} cy={-100} rx={23} ry={13} fill={STUDENT.cheek} />)}
+      {mood === 'cry' ? [-92, 92].map((x) => <path key={x} d={`M${x} -118 q-22 52 0 78 q22 -26 0 -78`} fill="#8fc3e8" stroke={line} strokeWidth={6} />) : null}
       <Mouth mood={mood} />
     </g>
   );

@@ -11,7 +11,7 @@ right folder, add it here, add it to the gallery, and look at the result.
 | Name | Use it for | Options |
 |---|---|---|
 | `Person` | full body: student, teacher, mother, father, scammer | role, pose (stand, walk, sit, point, wave), mood, t, facing, open (mouth) |
-| `StudentKid` | close-up student | mood, look, blink, wave |
+| `StudentKid` | close-up student, or full body with complete legs and shoes | mood (incl. cry), look, blink, wave, body (bust, full), pose (stand, walk, sit, eat, turn), t, facing, hold (spoon, book, backpack) |
 | `HelperRobot` | AI or guide character | mood, blink, arm |
 | `Presenter` | adult talking in a video or call | open (mouth), mood, blank, blink |
 | `TabbyCat` | cat examples | see file |
@@ -20,7 +20,7 @@ right folder, add it here, add it to the gallery, and look at the result.
 | `CryptoKid` | crypto explainer host | see file |
 | `Starfish` | sea animal | see file |
 
-`Person` brings its own stool when sitting. In a scene, scale it to about 1.3 or more so it is the subject.
+`Person` and full-body `StudentKid` bring their own stool when sitting. `StudentKid` full-body shoes land at about y = 650 from the neck-base origin, so place the origin about 650 px above the floor, scaled. In a scene, scale it to about 1.3 or more so it is the subject.
 
 ## Places (`src/backgrounds/`)
 
@@ -28,6 +28,7 @@ right folder, add it here, add it to the gallery, and look at the result.
 |---|---|
 | `Bedroom` | at home, curious, night |
 | `Classroom` | a lesson or definition |
+| `DiningRoom` | meals, GTM, family table routines |
 | `Office` | work, business, fraud at a company |
 | `Street` | public, rumours, daily life |
 | `ServerRoom` | where the AI or data lives (takes t for blinking lights) |
@@ -51,6 +52,10 @@ Places put the floor at `FLOOR` (y = 1400). Stand characters there.
 | `Money` | payment, scam |
 | `Title` | headline that pops in |
 | `Pill` | short tag |
+| `Plate` | meal or refusal scene (food) |
+| `Spoon` | feeding, self-feeding, refusal |
+| `Cup` | drink, milk, straw cup (straw) |
+| `HighChair` | toddler meal setup |
 
 ## Motion (`src/motion/`)
 
@@ -77,7 +82,7 @@ Use `glitch` at most once or twice a video, and never as a rapid flashing effect
 
 ## Still inside a video folder
 
-`src/videos/seminar-motivasi/kit.tsx` has `Peserta` (seated audience member), `Desk`, `Door`,
+`src/videos/seminar-motivasi/kit.tsx` has `Peserta` (StudentKid wrapper; legs uses the full-body rig), `Desk`, `Door`,
 `Flame`, `Cert`, `Pin`, `Check` and `Underline`, in that video's own palette. When a second
 video needs one, move it into the folders above and add it here and to the gallery.
 

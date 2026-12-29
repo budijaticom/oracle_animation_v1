@@ -30,20 +30,24 @@ report(
 
 // Python (required for scripts/tts.py and scripts/transcribe.py)
 const python = ['python3', 'python'].find((cmd) => run(cmd, ['--version']).ok);
+const pythonVersion = python ? run(python, ['-c', 'import sys; print(".".join(map(str, sys.version_info[:3])))']).out : '';
+const [pyMajor, pyMinor] = pythonVersion.split('.').map(Number);
+const pythonOk = Boolean(python) && (pyMajor > 3 || (pyMajor === 3 && pyMinor >= 10));
 report(
-  python ? 'ok' : 'fail',
+  pythonOk ? 'ok' : 'fail',
   'python',
-  python ? run(python, ['--version']).out : 'not found',
+  python ? `Python ${pythonVersion}` : 'not found',
   'install Python 3.10+ and make sure python3 is on PATH',
 );
 
 // Python packages (optional: only the voice pipeline needs them)
 for (const [mod, label] of [['edge_tts', 'edge-tts'], ['faster_whisper', 'faster-whisper']]) {
-  const ok = python ? run(python, ['-c', `import ${mod}`]).ok : false;
+  const version = python ? run(python, ['-c', `import ${mod}; print(getattr(${mod}, "__version__", "installed"))`]) : {ok: false, out: ''};
+  const ok = version.ok;
   report(
     ok ? 'ok' : 'warn',
     label,
-    ok ? 'importable' : 'not importable (voice pipeline only)',
+    ok ? version.out : 'not importable (voice pipeline only)',
     'python3 -m pip install -r requirements.txt',
   );
 }

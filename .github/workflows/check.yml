@@ -21,3 +21,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:assets
       - run: npm run check:renders
+      - name: Smoke still
+        run: npx remotion still src/index.ts SeminarMotivasi out/ci-smoke.png --frame=30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-smoke-still
+          path: out/ci-smoke.png
+          if-no-files-found: error
