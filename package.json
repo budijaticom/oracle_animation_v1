@@ -21,7 +21,8 @@
     "gallery": "node scripts/gallery.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "check:renders": "node scripts/check-renders.mjs",
-    "check:audio": "node scripts/check-audio.mjs"
+    "check:audio": "node scripts/check-audio.mjs",
+    "check:motion": "node scripts/check-motion.mjs"
   },
   "engines": {
     "node": ">=22"

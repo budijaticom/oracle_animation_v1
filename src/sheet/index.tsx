@@ -6,7 +6,7 @@ import {Mood, StudentKid} from '../characters/StudentKid';
 import {theme} from '../theme';
 import '../lib/fonts';
 import {PeopleSheet, PlacesSheet, PropsSheet} from './gallery';
-import {MotionDemo, MOTION_FRAMES} from './motion-demo';
+import {MotionDemo, MotionHelpersDemo, MOTION_FRAMES} from './motion-demo';
 import {OthersSheet} from './others';
 import {RigSheet, RIGS_HEIGHT} from './rigs';
 
@@ -46,5 +46,6 @@ registerRoot(() => (
     <Composition id="Others" component={OthersSheet} durationInFrames={1} fps={30} width={2400} height={1900} />
     <Composition id="Rigs" component={RigSheet} durationInFrames={1} fps={30} width={2400} height={RIGS_HEIGHT} />
     <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MotionHelpers" component={MotionHelpersDemo} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>
 ));

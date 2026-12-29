@@ -63,11 +63,32 @@ Places put the floor at `FLOOR` (y = 1400). Stand characters there.
 |---|---|
 | `Camera` | keyframed pan, zoom, tilt |
 | `pushIn` / `pullOut` / `follow` | ready camera keys: show a detail, reveal, track |
+| `panFollow` | pan with a moving subject at close-up zoom |
+| `zoomPunch` | quick punch toward a payoff or impact, then settle |
+| `pullBackReveal` | start on a detail, pull back to the whole scene |
+| `rackFocus` | background blur, foreground amount, and focus opacity for a close-up beat |
 | `Transition` | cut between scenes: zoom, whip-left, whip-up, iris, swipe-down, glitch |
+| `Wipe` | diagonal colour wipe centred on a beat change |
+| `MorphShape` | circle morphing into a polygon, for shape or idea changes |
+| `FocusRing` | pulsing ring on the current focus target |
+| `FocusSpotlight` | soft vignette spotlight inside an SVG |
+| `DrawLine` | a line that draws itself on as p goes 0 to 1 |
+| `Stick` | popsicle-stick draw-on line with outline and joint dot |
+| `ParallaxBackground` | notebook background outside the camera, drifts slower than the scene, blur for close-ups |
+| `Background` | short alias for `ParallaxBackground` |
+| `BlurredForeground` | blurred edge shapes for depth during close-ups |
+| `Foreground` | short alias for `BlurredForeground` |
+| `GroundShadow` | surface shadow that tracks x only and fades as the object lifts; never put a shadow inside a rotating group |
 | `Shake` | an impact |
 | `Flow` | dots travelling: data, money, a copied voice |
 | `useT` / `pop` / `slide` / `prog` / `rnd` | timing helpers |
 | `cameraAt` | camera values at a time, for custom wrappers |
+
+Motion is the default, not an extra. Every plan beat names camera,
+character blocking, transition, focus target, and what changes. No static
+stretch over 2 to 3 seconds except a named payoff hold. Title and captions
+stay outside `Camera`. See "Motion by default" in `AGENTS.md` and the plan
+template in `docs/video-plan-template.md`.
 
 Use `glitch` at most once or twice a video, and never as a rapid flashing effect.
 

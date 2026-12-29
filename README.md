@@ -30,10 +30,15 @@ and git-lfs only warn, because a render can work without them.
    `npm run tts -- --name <name> --file src/videos/voice/<name>.txt`, then drop
    `<Audio src={staticFile(narration.audio)} />` + `<KaraokeCaption words={narration.words} />`
    into the composition. Full details in `AGENTS.md` → “Audio pipeline”.
-5. **Check, then render**: `npm run contact-sheet -- <CompositionId>` to
+5. **Plan the motion, then check and render**: copy
+   `docs/video-plan-template.md` into the video folder as `plan.md` and name
+   camera, character blocking, transition, and focus target for every beat.
+   Motion is the default: no static stretch over 2 to 3 seconds except a
+   named payoff hold. Then `npm run contact-sheet -- <CompositionId>` to
    eyeball the whole video, `npm run render:one -- <CompositionId>` for one
    video, or `npm run render:all` for every registered composition. Finish
-   with `npm run check:audio -- out/<file>.mp4`.
+   with `npm run check:motion -- out/<file>.mp4 --strict` and
+   `npm run check:audio -- out/<file>.mp4`.
 
 ## Layout
 
@@ -65,6 +70,8 @@ scripts/render-one.mjs          # Render one composition
 scripts/render-all.mjs          # Batch render every composition
 scripts/contact-sheet.mjs       # Stills tiled into one check sheet
 scripts/check-audio.mjs         # Duration, streams, loudness, silence check
+scripts/check-motion.mjs        # Static-stretch check on a rendered MP4
+src/motion/                     # Camera, transitions, focus, layers, shadows
 ```
 
 ## Commands
@@ -78,6 +85,7 @@ scripts/check-audio.mjs         # Duration, streams, loudness, silence check
 | `npm run render:one -- <Id> [out.mp4]` | Renders one composition only |
 | `npm run contact-sheet -- <Id> [--duration=900]` | Stills tiled into `out/contact/<Id>-sheet.png`; duration picks six safe frames |
 | `npm run check:audio -- out/<file>.mp4 [--strict]` | Duration, streams, loudness, silence check; strict fails final files outside the loudness band |
+| `npm run check:motion -- out/<file>.mp4 [--strict]` | Sample 1 frame/sec and report static stretches; strict fails over 3s |
 | `npm run still` | Grabs a single PNG frame - fastest way to check motion. Usage: `npm run still -- <CompositionId> out/check.png --frame=200` |
 | `npm run svg` | `src/assets/*.svg` → typed React components in `src/components/brand/` |
 | `npm run fonts` | Print the current font config (edit `src/lib/fonts.ts`) |
@@ -89,9 +97,8 @@ scripts/check-audio.mjs         # Duration, streams, loudness, silence check
 | `npm run check:renders` | Fail when a composition has no render filename mapping |
 
 Note: animeStudio (character animation) was removed in the 2026-12-28 reset - its
-packages and the five `animestudio` agent skills are gone. Reinstall
-`@anime-studio/*` and follow the "animeStudio" section of `AGENTS.md` when a
-character video is next.
+packages and the five `animestudio` agent skills are gone. See
+`docs/animestudio.md` before reinstalling anything for a character video.
 
 ## Performance notes (this VPS: 2 cores, no GPU)
 
@@ -142,7 +149,8 @@ automatically.
    git history.
 3. Voice it (see Workflow step 4), then check before rendering:
    `npm run typecheck`, `npm run check:assets`, `npm run check:renders`,
-   and `npm run contact-sheet -- <CompositionId>`. For TikTok, temporarily
+   `npm run contact-sheet -- <CompositionId>`, and after rendering
+   `npm run check:motion -- out/<file>.mp4 --strict`. For TikTok, temporarily
    add `<TikTokSafeArea />` at the composition root, check the stills, then
    remove it before the production render.
 4. Render with `npm run render:one -- <CompositionId>`, verify with

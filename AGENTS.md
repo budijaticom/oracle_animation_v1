@@ -89,7 +89,7 @@ The asset list is `ASSETS.md`; read it before drawing.
 src/characters/    people, animals, mascots (reuse before drawing a new one)
 src/props/         objects a scene uses: phone, shield, money, labels
 src/backgrounds/   full-frame backdrops, kept outside the camera
-src/motion/        Camera, Transition, timing helpers (useT, pop, slide, prog)
+src/motion/        Camera, Transition, presets, focus, layers, timing helpers
 src/styles/        palettes: notebook.ts, vivid.ts
 src/components/    older shared pieces (captions, diagrams, brand marks)
 src/videos/<name>/ index.tsx (order + audio), timing.ts, plan.md, scenes/*.tsx
@@ -110,6 +110,81 @@ Pick one per video and name it in `plan.md`.
 drifting dots and navy/violet/cyan scene colours. Still forbidden in both: glow
 on everything, the same entrance on every element, slogan copy, and icon-only
 scenes.
+
+## Motion by default (required)
+
+A video is not a static diagram with captions. Motion is the default system,
+not decoration added after a complaint. Use the helpers in `src/motion/`
+(`Camera`, `Transition`, `pushIn`, `panFollow`, `zoomPunch`,
+`pullBackReveal`, `rackFocus`, `FocusRing`, `MorphShape`, `Wipe`,
+`DrawLine`, `ParallaxBackground`, `BlurredForeground`, `GroundShadow`)
+before hand-building a one-off effect in a video folder. When a video folder
+grows a good helper, promote it into `src/motion/`, add it to `ASSETS.md`,
+and show it in the motion demo.
+
+### Motion plan
+
+Every `plan.md` beat row must name:
+
+| Beat | Camera | Character blocking | Transition in | Focus target | What changes |
+|---|---|---|---|---|---|
+
+Rules:
+
+- No static tableau longer than 2 to 3 seconds. A longer hold is allowed
+  only as a deliberate payoff beat, and the plan must say so.
+- Something visible changes every 2 to 3 seconds: camera position or zoom,
+  character position or pose, a transition, a focus change, or a concrete
+  object changing state. Caption words changing is not enough.
+- Character movement is blocking, not idle bob. The character enters,
+  steps closer, points, leans, crouches, reacts, turns, walks, or exits.
+  Idle bob alone does not count as movement.
+- Feet and shadow stay planted during lean and crouch. Pivot around the
+  shoe line so the character does not float or slide.
+- Title and karaoke captions stay outside `Camera`, fixed and TikTok-safe.
+  The camera moves only the scene layer. Backgrounds use
+  `ParallaxBackground` outside the camera and drift slower than the scene.
+- Focus is a storytelling tool: push in and blur the background when a
+  detail is named, use `FocusRing` or `FocusSpotlight` on the target, then
+  pull back for the reveal. Do not blur everything all the time.
+- Transitions carry meaning: `MorphShape` for shape or idea changes,
+  `Wipe` for a beat change, `Transition` kinds for scene cuts. Vary them;
+  the same transition on every beat reads as a template.
+
+### Default beat template
+
+Start from this skeleton, then adapt it to the topic:
+
+1. Hook: `pushIn` on the problem object or character reaction.
+2. Problem: `panFollow` the moving thing, character steps in.
+3. Close-up: `rackFocus` plus `FocusRing` on the key detail.
+4. Change: `MorphShape` or `Wipe` into the explanation.
+5. Test: `zoomPunch` on the result, character reacts.
+6. Reveal: `pullBackReveal` to the whole picture.
+7. Recap: slow drift or pan, character walks or points at each item.
+8. Question: `pushIn` on the choice, character waves or points.
+
+### Shadow rule
+
+A shadow belongs to the surface, never to the object. Never put a shadow
+inside a rotating, bouncing, or falling group, or it will orbit with the
+object. Use `GroundShadow`: it stays on the surface line, tracks x only,
+and gets smaller and lighter as the object lifts. The same rule applies to
+character shadows during jumps, leans, and falls.
+
+### Motion check
+
+Before delivering a render, run:
+
+```
+npm run contact-sheet -- <CompositionId>
+npm run check:motion -- out/<file>.mp4 --strict
+```
+
+`check:motion` samples one frame per second and fails on a static stretch
+over 3 seconds in strict mode. It is a smoke alarm, not proof of good
+motion: still look at the contact sheet for framing, scale, and character
+position changes across beats.
 
 ## Anti-slop design rules
 
@@ -169,6 +244,9 @@ designing a video, choose a point of view — do not inherit defaults.
 - [ ] Is at least one thing concrete (real image, real number, real sentence)?
 - [ ] Does the copy sound spoken, not like a slogan?
 - [ ] Is there a moment that is deliberately still?
+- [ ] Does every beat name camera, blocking, transition, and focus target?
+- [ ] Is there no static stretch over 3 seconds, except a named payoff hold?
+- [ ] Do shadows stay on their surface while objects move?
 
 ## Script & story
 
@@ -194,7 +272,7 @@ Videos should be voiced and captioned, not silent. The pipeline:
    - `import narration from '../../public/narration/<name>/narration.json'`
      (typed as `Narration` from `src/audio/types.ts`),
    - `<Audio src={staticFile(narration.audio)} />` at the composition root,
-   - `<KaraokeCaption words={narration.words} bottom={340} />` — word-synced
+   - `<KaraokeCaption words={narration.words} bottom={380} />`: word-synced
      captions (a new primitive in `src/components/primitives/`),
    - `<SfxCue at={FRAME} name="whoosh" />` for one-shot effects
      (`src/audio/SfxCue.tsx`).

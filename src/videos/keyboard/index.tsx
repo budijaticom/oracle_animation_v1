@@ -52,10 +52,10 @@ const SPEC: BeatSpec[] = [
     label: 'Alternatif',
     no: '04 / 09',
     blocks: [
-      {kind: 'head', text: 'CERITA BERLANJUT', size: 62, hollow: true, say: 'Namun'},
-      {kind: 'kicker', text: 'Tahun', badge: '1936', say: '1936', mt: 44},
-      {kind: 'head', text: 'DVORAK', size: 150, accent: true, say: 'Dvorak', mt: 8},
-      {kind: 'lines', say: 'layout keyboard', items: [{text: 'LAYOUT ALTERNATIF', size: 62}, {text: 'DIRANCANG LEBIH EFISIEN', size: 62, accent: true}]},
+      {kind: 'head', text: 'CERITA BERLANJUT', size: 62, hollow: true, say: 'Namun', drift: [7, 0]},
+      {kind: 'kicker', text: 'Tahun', badge: '1936', say: '1936', mt: 44, drift: [5, 2]},
+      {kind: 'head', text: 'DVORAK', size: 150, accent: true, say: 'Dvorak', mt: 8, drift: [6, -1.2]},
+      {kind: 'lines', say: 'layout keyboard', items: [{text: 'LAYOUT ALTERNATIF', size: 62}, {text: 'DIRANCANG LEBIH EFISIEN', size: 62, accent: true}], drift: [-1.5, 0]},
     ],
   },
   {
@@ -108,8 +108,8 @@ const SPEC: BeatSpec[] = [
     blocks: [
       {kind: 'head', text: 'TETAPI', size: 62, hollow: true, say: 'Tetapi', mt: 0},
       {kind: 'head', text: 'INILAH DESAIN', size: 72, say: 'inilah', mt: 6},
-      {kind: 'head', text: 'QWERTY', size: 150, bg: true, rotate: -1.5, say: 'berhasil', mt: 20},
-      {kind: 'head', text: 'STANDAR DUNIA', size: 94, accent: true, say: 'standar dunia', mt: 28, pulseOn: 'standar dunia'},
+      {kind: 'head', text: 'QWERTY', size: 150, bg: true, rotate: -1.5, say: 'berhasil', mt: 20, drift: [9, -1.5]},
+      {kind: 'head', text: 'STANDAR DUNIA', size: 94, accent: true, say: 'standar dunia', mt: 28, pulseOn: 'standar dunia', drift: [5, 1.5]},
     ],
   },
 ];

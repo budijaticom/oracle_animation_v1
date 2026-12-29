@@ -23,8 +23,12 @@ jobs:
       - run: npm run check:renders
       - name: Smoke still
         run: npx remotion still src/index.ts SeminarMotivasi out/ci-smoke.png --frame=30
+      - name: Motion helpers still
+        run: npx remotion still src/sheet/index.tsx MotionHelpers out/ci-motion-helpers.png --frame=75
       - uses: actions/upload-artifact@v4
         with:
           name: ci-smoke-still
-          path: out/ci-smoke.png
+          path: |
+            out/ci-smoke.png
+            out/ci-motion-helpers.png
           if-no-files-found: error
