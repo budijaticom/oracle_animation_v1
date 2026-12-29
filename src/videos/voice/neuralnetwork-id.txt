@@ -1,7 +1,0 @@
-Pernahkah kamu bertanya, bagaimana komputer bisa belajar seperti manusia?
-Rahasia di baliknya adalah teknologi bernama Neural Network atau jaringan saraf tiruan.
-Terinspirasi dari cara kerja otak manusia, teknologi ini terdiri dari banyak unit kecil yang disebut neuron buatan.
-Bayangkan saat manusia belajar mengenali kucing. Otak menerima informasi melalui mata, lalu memproses bentuk, warna, hingga pola yang dikenali.
-Neural Network bekerja dengan prinsip serupa. Data masuk melalui lapisan input, kemudian diproses oleh lapisan-lapisan tersembunyi. Setiap neuron mengolah informasi dan meneruskannya ke neuron lain.
-Awalnya sistem mungkin sering salah, namun melalui proses training, bobot koneksi antar neuron terus diperbaiki berdasarkan kesalahan. Semakin banyak data dan latihan, semakin baik kemampuannya mengenali pola.
-Inilah dasar dari deep learning. Teknologi yang membuat AI mampu mengenali gambar, memahami suara, bahkan menghasilkan tekst seperti manusia.

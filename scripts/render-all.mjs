@@ -15,15 +15,7 @@ import {execSync} from 'node:child_process';
 // Reset 2026-12-28: earlier videos were removed from the tip (git history
 // keeps their sources and filenames).
 const FILE = {
-  BintangLaut: 'bintanglaut',
-  KucingNyawa: 'kucingnyawa',
-  KucingPutar: 'kucingputar',
-  WhyAi: 'whyai',
-  Burnout: 'burnout',
-  Crypto: 'crypto',
-  Neuro: 'neuro',
-  NeuralNetworkId: 'neuralnetworkid',
-  DeepfakeIdVivid: 'deepfakeid-vivid',
+  SeminarMotivasi: 'seminar-motivasi',
 };
 
 const ids = execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})
