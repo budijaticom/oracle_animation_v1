@@ -66,6 +66,15 @@ Places put the floor at `FLOOR` (y = 1400). Stand characters there.
 
 Use `glitch` at most once or twice a video, and never as a rapid flashing effect.
 
+## Primitives (`src/components/primitives/`)
+
+| Name | Use it for |
+|---|---|
+| `KaraokeCaption` | word-synced captions from narration timings; TikTok-safe layout by default, `tiktokSafe={false}` for the centred layout |
+| `TikTokSafeArea` | top, right rail, and bottom caption zone overlay for still checks only; remove before production renders |
+| `Scene` / `FadeSlide` / `Backdrop` / `Caption` / `Card` / `SVGFrame` / `StepPill` | generic scene, motion, background, and text building blocks |
+| `KineticKit` | kinetic-typography renderer (Beat[] + palette) |
+
 ## Still inside a video folder
 
 `src/videos/seminar-motivasi/kit.tsx` has `Peserta` (seated audience member), `Desk`, `Door`,

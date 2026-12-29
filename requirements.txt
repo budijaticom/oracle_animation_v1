@@ -1,3 +1,5 @@
-# Python tools used by scripts/ (ffmpeg and ffprobe must also be on PATH)
-edge-tts        # scripts/tts.py
-faster-whisper  # scripts/transcribe.py
+# Python tools used by scripts/ (ffmpeg and ffprobe must also be on PATH).
+# Compatible ranges with upper bounds: bump deliberately, then run
+# `npm run doctor` and one TTS plus one transcribe smoke test.
+edge-tts>=7.0,<8            # scripts/tts.py
+faster-whisper>=1.1,<2      # scripts/transcribe.py

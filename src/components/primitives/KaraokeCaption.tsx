@@ -32,6 +32,12 @@ type KaraokeCaptionProps = {
   scrim?: string;
   /** Hide the whole caption block. */
   hidden?: boolean;
+  /**
+   * Keep captions clear of the TikTok right action rail by using asymmetric
+   * padding and a narrower line width. Default true. Pass false for the
+   * original centred layout (for example a landscape export).
+   */
+  tiktokSafe?: boolean;
 };
 
 type Group = {start: number; end: number; items: {word: NarrationWord; index: number}[]};
@@ -78,6 +84,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
   inactiveOpacity = 0.55,
   scrim,
   hidden = false,
+  tiktokSafe = true,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -105,8 +112,8 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
         bottom,
         display: 'flex',
         justifyContent: 'center',
-        paddingLeft: 60,
-        paddingRight: 60,
+        paddingLeft: tiktokSafe ? 48 : 60,
+        paddingRight: tiktokSafe ? 168 : 60,
         pointerEvents: 'none',
         opacity: visibility,
       }}
@@ -118,7 +125,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
           justifyContent: 'center',
           columnGap: textSize * 0.28,
           rowGap: 4,
-          maxWidth: 980,
+          maxWidth: tiktokSafe ? 820 : 980,
           background: scrim ?? 'transparent',
           fontFamily: theme.fonts.sans,
           fontSize: textSize,

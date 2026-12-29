@@ -4,9 +4,12 @@
   "private": true,
   "description": "Reusable 2D animation toolkit: Remotion + SVG component library",
   "scripts": {
+    "doctor": "node scripts/doctor.mjs",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render-all.mjs",
     "render:all": "node scripts/render-all.mjs",
+    "render:one": "node scripts/render-one.mjs",
+    "contact-sheet": "node scripts/contact-sheet.mjs",
     "still": "remotion still src/index.ts",
     "svg": "svgr src/assets --out-dir src/components/brand --typescript --no-index",
     "fonts": "node scripts/fonts.mjs",
@@ -17,7 +20,11 @@
     "typecheck": "tsc --noEmit",
     "gallery": "node scripts/gallery.mjs",
     "check:assets": "node scripts/check-assets.mjs",
-    "check:renders": "node scripts/check-renders.mjs"
+    "check:renders": "node scripts/check-renders.mjs",
+    "check:audio": "node scripts/check-audio.mjs"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.1",
