@@ -24,7 +24,7 @@ The full caption/studio/maps/saas/license/viral skill sets, and the five
 `animestudio` skills, were removed deliberately (2026-12-28) — do not
 reinstall them, and do not run `npx remotion skills update`, which would
 restore them. (The animeKit how-to they carried is documented in the
-"animeStudio" section below if a character rig is ever commissioned.)
+`docs/animestudio.md` if a character rig is ever commissioned.)
 
 ## Layout
 
@@ -45,13 +45,13 @@ restore them. (The animeKit how-to they carried is documented in the
 - `src/lib/kinetic-gen.ts` — `generateVideo()`: turns narration word-timings +
   content-only beat specs into a fully-timed `Beat[]` + SFX cues. The fast
   authoring path — blocks voice-lock to the narration with `say: "phrase"`;
-  no hand-timed frames. See `src/videos/kucing-nyawa-beats.tsx`.
+  no hand-timed frames.
 - `src/audio/` — `SfxCue.tsx` (one-shot effects) + `types.ts` (narration types).
-- `src/videos/` — One file per video (`*-beats.tsx` = data-driven beat specs);
-  `voice/<name>.txt` are the TTS scripts.
+- `src/videos/<name>/` — One folder per video (see "Project structure");
+  `voice/<name>.txt` are the voice scripts.
 - `scripts/render-all.mjs` — Renders every registered `<Composition>` to `out/`.
 - `scripts/fonts.mjs` — `npm run fonts`: prints active font config / where to edit.
-- `.agents/skills/` — Installed Remotion + animeStudio Agent Skills (see above).
+- `.agents/skills/` — Installed Remotion and video-director Agent Skills (see above).
 - `out/` — Rendered output. Final `.mp4` renders are tracked via Git LFS (see
   "Render delivery" under Rendering); PNGs and other intermediates are
   gitignored — never commit them.
@@ -96,7 +96,7 @@ src/videos/<name>/ index.tsx (order + audio), timing.ts, plan.md, scenes/*.tsx
 ```
 
 New videos use the folder layout; older single-file videos move only when edited
-heavily. Reference implementation: `src/videos/deepfake-id-vivid/`.
+heavily. Reference implementation: `src/videos/seminar-motivasi/`.
 
 ## Styles
 
@@ -182,12 +182,12 @@ Videos should be voiced and captioned, not silent. The pipeline:
    - `[pause N]` inserts N s of silence (align lines to scene cuts).
    - `[voice <edge-voice>]…[/voice]` speaks a span with a different voice.
    - Keep it to ~2.5–2.8 spoken words/sec (see `SCRIPT_GUIDE.md`).
-2. **Voice it**: `npm run tts -- --name kucing --file src/videos/voice/kucing.txt --voice id-ID-GadisNeural --rate=+20% --gap 0.5`
+2. **Voice it**: `npm run tts -- --name <name> --file src/videos/voice/<name>.txt --voice id-ID-GadisNeural --rate=+20% --gap 0.5`
    → `public/narration/<name>/narration.mp3` + `narration.json` (per-word
    timings: `{w, t0, t1}`). Requires `python3`, `edge-tts`, `ffmpeg`, `ffprobe`
    and internet (edge-tts is free, no API key).
 3. **Build the SFX library** (optional): `npm run sfx` → `public/sfx/*.wav`
-   (pop, whoosh, bass-hit, riser, shimmer, ding, tick, pad). All ffmpeg
+   (pop, whoosh, bass-hit, riser, shimmer, ding, tick). All ffmpeg
    -synthesised: no downloads, no licences. Add new sounds in
    `scripts/sfx.mjs` — tonal only, per the **No-noise audio rule** below.
 4. **Wire it into the composition**:
@@ -201,9 +201,8 @@ Videos should be voiced and captioned, not silent. The pipeline:
 5. Re-run `tts` whenever the script changes; timings in `narration.json` feed
    the captions, so they stay in sync.
 
-Example: `KucingNyawa` uses the data-driven path end to end
-(`src/videos/voice/kucing.txt` → `public/narration/kucing/` →
-`kucing-nyawa-beats.tsx` → `Kinetic`).
+Example: `src/videos/seminar-motivasi/` (`voice/seminar-motivasi.txt` →
+`public/narration/seminar-motivasi/` → `timing.ts` → scenes).
 
 ### Recorded voice instead of TTS
 
@@ -249,33 +248,16 @@ Pick a style **before** designing any video or character. Styles come from two
 layers: animeStudio character styles (built in code) and Remotion motion-graphics
 styles (SVG/typography primitives).
 
-### Character styles (animeStudio kit)
+### Character styles
 
-> **Not installed right now:** the 2026-12-28 repo reset removed the
-> `@anime-studio/*` packages, the trial scene and the five `animestudio`
-> agent skills that carried the how-to. Reinstall
-> `@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`) when a character
-> video is commissioned. The table below documents what the kit offers
-> once reinstalled.
-
-| Style | Call | Look | Est. time* | Best for |
-|---|---|---|---|---|
-| **Cartoon** (default) | `cartoonCharacter(look)` | TV cartoon, ~3 heads tall, big head/eyes, noodle arms, thick ink, flat colours | ~3 min | kids, comedy, family, plain-language explainers |
-| **Modern** | `cartoonCharacter(look, {style:"modern"})` | natural ~5-head figure, thin even ink, dot pupils, flat colours | ~3 min | general storytelling, older/general cast |
-| **Flat** | `cartoonCharacter(look, {style:"flat"})` | one near-black ink, one line weight, no shadows, tube arms, bigger heads | ~3 min | corporate, product, SaaS/UI, clean editorial |
-| **Painted** | `cartoonCharacter(look, {style:"painted"})` | look's own proportions, coloured lines, cel shading, fists | ~3 min | picture-book, history, nature, editorial |
-| **Anime** | `cartoonCharacter(look, {style:"anime"})` / `humanCharacter(look)` | 12 views, 6–7 heads, anime eyes/hair, Japanese mouths, chibi swap; registers: `anime:"tv"` (default), `"adventure"` (shōnen), `"film"` (hand-drawn feature) | ~3 min | anime, shōnen, slice-of-life, emotional stories |
-| **Custom CartoonStyle** | `{style:{ink,shade,line,limbs,hands,eyes,posture,proportions,blush}}` | refines `painted` to match a specific art direction | ~5 min | brand/art-direction matching |
-| **humanClassic** | `humanClassic(look)` | old flat anime hero, profile+front only, fewer clips | ~3 min | retro anime look only |
-| **Critters & objects** | `animalCharacter`, `birdCharacter`, `blobCharacter`, `livingPropCharacter` | flat TV animals, birds, blobs, talking props | ~3 min | mascots, kids, talking-object explainers |
-| **Own art, rigged** | `importSvg` / `toon import-svg`; `importLayered` / `toon import` (PSD/ORA) | your drawing turned into a rig | ~1 hour | existing illustration or hand-drawn art |
-| **Hand-written rig** | `*.toon.json` | anything the kit can't draw | hours | last resort |
+Hand-built SVG rigs in `src/characters/` are what is available now. The
+animeStudio styles need a reinstall first: see `docs/animestudio.md`.
 
 ### Motion-graphics styles (Remotion primitives, no character rig)
 
 | Style | Tools | Est. time* | Best for |
 |---|---|---|---|
-| **Kinetic typography / diagram** | `KineticKit` + `kinetic-gen` (data-only beats, voice-locked; see `kucing-nyawa-beats.tsx`) | ~7–30 min | tech, finance, process and data explainers; no recurring actor |
+| **Kinetic typography / diagram** | `KineticKit` + `kinetic-gen` (data-only beats, voice-locked; see the usage example in `src/lib/kinetic-gen.ts`) | ~7–30 min | tech, finance, process and data explainers; no recurring actor |
 | **Whiteboard / hand-drawn** | Remotion SVG + grain/rough textures, or imported SVG art (`importSvg`) — **no built-in kit style** | ~30–60 min setup | teaching, sketch explainers, whiteboard lessons |
 | **Stick figure** | Hand-built SVG / `.toon.json` rig — **not a kit style** | ~30–60 min setup | fast physics/demo explainers |
 
@@ -339,44 +321,16 @@ After every finished video, append one row to `VIDEO_LOG.md` (newest last)
 
 Use the accumulated rows to refine the AGENTS.md time estimates when they drift.
 
-## animeStudio (character animation layer)
-
-animeStudio (`@anime-studio/*@0.7.0`, MIT) is a 2D/2.5D cartoon character
-engine: a look → full rig with ~50 clips, 26 emotions, 12 views, IK walks and
-lip sync. It complements the Remotion toolkit — use it when a video needs an
-acting character, not just typography and diagrams.
-
-**Removed in the 2026-12-28 reset:** the `@anime-studio/*` packages, the
-`src/toon/` trial scene, `src/videos/toon-lab.tsx`, the `toon:*` npm
-scripts and the five `animestudio` agent skills (which carried the full
-workflow — rig building, sets, animation, scripts). To bring the toolchain
-back: reinstall `@anime-studio/core`, `-kit`, `-remotion` (+ `-cli`), and
-re-add the npm scripts you need. The removed trial scene and rig live in git
-history (`git log --all -- src/toon`) as a working reference.
-
-Gotchas that stay true whenever it is reinstalled:
-
-- `@anime-studio/*` is ESM-only, Node ≥22: run TS via `npx tsx` with a
-  **`.mts`** extension; plain `.ts` fails `ERR_PACKAGE_PATH_NOT_EXPORTED`.
-- `rsvg-convert` and ImageMagick are NOT installed on this VPS. Use the
-  `toon` CLI's own `render`/`sheet`/`video` commands (they bundle resvg);
-  skip the skills' ad-hoc shell examples that call rsvg-convert/magick.
-- Golden rules: every actor needs a looping base clip at `t=0`
-  (`{at:0, action:"play", clip:"idle", loop:true, layer:-1}`); give channels
-  explicit `t=0` values; `walkTo` one at a time; coordinates are px, y down,
-  degrees clockwise, seconds; actor `x,y` is between the feet; characters face
-  right unless `flip: true`; never patch the engine — if it can't do it, say so.
-
 ## Rendering
 
-- Use `npm run render` for `KucingNyawa`, `npm run render:all` for every
-  composition in `src/root.tsx`, or
+- Use `npm run render` (same as `render:all`) for every composition in
+  `src/root.tsx`, or
   `npm run still -- <CompositionId> out/check.png --frame=N`
   for quick single-frame checks.
 - `remotion.config.ts` already sets VPS-friendly options (`concurrency=2`,
   `swangle`, jpeg frames). Do not raise concurrency beyond the CPU core count
   unless the VPS changes.
-- Default output is 1920×1080 @ 30fps. Only change resolution/fps in a
+- Default output is 1080×1920 @ 30fps (`src/theme.ts`). Only change resolution/fps in a
   composition when there is a clear reason.
 - Measured on this VPS (Dec 2026): warm still ≈ 9.5 s (cold ≈ 14 s — the
   webpack bundle cache in `node_modules/.remotion` saves ~4.5 s; batch stills

@@ -17,7 +17,7 @@ Follow `SCRIPT_GUIDE.md`. Put each claim and its source in `src/videos/voice/<na
 No source, no claim.
 
 ## 3. Picture plan (before any code)
-Write `src/videos/<name>.plan.md`, one row per beat:
+Write `src/videos/<name>/plan.md`, one row per beat:
 
 | spoken line | what we SEE | what CHANGES | why it helps |
 
@@ -34,7 +34,7 @@ Also give every row a **camera** and a **background**. Then check:
 - The main subject is at least 60% of the frame width.
 
 Lay out new videos as `src/videos/<name>/` (see `AGENTS.md`, Project structure) and copy the
-shape of `src/videos/deepfake-id-vivid/`: one file per scene, times in `timing.ts`.
+shape of `src/videos/seminar-motivasi/`: one file per scene, times in `timing.ts`.
 
 Before drawing anything, read `ASSETS.md`. Reuse what is there. A new drawing goes into
 `src/characters`, `props`, `backgrounds` or `motion`, then into `ASSETS.md` and the gallery

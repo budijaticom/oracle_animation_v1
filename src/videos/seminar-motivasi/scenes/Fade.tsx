@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, Desk, P, Peserta, Pin, Stage} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 const DAYS = ['HARI 1', 'HARI 2', 'HARI 3'];
 
@@ -39,7 +40,7 @@ export const Fade: React.FC = () => {
           </g>
         ))}
         <g transform={`translate(0 26) scale(${0.86 + 0.14 * dayPop})`}>
-          <text y={34} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={72} fill={P.ink}>
+          <text y={34} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={72} fill={P.ink}>
             {DAYS[day]}
           </text>
         </g>

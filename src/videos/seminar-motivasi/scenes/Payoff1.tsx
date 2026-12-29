@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, P, Stage, Tag} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** Payoff A — change does not start from how many seminars you attended. */
 export const Payoff1: React.FC = () => {
@@ -36,7 +37,7 @@ export const Payoff1: React.FC = () => {
       </g>
       {/* big seminar count */}
       <g transform={`translate(300 300) scale(${0.6 + 0.4 * count})`} opacity={Math.min(1, count * 1.4)}>
-        <text textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={150} fill={P.ink} stroke={P.cream} strokeWidth={18} paintOrder="stroke">
+        <text textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={150} fill={P.ink} stroke={P.cream} strokeWidth={18} paintOrder="stroke">
           ×6
         </text>
       </g>
@@ -51,10 +52,10 @@ export const Payoff1: React.FC = () => {
       <g transform={`translate(760 790) scale(${0.78 + 0.22 * meter})`} opacity={Math.min(1, meter * 1.4)}>
         <rect x={-190} y={-220} width={420} height={440} rx={26} fill={P.ink} opacity={0.24} transform="translate(12 14)" />
         <rect x={-210} y={-230} width={420} height={440} rx={26} fill={P.cream} stroke={P.ink} strokeWidth={10} />
-        <text y={-148} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={P.ink}>
+        <text y={-148} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={44} fill={P.ink}>
           PERUBAHAN
         </text>
-        <text y={-98} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={P.ink}>
+        <text y={-98} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={44} fill={P.ink}>
           HIDUP
         </text>
         {/* empty progress bar */}
@@ -63,7 +64,7 @@ export const Payoff1: React.FC = () => {
         {/* flat line graph */}
         <path d="M-140 120 L140 120" stroke={P.ink} strokeWidth={8} strokeLinecap="round" opacity={0.25} />
         <path d="M-140 120 L140 120" stroke={P.accent} strokeWidth={10} strokeLinecap="round" strokeDasharray={280} strokeDashoffset={0} />
-        <text y={178} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={52} fill={P.grey}>
+        <text y={178} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={52} fill={P.grey}>
           0
         </text>
       </g>

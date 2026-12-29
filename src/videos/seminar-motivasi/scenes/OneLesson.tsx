@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, Check, P, Stage, Underline} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** Beat 13 — pick one lesson out of the pile. */
 export const OneLesson: React.FC = () => {
@@ -43,10 +44,10 @@ export const OneLesson: React.FC = () => {
         {[-200, -60, 80, 220].map((y) => (
           <line key={y} x1={-230} y1={y} x2={230} y2={y} stroke={P.ink} strokeWidth={3} opacity={0.1} />
         ))}
-        <text y={8} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={270} fill={P.accent} stroke={P.ink} strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
+        <text y={8} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={270} fill={P.accent} stroke={P.ink} strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
           1
         </text>
-        <text y={150} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={66} fill={P.ink}>
+        <text y={150} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={66} fill={P.ink}>
           PELAJARAN
         </text>
         <Underline x={0} y={202} w={380} color={P.accent} progress={prog(t, T.pelajaran, T.pelajaran + 0.5)} />

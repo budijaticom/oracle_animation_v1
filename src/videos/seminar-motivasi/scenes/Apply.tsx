@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Check, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 const COLS = [402, 554, 706, 858];
 const ROWS = [620, 772];
@@ -56,7 +57,7 @@ export const Apply: React.FC = () => {
                   stroke={P.ink}
                   strokeWidth={8}
                 />
-                <text x={-46} y={-34} fontFamily="Inter, sans-serif" fontWeight={900} fontSize={26} fill={P.grey}>
+                <text x={-46} y={-34} fontFamily={theme.fonts.sans} fontWeight={900} fontSize={26} fill={P.grey}>
                   {i + 1}
                 </text>
                 {lit ? <Check x={6} y={10} scale={1.15} color={P.accent} width={16} progress={checkP} /> : null}
@@ -83,7 +84,7 @@ export const Apply: React.FC = () => {
       {/* small lesson card leaning on the desk, now just a tool */}
       <g transform={`translate(860 1260) rotate(${6 + wave})`}>
         <rect x={-74} y={-92} width={148} height={184} rx={12} fill={P.cream} stroke={P.ink} strokeWidth={7} />
-        <text y={-38} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={24} fill={P.accent}>
+        <text y={-38} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={24} fill={P.accent}>
           1 PELAJARAN
         </text>
         <rect x={-42} y={-10} width={34} height={34} rx={6} fill="none" stroke={P.ink} strokeWidth={6} />

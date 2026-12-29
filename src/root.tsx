@@ -1,6 +1,6 @@
 import React from 'react';
 import {Composition} from 'remotion';
-import {FPS} from './theme';
+import {FPS, VIDEO_HEIGHT, VIDEO_WIDTH} from './theme';
 
 import {SeminarMotivasi, SEMINAR_FRAMES} from './videos/seminar-motivasi';
 
@@ -18,8 +18,8 @@ export const RemotionRoot: React.FC = () => {
       component={SeminarMotivasi}
       durationInFrames={SEMINAR_FRAMES}
       fps={FPS}
-      width={1080}
-      height={1920}
+      width={VIDEO_WIDTH}
+      height={VIDEO_HEIGHT}
     />
     </>
   );

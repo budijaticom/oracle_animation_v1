@@ -22,9 +22,9 @@ import {Potential} from './scenes/Potential';
 import {Question} from './scenes/Question';
 import {Step} from './scenes/Step';
 import {TooMany} from './scenes/TooMany';
+import {FPS} from '../../theme';
 import {T, narration} from './timing';
 
-const FPS = 30;
 export const SEMINAR_FRAMES = Math.ceil((narration.duration + 1.6) * FPS);
 
 const SCENES: {at: number; kind?: TransitionKind; Scene: React.FC}[] = [
@@ -52,7 +52,8 @@ export const SeminarMotivasi: React.FC = () => {
   const t = useT();
   let i = 0;
   SCENES.forEach((s, n) => {
-    if (t >= s.at - HALF) i = n;
+    // Only a transition needs lead time; a hard cut lands on the spoken word.
+    if (t >= s.at - (s.kind ? HALF : 0)) i = n;
   });
   const {at, kind, Scene} = SCENES[i];
   const Prev = i > 0 ? SCENES[i - 1].Scene : null;
@@ -71,7 +72,7 @@ export const SeminarMotivasi: React.FC = () => {
       )}
       <KaraokeCaption
         words={narration.words}
-        bottom={210}
+        bottom={340}
         textSize={46}
         wordsPerLine={4}
         highlightColor={P.accent}

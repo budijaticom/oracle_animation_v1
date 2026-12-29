@@ -1,8 +1,8 @@
 // Single source of truth for design tokens.
 // Change once, every video updates.
 
-export const VIDEO_WIDTH = 1920;
-export const VIDEO_HEIGHT = 1080;
+export const VIDEO_WIDTH = 1080;
+export const VIDEO_HEIGHT = 1920;
 export const FPS = 30;
 
 // Inter is bundled via @fontsource/inter in src/lib/fonts.ts (works offline —
@@ -14,16 +14,16 @@ const SANS = `${FONT_FAMILY}, 'Helvetica Neue', 'Segoe UI', 'DejaVu Sans', sans-
 export const theme = {
   fonts: {sans: SANS},
   colors: {
-    bg: '#0a0f1e',
-    text: '#f2f5fa',
-    textDim: 'rgba(242,245,250,0.62)',
-    accent: '#38bdf8',
-    accent2: '#a78bfa',
-    ok: '#34d399',
-    warn: '#fbbf24',
-    panel: 'rgba(16,22,38,0.78)',
-    panelBorder: 'rgba(255,255,255,0.12)',
-    grid: 'rgba(255,255,255,0.05)',
+    bg: '#241c19',
+    text: '#f2ecdc',
+    textDim: 'rgba(242,236,220,0.64)',
+    accent: '#d94a2b',
+    accent2: '#e2a13b',
+    ok: '#3b7d84',
+    warn: '#e2a13b',
+    panel: 'rgba(58,48,43,0.9)',
+    panelBorder: 'rgba(242,236,220,0.14)',
+    grid: 'rgba(242,236,220,0.05)',
   },
   shadows: {
     panel: '0 24px 64px rgba(0,0,0,0.45)',

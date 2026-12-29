@@ -1,0 +1,3 @@
+# Python tools used by scripts/ (ffmpeg and ffprobe must also be on PATH)
+edge-tts        # scripts/tts.py
+faster-whisper  # scripts/transcribe.py

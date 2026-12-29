@@ -38,8 +38,8 @@ const SOUNDS = {
   },
   // one deep cinematic thump, a word hitting the screen (phone-friendly 55→40 Hz)
   'bass-hit': {
-    input: AEVAL('(0.95*sin(2*PI*(44+30*exp(-25*t))*t)+0.5*sin(2*PI*110*t)*exp(-10*t))*exp(-5.5*t)*min(1\\,t*500)', 0.7),
-    af: 'lowpass=f=400',
+    input: AEVAL('(0.95*sin(2*PI*(44+30*exp(-25*t))*t)+0.5*sin(2*PI*110*t)*exp(-10*t))*exp(-5.5*t)*min(1\\,t*500)', 0.5),
+    af: 'lowpass=f=400,afade=t=out:st=0.4:d=0.1',
   },
   // tension rising, cut off at the top: three rising sines, NO noise component
   riser: {
@@ -48,7 +48,8 @@ const SOUNDS = {
   },
   // a bright glitter of high bells — a reveal
   shimmer: {
-    input: AEVAL('0.5*(sin(2*PI*1760*t)+0.7*sin(2*PI*2637*t)+0.4*sin(2*PI*3520*t))*(0.6+0.4*sin(2*PI*9*t))*min(1\\,t*8)*exp(-4.5*t)', 0.8),
+    input: AEVAL('0.5*(sin(2*PI*1760*t)+0.7*sin(2*PI*2637*t)+0.4*sin(2*PI*3520*t))*(0.6+0.4*sin(2*PI*9*t))*min(1\\,t*8)*exp(-4.5*t)', 0.5),
+    af: 'afade=t=out:st=0.38:d=0.12',
   },
   // a small bell: 1320/2640 Hz partials with a hard attack, sharp decay
   ding: {
@@ -57,13 +58,6 @@ const SOUNDS = {
   // one clean, short "tick" — data stepping in
   tick: {
     input: AEVAL('1.4*(sin(2*PI*1900*t)+0.4*sin(2*PI*3100*t))*exp(-90*t)*min(1\\,t*300)', 0.12),
-  },
-  // warm wandering synth chord — loopable background bed for explainers
-  pad: {
-    input: AEVAL(
-      '0.16*sin(2*PI*110*t)+0.12*sin(2*PI*165*t)+0.1*sin(2*PI*220*t)*(0.7+0.3*sin(2*PI*0.1*t))+0.07*sin(2*PI*277*t)*(0.6+0.4*sin(2*PI*0.05*t))+0.05*sin(2*PI*330*t)*(0.5+0.5*sin(2*PI*0.15*t))',
-      20,
-    ),
   },
 };
 

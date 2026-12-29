@@ -14,7 +14,7 @@ type SfxCueProps = {
 
 /**
  * One-shot sound effect at a specific frame. Synthesised by `npm run sfx`:
- * pop, whoosh, bass-hit, riser, shimmer, ding, tick, pad.
+ * pop, whoosh, bass-hit, riser, shimmer, ding, tick.
  */
 export const SfxCue: React.FC<SfxCueProps> = ({at, name, volume = 0.6, durationInFrames = 90}) => {
   return (

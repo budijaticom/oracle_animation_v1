@@ -59,5 +59,5 @@ same skeleton.
 2. Voice it, e.g.:
    `npm run tts -- --name <name> --file src/videos/voice/<name>.txt --voice id-ID-GadisNeural --rate=+20% --gap 0.5`
 3. Design one concrete visual per beat on the generated timeline
-   (`src/videos/<name>-beats.tsx`), run the pre-render checklist in
+   (`src/videos/<name>/`), run the pre-render checklist in
    `AGENTS.md`, then render and log the video in `VIDEO_LOG.md`.

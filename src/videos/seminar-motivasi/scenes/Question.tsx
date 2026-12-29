@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, useT} from '../../../motion/anim';
 import {Cert, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** Beat 3 — is a motivation seminar actually important? */
 export const Question: React.FC = () => {
@@ -28,7 +29,7 @@ export const Question: React.FC = () => {
           x={10}
           y={12}
           textAnchor="middle"
-          fontFamily="Inter, sans-serif"
+          fontFamily={theme.fonts.sans}
           fontWeight={900}
           fontSize={520}
           fill={P.ink}
@@ -38,7 +39,7 @@ export const Question: React.FC = () => {
         </text>
         <text
           textAnchor="middle"
-          fontFamily="Inter, sans-serif"
+          fontFamily={theme.fonts.sans}
           fontWeight={900}
           fontSize={520}
           fill={P.accent}
@@ -55,7 +56,7 @@ export const Question: React.FC = () => {
         <g key={i} transform={`translate(${880 - i * 60} ${470 + i * 150}) rotate(${12 - i * 16}) scale(${0.5 + 0.25 * big})`}>
           <text
             textAnchor="middle"
-            fontFamily="Inter, sans-serif"
+            fontFamily={theme.fonts.sans}
             fontWeight={900}
             fontSize={120}
             fill={i === 1 ? P.teal : P.ink}
@@ -71,7 +72,7 @@ export const Question: React.FC = () => {
       {t >= T.penting ? (
         <g transform={`translate(540 1390) rotate(-2) scale(${0.7 + 0.3 * big})`} opacity={Math.min(1, big * 1.3)}>
           <rect x={-172} y={-48} width={344} height={96} rx={18} fill={P.cream} stroke={P.ink} strokeWidth={8} />
-          <text y={18} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={60} fill={P.ink}>
+          <text y={18} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={60} fill={P.ink}>
             PENTING?
           </text>
         </g>

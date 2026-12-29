@@ -1,6 +1,7 @@
 import type React from 'react';
 import type {Beat, BodyBlock, KineticLayout, KineticSfx, Verb} from '../components/primitives/KineticKit';
 import type {NarrationWord} from '../audio/types';
+import {FPS} from '../theme';
 
 /**
  * kinetic-gen — turn narration word-timings + short content specs into a
@@ -172,8 +173,6 @@ export interface GeneratedVideo {
   sfx: KineticSfx[];
   clauses: Clause[];
 }
-
-const FPS = 30;
 
 /** Number of animate-in "slots" a block consumes (lines/rows stagger per item). */
 function slotsOf(b: ContentBlock): number {

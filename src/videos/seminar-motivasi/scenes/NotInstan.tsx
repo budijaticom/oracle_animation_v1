@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Check, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** Beat 5 — a seminar is not an instant-success vending machine. */
 export const NotInstan: React.FC = () => {
@@ -32,7 +33,7 @@ export const NotInstan: React.FC = () => {
         <rect x={-250} y={-342} width={490} height={660} rx={34} fill={P.teal} stroke={P.ink} strokeWidth={12} />
         {/* marquee sign */}
         <rect x={-204} y={-298} width={398} height={104} rx={14} fill={P.ink} stroke={P.cream} strokeWidth={5} />
-        <text y={-230} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={46} fill={P.gold}>
+        <text y={-230} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={46} fill={P.gold}>
           SUKSES INSTAN
         </text>
         {/* lightning bolt */}
@@ -41,7 +42,7 @@ export const NotInstan: React.FC = () => {
         <g transform={`translate(0 ${-60 + buttonY})`}>
           <circle r={92} fill={P.accentDark} stroke={P.ink} strokeWidth={10} />
           <circle cy={pressed ? 12 : 0} r={78} fill={P.accent} stroke={P.ink} strokeWidth={8} />
-          <text y={14 + (pressed ? 12 : 0)} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={P.cream}>
+          <text y={14 + (pressed ? 12 : 0)} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={44} fill={P.cream}>
             TEKAN
           </text>
         </g>
@@ -52,7 +53,7 @@ export const NotInstan: React.FC = () => {
         {popOut > 0.01 ? (
           <g transform={`translate(0 ${150 - 150 * popOut}) rotate(${-8 + 10 * Math.sin(t * 5)}) scale(${0.72 * popOut})`}>
             <rect x={-126} y={-88} width={252} height={176} rx={8} fill={P.cream} stroke={P.ink} strokeWidth={7} />
-            <text y={-32} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={30} fill={P.ink}>
+            <text y={-32} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={30} fill={P.ink}>
               SERTIFIKAT
             </text>
             <line x1={-80} y1={0} x2={80} y2={0} stroke={P.ink} strokeWidth={6} opacity={0.4} />

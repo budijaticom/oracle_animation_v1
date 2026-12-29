@@ -5,7 +5,7 @@
   "description": "Reusable 2D animation toolkit: Remotion + SVG component library",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts SeminarMotivasi out/seminar-motivasi.mp4 --codec=h264 --crf=20",
+    "render": "node scripts/render-all.mjs",
     "render:all": "node scripts/render-all.mjs",
     "still": "remotion still src/index.ts",
     "svg": "svgr src/assets --out-dir src/components/brand --typescript --no-index",

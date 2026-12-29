@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Check, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** One real action card: tiny drawn good deed + check stamp. */
 const ActionCard: React.FC<{index: number; x: number; y: number; scale: number; check: number}> = ({index, x, y, scale, check}) => {
@@ -10,7 +11,7 @@ const ActionCard: React.FC<{index: number; x: number; y: number; scale: number; 
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
       <rect x={-121} y={-156} width={258} height={328} rx={20} fill={P.ink} opacity={0.25} transform="translate(10 12)" />
       <rect x={-125} y={-160} width={258} height={328} rx={20} fill={P.cream} stroke={P.ink} strokeWidth={9} />
-      <text y={-116} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={27} letterSpacing="0.5" fill={P.grey}>
+      <text y={-116} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={27} letterSpacing="0.5" fill={P.grey}>
         TINDAKAN {index + 1}
       </text>
       {/* drawings */}

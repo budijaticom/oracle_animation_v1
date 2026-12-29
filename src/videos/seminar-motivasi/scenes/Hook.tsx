@@ -3,6 +3,7 @@ import {Presenter} from '../../../characters/Presenter';
 import {pop, useT} from '../../../motion/anim';
 import {Cert, Flame, P, Peserta, Stage} from '../kit';
 import {T, mouth} from '../timing';
+import {theme} from '../../../theme';
 
 /** Beat 1 — seminar hall, then the afterglow: glowing certificate and a bright door ahead. */
 export const Hook: React.FC = () => {
@@ -23,7 +24,7 @@ export const Hook: React.FC = () => {
       <g transform="translate(540 245)">
         <rect x={-382 + 8} y={-62 + 9} width={764} height={124} rx={16} fill={P.ink} opacity={0.3} />
         <rect x={-382} y={-62} width={764} height={124} rx={16} fill={P.accent} stroke={P.ink} strokeWidth={8} />
-        <text y={22} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={64} letterSpacing="2" fill={P.cream}>
+        <text y={22} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={64} letterSpacing="2" fill={P.cream}>
           SEMINAR MOTIVASI
         </text>
       </g>

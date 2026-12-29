@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, useT} from '../../../motion/anim';
 import {P, Peserta, Pin, Stage, Underline} from '../kit';
 import {T} from '../timing';
+import {theme} from '../../../theme';
 
 /** Beat 9 — one thing to remember. Deliberately still, pinned-card beat. */
 export const OneThing: React.FC = () => {
@@ -19,10 +20,10 @@ export const OneThing: React.FC = () => {
         {[60, 120, 180].map((y) => (
           <line key={y} x1={-250} y1={y - 30} x2={250} y2={y - 30} stroke={P.ink} strokeWidth={3} opacity={0.15} />
         ))}
-        <text y={-10} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={210} letterSpacing="-8" fill={P.accent} stroke={P.ink} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">
+        <text y={-10} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={210} letterSpacing="-8" fill={P.accent} stroke={P.ink} strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">
           1 HAL
         </text>
-        <text y={120} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={44} fill={P.ink}>
+        <text y={120} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={44} fill={P.ink}>
           YANG PERLU DIINGAT
         </text>
         <Underline x={0} y={166} w={420} color={P.accent} progress={line} />
