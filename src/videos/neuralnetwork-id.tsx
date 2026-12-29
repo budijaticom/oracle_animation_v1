@@ -58,7 +58,7 @@ const T = {
   same: at('Neural Network bekerja'),
   layers: at('Data'),
   inputLayer: atWord(/lapisan/),
-  hiddenLayer: at('tersembunyi'),
+  hiddenLayer: at('lapisan-lapisan'),
   eachNeuron: at('Setiap'),
   training: at('Awalnya'),
   wrong: atWord(/salah,/),
@@ -316,13 +316,13 @@ export const NeuralNetworkId: React.FC = () => {
   const hookQ = inBeat(T.hook, T.name) ? bounce(T.hook + 0.5) : 0;
 
   // ---- Beat 2: the artificial unit replaces the real neuron ----
-  const unitIn = inBeat(T.name, T.inspired) ? bounce(T.name + 0.6) : 0;
+  const unitIn = inBeat(T.name, T.inspired) ? bounce(T.name) : 0;
 
   // ---- Beat 5: information chips flow into the unit ----
   const chipFlow = inBeat(T.process, T.same)
     ? [0, 1, 2].map((i) => {
-        const start = T.process + 1.2 + i * 1.4;
-        return p(start, start + 0.9, Easing.out(Easing.cubic));
+        const start = at(['bentuk', 'warna', 'pola'][i]) - 0.15;
+        return p(start, start + 0.5, Easing.out(Easing.cubic));
       })
     : [];
 
@@ -331,7 +331,7 @@ export const NeuralNetworkId: React.FC = () => {
 
   // ---- Beat 8: a single node — signal travels edge to edge ----
   const signal = inBeat(T.eachNeuron, T.training)
-    ? interpolate(t, [T.eachNeuron + 0.8, T.eachNeuron + 2.6], [0, 1], clamp)
+    ? (Math.max(0, t - T.eachNeuron - 0.5) % 1.2) / 1.2
     : -1;
 
   // ---- Beat 9: training — weights wobble, error drains, correction sweeps ----
@@ -352,7 +352,7 @@ export const NeuralNetworkId: React.FC = () => {
 
   // ---- Beat 11: deep learning + what it does ----
   const deep = inBeat(T.deepLearning, 99);
-  const pills = deep ? p(T.payoff + 0.6, T.payoff + 1.6) : 0;
+  const pill = (word: string) => p(at(word) - 0.15, at(word) + 0.25);
 
   return (
     <AbsoluteFill style={{backgroundColor: bgFor(t)}}>
@@ -408,7 +408,7 @@ export const NeuralNetworkId: React.FC = () => {
             <g opacity={p(T.inspired + 1.4, T.inspired + 2.0)}>
               <line x1={470} y1={570} x2={600} y2={570} stroke={ACCENT} strokeWidth={11} strokeLinecap="round" />
               <path d="M 600 570 l -32 -22 M 600 570 l -32 22" fill="none" stroke={ACCENT} strokeWidth={11} strokeLinecap="round" />
-              <text x={535} y={536} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={28} fill={INK}>TERINSPIRASI</text>
+              <text x={520} y={460} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={28} fill={INK}>TERINSPIRASI</text>
             </g>
             <g transform={`translate(790 580) scale(${bounce(T.inspired + 2.2) * 0.72})`}>
               <FakeUnit scale={1} />
@@ -473,19 +473,19 @@ export const NeuralNetworkId: React.FC = () => {
         {inBeat(T.same, T.layers) ? (
           <g>
             <g opacity={p(T.same + 0.2, T.same + 0.6)}>
-              <g transform={`translate(250 560) scale(${bounce(T.same + 0.2) * 0.75})`}>
+              <g transform={`translate(250 560) scale(${bounce(T.same + 0.2) * 1.4})`}>
                 <Brain x={0} y={0} />
               </g>
-              <g transform={`translate(810 560) scale(${bounce(T.same + 0.3) * 0.75})`}>
+              <g transform={`translate(850 560) scale(${bounce(T.same + 0.3) * 0.75})`}>
                 <NetLayer lit={1} scale={0.62} />
               </g>
-              <line x1={400} y1={560} x2={660} y2={560} stroke={ACCENT} strokeWidth={10} strokeLinecap="round" strokeDasharray="14 14" />
-              <path d="M 660 560 l -28 -20 M 660 560 l -28 20" fill="none" stroke={ACCENT} strokeWidth={10} strokeLinecap="round" />
-              <text x={530} y={516} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={30} fill={INK}>prinsip serupa</text>
+              <line x1={460} y1={560} x2={650} y2={560} stroke={ACCENT} strokeWidth={10} strokeLinecap="round" strokeDasharray="14 14" />
+              <path d="M 650 560 l -28 -20 M 650 560 l -28 20" fill="none" stroke={ACCENT} strokeWidth={10} strokeLinecap="round" />
+              <text x={555} y={420} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={30} fill={INK}>prinsip serupa</text>
             </g>
             <g opacity={p(T.same + 0.9, T.same + 1.4)}>
               <Tag x={250} y={830} text="OTAK" fill={INK} />
-              <Tag x={810} y={830} text="NEURAL NETWORK" fill={MACHINE} />
+              <Tag x={830} y={830} text="NEURAL NETWORK" fill={MACHINE} />
             </g>
             <g transform={`translate(540 1400) scale(${bounce(T.same + 0.5) * 0.5})`}>
               <NeuronKid blink={blink} showPencil thinking point={0.5} />
@@ -519,11 +519,11 @@ export const NeuralNetworkId: React.FC = () => {
               <FakeUnit scale={1.1} />
             </g>
             {signal >= 0 ? (
-              <circle cx={190 + 240 * signal} cy={600} r={20} fill={ACCENT} stroke={CREAM} strokeWidth={6} />
+              <circle cx={298 + 486 * signal} cy={600} r={20} fill={ACCENT} stroke={CREAM} strokeWidth={6} />
             ) : null}
             <g opacity={p(T.eachNeuron + 1.6, T.eachNeuron + 2.1)} transform="translate(540 980)">
               <rect x={-340} y={-52} width={680} height={104} rx={52} fill={CREAM} stroke={INK} strokeWidth={9} />
-              <text y={14} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={38} fill={INK}>
+              <text y={14} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={32} fill={INK}>
                 neuron → neuron, informasi diteruskan
               </text>
             </g>
@@ -619,10 +619,16 @@ export const NeuralNetworkId: React.FC = () => {
               <text y={-6} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={62} fill={CREAM}>DEEP LEARNING</text>
               <text y={50} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={700} fontSize={32} fill={ACCENT}>dasar dari AI modern</text>
             </g>
-            <g opacity={pills}>
-              <Tag x={230} y={1150} text="GAMBAR" fill={MACHINE} scale={0.9 + 0.1 * pills} />
-              <Tag x={540} y={1150} text="SUARA" fill={INK} scale={0.9 + 0.1 * pills} />
-              <Tag x={850} y={1150} text="TEKS" fill={ACCENT} scale={0.9 + 0.1 * pills} />
+            <g>
+              <g opacity={pill('gambar')}>
+                <Tag x={230} y={1150} text="GAMBAR" fill={MACHINE} />
+              </g>
+              <g opacity={pill('suara')}>
+                <Tag x={540} y={1150} text="SUARA" fill={INK} />
+              </g>
+              <g opacity={pill('teks')}>
+                <Tag x={850} y={1150} text="TEKS" fill={ACCENT} />
+              </g>
             </g>
             <g transform={`translate(540 1420) scale(${bounce(T.deepLearning + 0.5) * 0.6})`}>
               <NeuronKid blink={blink} showPencil happy point={0.7} />
@@ -657,7 +663,7 @@ export const NeuralNetworkId: React.FC = () => {
       <SfxCue at={Math.round(T.moreData * FPS)} name="shimmer" volume={0.4} />
       <SfxCue at={Math.round(T.deepLearning * FPS)} name="riser" volume={0.45} />
 
-      <KaraokeCaption words={narration.words} bottom={230} textSize={52} highlightColor={ACCENT} baseColor={CREAM} textShadow="0 4px 0 #2b2320, 0 0 18px rgba(43,35,32,0.55)" />
+      <KaraokeCaption words={narration.words} bottom={230} textSize={52} highlightColor={ACCENT} baseColor={CREAM} inactiveOpacity={0.75} scrim={INK} />
     </AbsoluteFill>
   );
 };

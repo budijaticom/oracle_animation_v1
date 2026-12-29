@@ -39,7 +39,11 @@ for seg in segments:
             used.add(core.lower())
             right = fixes[core.lower()]
             core = right[0].upper() + right[1:] if core[:1].isupper() else right
-        if lead + core + tail:
+        text = w.word.strip()
+        if text.startswith('-') and words:  # 'lapisan' + '-lapisan' is one Indonesian word
+            words[-1]['w'] += lead + core + tail
+            words[-1]['t1'] = round(w.end, 3)
+        elif lead + core + tail:
             words.append({'w': lead + core + tail, 't0': round(w.start, 3), 't1': round(w.end, 3)})
 if not words:
     raise SystemExit('no speech found')
