@@ -11,6 +11,7 @@ import {OthersSheet} from './others';
 import {RigSheet, RIGS_HEIGHT} from './rigs';
 import {KidsCastSample} from './kids-cast';
 import {GradientSheet} from './gradient';
+import {EmojiSheet} from './emoji';
 import {fillFor, cssGradient, GradientDefs} from '../styles/gradient';
 
 const MOODS: Mood[] = ['neutral', 'happy', 'curious', 'surprised', 'sad'];
@@ -52,6 +53,7 @@ registerRoot(() => (
     <Composition id="KidsCast" component={KidsCastSample} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Gradient" component={GradientSheet} durationInFrames={1} fps={30} width={2000} height={2000} />
+    <Composition id="Emoji" component={EmojiSheet} durationInFrames={1} fps={30} width={1600} height={1800} />
     <Composition id="MotionHelpers" component={MotionHelpersDemo} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>
 ));

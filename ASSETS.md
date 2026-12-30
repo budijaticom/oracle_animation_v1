@@ -66,6 +66,7 @@ Every prop accepts `shade`; `Title` and `Pill` text and fill are gradient by def
 | `Spoon` | feeding, self-feeding, refusal |
 | `Cup` | drink, milk, straw cup (straw) |
 | `HighChair` | toddler meal setup |
+| `Emoji` | third-party food and object icons (`id`, `x`, `y`, `size`). Use one set per video, as objects in a scene. Add ids in `src/assets/vendor/emoji.json`, run `npm run emoji`, check licenses in `src/assets/vendor/SOURCES.md` |
 
 ## Motion (`src/motion/`)
 
