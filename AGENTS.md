@@ -111,6 +111,31 @@ drifting dots and navy/violet/cyan scene colours. Still forbidden in both: glow
 on everything, the same entrance on every element, slogan copy, and icon-only
 scenes.
 
+
+## Cast by age (required for parenting topics)
+
+Pick the character by the child age in the topic, not by habit:
+
+- `Baby` for age 0 to 12 months: MPASI, sleep, crying, tummy time, crawling,
+  first foods, being held, high chair.
+- `Toddler` for age 1 to 3: GTM and food refusal, tantrum, rewel, sleep
+  routine, gadget limits, toilet training. Use `push-plate`, `turn-head`,
+  `sit-highchair`, `waddle`, and `hug` for refusal and repair beats.
+- `Preschool` for age 3 to 5: emotions, sharing, screen rules, simple
+  experiments, school readiness.
+- `StudentKid` for school-age children, about 6 to 9. Do not use StudentKid
+  as a toddler substitute in a meal or tantrum scene.
+- `Person` role `mother` or `father` for the parent. A held baby sits at the
+  parent chest; the baby origin is below the dangling feet and has no ground
+  shadow while held.
+
+The kids cast is chibi in proportion but notebook in style: big head, round
+cheeks, short limbs, complete hands and feet, same ink and flat colours as
+`StudentKid` and `Person`. Do not switch to a separate anime style for cute
+topics. Kids cast origin is the floor, except held baby. High-chair poses
+include the chair. Check new poses in `out/gallery/Rigs.png` and the combined
+scene in `out/gallery/KidsCast.png` after `npm run gallery`.
+
 ## Motion by default (required)
 
 A video is not a static diagram with captions. Motion is the default system,

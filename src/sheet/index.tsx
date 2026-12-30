@@ -9,6 +9,7 @@ import {PeopleSheet, PlacesSheet, PropsSheet} from './gallery';
 import {MotionDemo, MotionHelpersDemo, MOTION_FRAMES} from './motion-demo';
 import {OthersSheet} from './others';
 import {RigSheet, RIGS_HEIGHT} from './rigs';
+import {KidsCastSample} from './kids-cast';
 
 const MOODS: Mood[] = ['neutral', 'happy', 'curious', 'surprised', 'sad'];
 const EXTRA = ['blink', 'look / wave'];
@@ -45,6 +46,7 @@ registerRoot(() => (
     <Composition id="Props" component={PropsSheet} durationInFrames={1} fps={30} width={2000} height={2660} />
     <Composition id="Others" component={OthersSheet} durationInFrames={1} fps={30} width={2400} height={1900} />
     <Composition id="Rigs" component={RigSheet} durationInFrames={1} fps={30} width={2400} height={RIGS_HEIGHT} />
+    <Composition id="KidsCast" component={KidsCastSample} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MotionHelpers" component={MotionHelpersDemo} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>

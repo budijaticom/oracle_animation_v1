@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {CryptoKid} from '../characters/CryptoKid';
 import {HelperRobot} from '../characters/HelperRobot';
+import {Baby, Preschool, Toddler} from '../characters/KidsCast';
 import {NeuronKid} from '../characters/NeuronKid';
 import {Person} from '../characters/Person';
 import {Presenter} from '../characters/Presenter';
@@ -35,6 +36,31 @@ const ROWS: Row[] = [
     ['full stand', <StudentKid body="full" mood="happy" />], ['full walk', <StudentKid body="full" pose="walk" t={0.24} />],
     ['full sit', <StudentKid body="full" pose="sit" mood="curious" />], ['eat spoon', <StudentKid body="full" pose="eat" hold="spoon" />],
     ['book', <StudentKid body="full" hold="book" mood="happy" />], ['cry turn', <StudentKid body="full" pose="turn" mood="cry" />],
+  ]},
+
+  {name: 'Toddler', scale: 0.52, y: 350, poses: [
+    ['stand', <Toddler />], ['waddle', <Toddler pose="waddle" t={0.24} />], ['sit floor', <Toddler pose="sit-floor" mood="curious" />],
+    ['highchair', <Toddler pose="sit-highchair" mood="cry" hair="boy" outfit="#8fc3e8" />], ['reach', <Toddler pose="reach" mood="surprised" />], ['push plate', <Toddler pose="push-plate" mood="sad" />],
+  ]},
+  {name: 'Toddler', scale: 0.52, y: 350, poses: [
+    ['turn head', <Toddler pose="turn-head" mood="sad" />], ['hug', <Toddler pose="hug" mood="laugh" />], ['hold cup', <Toddler hold="cup" />],
+    ['hold spoon', <Toddler hold="spoon" mood="curious" />], ['hold toy', <Toddler hold="toy" hair="boy" outfit="#7fb069" />], ['sleepy', <Toddler mood="sleepy" />],
+  ]},
+  {name: 'Baby', scale: 0.52, y: 350, poses: [
+    ['lie', <Baby pose="lie" t={0.24} />], ['tummy', <Baby pose="tummy" mood="curious" />], ['crawl', <Baby pose="crawl" t={0.24} />],
+    ['sit', <Baby pose="sit" />], ['held', <Baby pose="held" pacifier t={0.24} />], ['highchair', <Baby pose="highchair" mood="laugh" outfit="#f4a7b9" />],
+  ]},
+  {name: 'Baby', scale: 0.52, y: 350, poses: [
+    ['reach', <Baby pose="reach" mood="surprised" />], ['cry', <Baby pose="sit" mood="cry" />], ['sleep', <Baby pose="lie" mood="sleepy" pacifier />],
+    ['smile boy', <Baby pose="sit" hair="boy" outfit="#7fb069" />], ['girl', <Baby pose="sit" hair="girl" outfit="#f4a7b9" />], ['no pacifier', <Baby pose="held" mood="curious" />],
+  ]},
+  {name: 'Preschool', scale: 0.46, y: 360, poses: [
+    ['stand', <Preschool />], ['walk', <Preschool pose="walk" t={0.24} />], ['run', <Preschool pose="run" mood="laugh" t={0.24} />],
+    ['sit', <Preschool pose="sit" mood="curious" />], ['point', <Preschool pose="point" mood="surprised" />], ['turn', <Preschool pose="turn" mood="sad" />],
+  ]},
+  {name: 'Preschool', scale: 0.46, y: 360, poses: [
+    ['hold book', <Preschool hold="book" hair="girl" outfit="#f4a7b9" />], ['hold toy', <Preschool hold="toy" />], ['cry', <Preschool mood="cry" />],
+    ['laugh', <Preschool mood="laugh" hair="girl" />], ['sleepy', <Preschool mood="sleepy" />], ['facing left', <Preschool pose="walk" facing={-1} t={0.24} />],
   ]},
   {name: 'HelperRobot', scale: 0.55, y: 210, poses: [
     ['arm 0', <HelperRobot />], ['arm -45', <HelperRobot arm={-45} mood="happy" />], ['arm -90', <HelperRobot arm={-90} mood="surprised" />],

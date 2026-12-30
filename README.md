@@ -72,6 +72,7 @@ scripts/contact-sheet.mjs       # Stills tiled into one check sheet
 scripts/check-audio.mjs         # Duration, streams, loudness, silence check
 scripts/check-motion.mjs        # Static-stretch check on a rendered MP4
 src/motion/                     # Camera, transitions, focus, layers, shadows
+src/characters/KidsCast.tsx     # Baby, Toddler, Preschool chibi cast by age
 ```
 
 ## Commands
@@ -92,7 +93,7 @@ src/motion/                     # Camera, transitions, focus, layers, shadows
 | `npm run tts` | Voice script → `public/narration/<name>/` mp3 + word timings (see `AGENTS.md` audio pipeline) |
 | `npm run sfx` | Synthesise the tonal SFX library into `public/sfx/` |
 | `npm run typecheck` | tsc --noEmit |
-| `npm run gallery` | Render asset sheets and motion demo to `out/gallery/` |
+| `npm run gallery` | Render asset sheets, kids cast sample, and motion demo to `out/gallery/` |
 | `npm run check:assets` | Fail when an asset export is missing from `ASSETS.md` |
 | `npm run check:renders` | Fail when a composition has no render filename mapping |
 

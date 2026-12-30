@@ -11,6 +11,9 @@ right folder, add it here, add it to the gallery, and look at the result.
 | Name | Use it for | Options |
 |---|---|---|
 | `Person` | full body: student, teacher, mother, father, scammer | role, pose (stand, walk, sit, point, wave), mood, t, facing, open (mouth) |
+| `Baby` | chibi baby, age 0 to 12 months: MPASI, sleep, crawl, held, high chair | pose (lie, tummy, crawl, sit, held, highchair, reach), mood, hair (tuft, boy, girl, none), skin, hairColor, outfit, bottom, shoe, pacifier, t, facing, blink, shadow |
+| `Toddler` | chibi toddler, age 1 to 3: GTM, refusal, tantrum, sleep, gadget | pose (stand, waddle, sit-floor, sit-highchair, reach, push-plate, turn-head, hug), hold (cup, spoon, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow |
+| `Preschool` | chibi preschool child, age 3 to 5: emotions, sharing, experiments, school readiness | pose (stand, walk, run, sit, point, turn), hold (book, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow |
 | `StudentKid` | close-up student, or full body with complete legs and shoes | mood (incl. cry), look, blink, wave, body (bust, full), pose (stand, walk, sit, eat, turn), t, facing, hold (spoon, book, backpack) |
 | `HelperRobot` | AI or guide character | mood, blink, arm |
 | `Presenter` | adult talking in a video or call | open (mouth), mood, blank, blink |
@@ -21,6 +24,8 @@ right folder, add it here, add it to the gallery, and look at the result.
 | `Starfish` | sea animal | see file |
 
 `Person` and full-body `StudentKid` bring their own stool when sitting. `StudentKid` full-body shoes land at about y = 650 from the neck-base origin, so place the origin about 650 px above the floor, scaled. In a scene, scale it to about 1.3 or more so it is the subject.
+
+Kids cast origin is the floor: place `Baby`, `Toddler`, and `Preschool` at y = `FLOOR`, then scale the group. Heights at scale 1 are about Baby sitting 430 px, Toddler standing 540 px, and Preschool standing 650 px. `Baby` pose `held` is the exception: its origin is below the dangling feet and it has no ground shadow by default, so place it at the parent chest height. Toddler `sit-highchair` and `push-plate`, and Baby `highchair`, include the `HighChair`; do not draw a second chair under them. The `KidsCast` gallery still shows the cast together in `DiningRoom`.
 
 ## Places (`src/backgrounds/`)
 
