@@ -1,6 +1,7 @@
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {theme} from '../../theme';
 import type {CSSProperties} from 'react';
+import {textGradient, type ShadeMode} from '../../styles/gradient';
 
 type CaptionProps = {
   text: string;
@@ -10,6 +11,8 @@ type CaptionProps = {
   textSize?: number;
   subtextSize?: number;
   style?: CSSProperties;
+  /** Gradient text by default; 'flat' restores solid colour. */
+  shade?: ShadeMode;
 };
 
 /**
@@ -23,6 +26,7 @@ export const Caption: React.FC<CaptionProps> = ({
   textSize = 72,
   subtextSize = 34,
   style,
+  shade = 'gradient',
 }) => {
   const justifyContent =
     align === 'bottom' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start';
@@ -48,7 +52,7 @@ export const Caption: React.FC<CaptionProps> = ({
         style={{
           maxWidth,
           textAlign: 'center',
-          color: theme.colors.text,
+          ...(shade === 'flat' ? {color: theme.colors.text} : textGradient(theme.colors.text)),
           fontFamily: theme.fonts.sans,
           fontSize: textSize,
           fontWeight: 800,
@@ -64,7 +68,7 @@ export const Caption: React.FC<CaptionProps> = ({
             marginTop: 18,
             maxWidth,
             textAlign: 'center',
-            color: theme.colors.textDim,
+            ...(shade === 'flat' ? {color: theme.colors.textDim} : textGradient(theme.colors.textDim)),
             fontFamily: theme.fonts.sans,
             fontSize: subtextSize,
             fontWeight: 500,

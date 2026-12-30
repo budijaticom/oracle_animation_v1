@@ -1,4 +1,6 @@
 import React from 'react';
+import {textGradient} from '../../styles/gradient';
+import {cssGradient} from '../../styles/gradient';
 
 type TikTokSafeAreaProps = {
   /** Show the zone labels. Default true. */
@@ -7,7 +9,7 @@ type TikTokSafeAreaProps = {
 
 const zone: React.CSSProperties = {
   position: 'absolute',
-  background: 'rgba(217, 42, 43, 0.18)',
+  background: cssGradient('rgba(217, 42, 43, 0.18)'),
   border: '3px dashed rgba(217, 42, 43, 0.85)',
   boxSizing: 'border-box',
   pointerEvents: 'none',
@@ -20,7 +22,7 @@ const label: React.CSSProperties = {
   fontFamily: 'sans-serif',
   fontSize: 30,
   fontWeight: 700,
-  color: '#d92a2b',
+  ...textGradient('#d92a2b'),
   pointerEvents: 'none',
 };
 

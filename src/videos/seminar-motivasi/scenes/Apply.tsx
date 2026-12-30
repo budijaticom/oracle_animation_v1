@@ -3,6 +3,7 @@ import {pop, prog, useT} from '../../../motion/anim';
 import {Check, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
 import {theme} from '../../../theme';
+import {fillFor} from '../../../styles/gradient';
 
 const COLS = [402, 554, 706, 858];
 const ROWS = [620, 772];
@@ -46,18 +47,18 @@ export const Apply: React.FC = () => {
             const lit = checkP > 0.05;
             return (
               <g key={i} transform={`translate(${cx} ${cy}) scale(${0.7 + 0.3 * s})`} opacity={Math.min(1, s * 1.5)}>
-                <rect x={-61} y={-61} width={130} height={130} rx={20} fill={P.ink} opacity={0.2} transform="translate(6 8)" />
+                <rect x={-61} y={-61} width={130} height={130} rx={20} fill={fillFor(P.ink)} opacity={0.2} transform="translate(6 8)" />
                 <rect
                   x={-65}
                   y={-65}
                   width={130}
                   height={130}
                   rx={20}
-                  fill={lit ? '#f7e3bd' : P.cream}
-                  stroke={P.ink}
+                  fill={fillFor(lit ? '#f7e3bd' : P.cream)}
+                  stroke={fillFor(P.ink)}
                   strokeWidth={8}
                 />
-                <text x={-46} y={-34} fontFamily={theme.fonts.sans} fontWeight={900} fontSize={26} fill={P.grey}>
+                <text x={-46} y={-34} fontFamily={theme.fonts.sans} fontWeight={900} fontSize={26} fill={fillFor(P.grey)}>
                   {i + 1}
                 </text>
                 {lit ? <Check x={6} y={10} scale={1.15} color={P.accent} width={16} progress={checkP} /> : null}
@@ -67,10 +68,10 @@ export const Apply: React.FC = () => {
         : null}
       {/* desk bar and participant ticking off the grid */}
       <g>
-        <rect x={80} y={1376} width={920} height={56} rx={12} fill={P.ink} />
-        <rect x={80} y={1432} width={920} height={18} rx={6} fill={P.accentDark} />
-        <rect x={140} y={1450} width={46} height={280} fill={P.ink} />
-        <rect x={894} y={1450} width={46} height={280} fill={P.ink} />
+        <rect x={80} y={1376} width={920} height={56} rx={12} fill={fillFor(P.ink)} />
+        <rect x={80} y={1432} width={920} height={18} rx={6} fill={fillFor(P.accentDark)} />
+        <rect x={140} y={1450} width={46} height={280} fill={fillFor(P.ink)} />
+        <rect x={894} y={1450} width={46} height={280} fill={fillFor(P.ink)} />
       </g>
       <Peserta
         x={252}
@@ -83,14 +84,14 @@ export const Apply: React.FC = () => {
       />
       {/* small lesson card leaning on the desk, now just a tool */}
       <g transform={`translate(860 1260) rotate(${6 + wave})`}>
-        <rect x={-74} y={-92} width={148} height={184} rx={12} fill={P.cream} stroke={P.ink} strokeWidth={7} />
-        <text y={-38} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={24} fill={P.accent}>
+        <rect x={-74} y={-92} width={148} height={184} rx={12} fill={fillFor(P.cream)} stroke={fillFor(P.ink)} strokeWidth={7} />
+        <text y={-38} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={24} fill={fillFor(P.accent)}>
           1 PELAJARAN
         </text>
-        <rect x={-42} y={-10} width={34} height={34} rx={6} fill="none" stroke={P.ink} strokeWidth={6} />
+        <rect x={-42} y={-10} width={34} height={34} rx={6} fill="none" stroke={fillFor(P.ink)} strokeWidth={6} />
         <Check x={-25} y={8} scale={0.6} color={P.accent} width={13} progress={1} />
-        <line x1={6} y1={8} x2={46} y2={8} stroke={P.ink} strokeWidth={7} strokeLinecap="round" opacity={0.5} />
-        <line x1={-42} y1={48} x2={42} y2={48} stroke={P.ink} strokeWidth={7} strokeLinecap="round" opacity={0.35} />
+        <line x1={6} y1={8} x2={46} y2={8} stroke={fillFor(P.ink)} strokeWidth={7} strokeLinecap="round" opacity={0.5} />
+        <line x1={-42} y1={48} x2={42} y2={48} stroke={fillFor(P.ink)} strokeWidth={7} strokeLinecap="round" opacity={0.35} />
       </g>
     </Stage>
   );

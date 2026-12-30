@@ -3,6 +3,7 @@ import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, Check, P, Stage, Underline} from '../kit';
 import {T} from '../timing';
 import {theme} from '../../../theme';
+import {fillFor} from '../../../styles/gradient';
 
 /** Beat 13 — pick one lesson out of the pile. */
 export const OneLesson: React.FC = () => {
@@ -33,27 +34,27 @@ export const OneLesson: React.FC = () => {
       ))}
       {/* reaching arm from the left holding the one chosen card */}
       <g>
-        <path d="M-40 990 L172 900" stroke={P.ink} strokeWidth={104} strokeLinecap="round" />
-        <path d="M-40 990 L172 900" stroke={P.teal} strokeWidth={78} strokeLinecap="round" />
-        <circle cx={205} cy={886} r={55} fill="#f2bd91" stroke={P.ink} strokeWidth={11} />
+        <path d="M-40 990 L172 900" stroke={fillFor(P.ink)} strokeWidth={104} strokeLinecap="round" />
+        <path d="M-40 990 L172 900" stroke={fillFor(P.teal)} strokeWidth={78} strokeLinecap="round" />
+        <circle cx={205} cy={886} r={55} fill={fillFor('#f2bd91')} stroke={fillFor(P.ink)} strokeWidth={11} />
       </g>
       {/* the one lesson card */}
       <g transform={`translate(556 760) rotate(-3) scale(${0.78 + 0.22 * card + 0.03 * focus})`} opacity={Math.min(1, card * 1.5)}>
-        <rect x={-292} y={-336} width={600} height={688} rx={24} fill={P.ink} opacity={0.25} transform="translate(14 16)" />
-        <rect x={-292} y={-336} width={600} height={688} rx={24} fill={P.cream} stroke={P.accent} strokeWidth={14} />
+        <rect x={-292} y={-336} width={600} height={688} rx={24} fill={fillFor(P.ink)} opacity={0.25} transform="translate(14 16)" />
+        <rect x={-292} y={-336} width={600} height={688} rx={24} fill={fillFor(P.cream)} stroke={fillFor(P.accent)} strokeWidth={14} />
         {[-200, -60, 80, 220].map((y) => (
-          <line key={y} x1={-230} y1={y} x2={230} y2={y} stroke={P.ink} strokeWidth={3} opacity={0.1} />
+          <line key={y} x1={-230} y1={y} x2={230} y2={y} stroke={fillFor(P.ink)} strokeWidth={3} opacity={0.1} />
         ))}
-        <text y={8} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={270} fill={P.accent} stroke={P.ink} strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
+        <text y={8} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={270} fill={fillFor(P.accent)} stroke={fillFor(P.ink)} strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
           1
         </text>
-        <text y={150} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={66} fill={P.ink}>
+        <text y={150} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={66} fill={fillFor(P.ink)}>
           PELAJARAN
         </text>
         <Underline x={0} y={202} w={380} color={P.accent} progress={prog(t, T.pelajaran, T.pelajaran + 0.5)} />
         {/* little check seal */}
         <g transform="translate(224 250) scale(0.9)">
-          <circle r={42} fill={P.accent} stroke={P.ink} strokeWidth={7} />
+          <circle r={42} fill={fillFor(P.accent)} stroke={fillFor(P.ink)} strokeWidth={7} />
           <Check x={0} y={2} scale={1} color={P.cream} width={13} progress={1} />
         </g>
       </g>

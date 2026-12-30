@@ -5,6 +5,7 @@ import {DiningRoom, FLOOR} from '../backgrounds/places';
 import {Baby, Preschool, Toddler} from '../characters/KidsCast';
 import {Person} from '../characters/Person';
 import {theme} from '../theme';
+import {fillFor, cssGradient, GradientDefs} from '../styles/gradient';
 
 const Label: React.FC<{x: number; y: number; children: string}> = ({x, y, children}) => (
   <text
@@ -14,8 +15,8 @@ const Label: React.FC<{x: number; y: number; children: string}> = ({x, y, childr
     fontFamily={theme.fonts.sans}
     fontWeight={800}
     fontSize={29}
-    fill="#26180e"
-    stroke="#fff"
+    fill={fillFor('#26180e')}
+    stroke={fillFor('#fff')}
     strokeWidth={8}
     paintOrder="stroke"
   >
@@ -24,13 +25,13 @@ const Label: React.FC<{x: number; y: number; children: string}> = ({x, y, childr
 );
 
 export const KidsCastSample: React.FC = () => (
-  <AbsoluteFill style={{background: '#f7e3c3'}}>
+  <AbsoluteFill style={{background: cssGradient('#f7e3c3', 'strong')}}>
     <svg width={1080} height={1920}>
       <DiningRoom />
-      <text x={540} y={150} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={58} fill="#26180e">
+      <text x={540} y={150} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={58} fill={fillFor('#26180e')}>
         Kids cast sample
       </text>
-      <text x={540} y={205} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={700} fontSize={30} fill="#6b5546">
+      <text x={540} y={205} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={700} fontSize={30} fill={fillFor('#6b5546')}>
         Baby held, toddler refuses, preschool points
       </text>
 
@@ -68,5 +69,6 @@ export const KidsCastSample: React.FC = () => (
       </g>
       <Label x={865} y={1878}>Preschool book</Label>
     </svg>
+    <GradientDefs />
   </AbsoluteFill>
 );

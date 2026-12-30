@@ -2,18 +2,19 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, Desk, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {fillFor} from '../../../styles/gradient';
 
 const STACK_TIMES = [T.jadi, T.jadi + 0.45, T.jadi + 0.9, T.jadi + 1.35, T.sertifikat, T.sertifikat + 0.45];
 
 const QuoteBubble: React.FC<{x: number; y: number; scale: number; rot: number; fill: string}> = ({x, y, scale, rot, fill}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
-    <rect x={-108} y={-66} width={216} height={132} rx={26} fill={fill} stroke={P.ink} strokeWidth={8} />
-    <path d="M-34 66 L-58 106 L4 66 Z" fill={fill} stroke={P.ink} strokeWidth={8} strokeLinejoin="round" />
-    <text x={-62} y={22} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={86} fill={P.accent}>
+    <rect x={-108} y={-66} width={216} height={132} rx={26} fill={fillFor(fill)} stroke={fillFor(P.ink)} strokeWidth={8} />
+    <path d="M-34 66 L-58 106 L4 66 Z" fill={fillFor(fill)} stroke={fillFor(P.ink)} strokeWidth={8} strokeLinejoin="round" />
+    <text x={-62} y={22} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={86} fill={fillFor(P.accent)}>
       “
     </text>
-    <line x1={-18} y1={-14} x2={60} y2={-14} stroke={P.ink} strokeWidth={9} strokeLinecap="round" />
-    <line x1={-18} y1={18} x2={36} y2={18} stroke={P.ink} strokeWidth={9} strokeLinecap="round" opacity={0.55} />
+    <line x1={-18} y1={-14} x2={60} y2={-14} stroke={fillFor(P.ink)} strokeWidth={9} strokeLinecap="round" />
+    <line x1={-18} y1={18} x2={36} y2={18} stroke={fillFor(P.ink)} strokeWidth={9} strokeLinecap="round" opacity={0.55} />
   </g>
 );
 
@@ -73,8 +74,8 @@ export const TooMany: React.FC = () => {
       {/* red strike over the pile */}
       {strike > 0 ? (
         <g>
-          <line x1={545} y1={470} x2={795} y2={1090} stroke={P.accent} strokeWidth={28} strokeLinecap="round" strokeDasharray={720} strokeDashoffset={720 * (1 - strike)} />
-          <line x1={795} y1={470} x2={545} y2={1090} stroke={P.accent} strokeWidth={28} strokeLinecap="round" strokeDasharray={720} strokeDashoffset={720 * (1 - strike)} />
+          <line x1={545} y1={470} x2={795} y2={1090} stroke={fillFor(P.accent)} strokeWidth={28} strokeLinecap="round" strokeDasharray={720} strokeDashoffset={720 * (1 - strike)} />
+          <line x1={795} y1={470} x2={545} y2={1090} stroke={fillFor(P.accent)} strokeWidth={28} strokeLinecap="round" strokeDasharray={720} strokeDashoffset={720 * (1 - strike)} />
         </g>
       ) : null}
       <Headline at={T.kata + 0.45} y={126} size={84} color={P.accent} shadow={P.cream} rotate={-2}>

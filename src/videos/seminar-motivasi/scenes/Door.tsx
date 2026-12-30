@@ -2,6 +2,7 @@ import React from 'react';
 import {pop, prog, useT} from '../../../motion/anim';
 import {Cert, Door, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {fillFor} from '../../../styles/gradient';
 
 /** Beat 10 — motivation opens the door. */
 export const DoorScene: React.FC = () => {
@@ -31,7 +32,7 @@ export const DoorScene: React.FC = () => {
                 y1={1010 + Math.sin(a) * r1 * 0.7}
                 x2={560 + Math.cos(a) * r2}
                 y2={1010 + Math.sin(a) * r2 * 0.7}
-                stroke={P.gold}
+                stroke={fillFor(P.gold)}
                 strokeWidth={14}
                 strokeLinecap="round"
                 opacity={0.3 * open}
@@ -60,7 +61,7 @@ export const DoorScene: React.FC = () => {
               cx={560 + Math.sin(t * 1.4 + i * 2) * 160}
               cy={1160 - ((t * 90 + i * 60) % 420)}
               r={10}
-              fill={P.gold}
+              fill={fillFor(P.gold)}
               opacity={0.55 * open}
             />
           ))

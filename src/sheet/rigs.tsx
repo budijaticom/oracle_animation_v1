@@ -12,6 +12,7 @@ import {StudentKid} from '../characters/StudentKid';
 import {TabbyCat} from '../characters/TabbyCat';
 import {Worker} from '../characters/Worker';
 import {theme} from '../theme';
+import {fillFor, cssGradient, GradientDefs} from '../styles/gradient';
 
 type Row = {name: string; scale: number; y: number; poses: [string, React.ReactNode][]};
 
@@ -83,19 +84,20 @@ const ROWS: Row[] = [
 export const RIGS_HEIGHT = ROWS.length * 420;
 
 export const RigSheet: React.FC = () => (
-  <AbsoluteFill style={{background: '#f5edda'}}>
+  <AbsoluteFill style={{background: cssGradient('#f5edda', 'strong')}}>
     <svg width={2400} height={RIGS_HEIGHT}>
       {ROWS.map((row, r) => (
         <g key={row.name} transform={`translate(0 ${r * 420})`}>
-          <path d="M0 418 h2400" stroke="#c9bda0" strokeWidth={4} />
+          <path d="M0 418 h2400" stroke={fillFor('#c9bda0')} strokeWidth={4} />
           {row.poses.map(([label, node], i) => (
             <g key={label}>
               <g transform={`translate(${200 + i * 400} ${row.y}) scale(${row.scale})`}>{node}</g>
-              <text x={200 + i * 400} y={406} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={800} fontSize={28} fill="#26180e">{`${row.name} · ${label}`}</text>
+              <text x={200 + i * 400} y={406} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={800} fontSize={28} fill={fillFor('#26180e')}>{`${row.name} · ${label}`}</text>
             </g>
           ))}
         </g>
       ))}
     </svg>
+    <GradientDefs />
   </AbsoluteFill>
 );

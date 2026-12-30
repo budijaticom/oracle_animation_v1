@@ -3,6 +3,7 @@ import {interpolate} from 'remotion';
 import {pop, useT} from '../../../motion/anim';
 import {Cert, Headline, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
+import {fillFor} from '../../../styles/gradient';
 
 /** Beat 4 — the answer: it can be a yes. */
 export const Answer: React.FC = () => {
@@ -30,7 +31,7 @@ export const Answer: React.FC = () => {
       </g>
       {/* stamp ring burst */}
       {t >= T.iya && ring < 1 ? (
-        <circle cx={435 + 108 * certScale} cy={800 + 78 * certScale} r={28 + 90 * ring} fill="none" stroke={P.accent} strokeWidth={10 * (1 - ring)} opacity={1 - ring} />
+        <circle cx={435 + 108 * certScale} cy={800 + 78 * certScale} r={28 + 90 * ring} fill="none" stroke={fillFor(P.accent)} strokeWidth={10 * (1 - ring)} opacity={1 - ring} />
       ) : null}
       {/* participant perks up and waves */}
       <Peserta
@@ -43,7 +44,7 @@ export const Answer: React.FC = () => {
         wave={t >= T.iya ? 18 + Math.sin(t * 8) * 14 : undefined}
       />
       {/* underline */}
-      <path d="M235 1362 q 95 -20 190 0 q 95 20 190 0" fill="none" stroke={P.accent} strokeWidth={12} strokeLinecap="round" opacity={t >= T.iya ? 1 : 0} />
+      <path d="M235 1362 q 95 -20 190 0 q 95 20 190 0" fill="none" stroke={fillFor(P.accent)} strokeWidth={12} strokeLinecap="round" opacity={t >= T.iya ? 1 : 0} />
     </Stage>
   );
 };

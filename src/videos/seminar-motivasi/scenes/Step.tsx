@@ -3,6 +3,7 @@ import {interpolate} from 'remotion';
 import {prog, useT} from '../../../motion/anim';
 import {Cert, Door, P, Peserta, Stage, Tag} from '../kit';
 import {T} from '../timing';
+import {fillFor} from '../../../styles/gradient';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -28,7 +29,7 @@ export const Step: React.FC = () => {
       ]}
     >
       {/* floor line */}
-      <line x1={-200} y1={1392} x2={1280} y2={1392} stroke={P.cream} strokeWidth={4} opacity={0.14} />
+      <line x1={-200} y1={1392} x2={1280} y2={1392} stroke={fillFor(P.cream)} strokeWidth={4} opacity={0.14} />
       {/* the same open door from the previous beat */}
       <Door x={720} y={1380} scale={0.92} open={1} glow={1} />
       {/* two outcomes: staying out vs stepping through */}
@@ -60,7 +61,7 @@ export const Step: React.FC = () => {
                 cy={1412}
                 rx={22}
                 ry={9}
-                fill={P.gold}
+                fill={fillFor(P.gold)}
                 opacity={0.65 * p}
               />
             );
@@ -77,7 +78,7 @@ export const Step: React.FC = () => {
                 y1={790 + Math.sin(a) * 120}
                 x2={x + 40 + Math.cos(a) * 160}
                 y2={790 + Math.sin(a) * 160}
-                stroke={P.gold}
+                stroke={fillFor(P.gold)}
                 strokeWidth={10}
                 strokeLinecap="round"
                 opacity={0.85}

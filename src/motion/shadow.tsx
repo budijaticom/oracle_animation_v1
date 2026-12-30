@@ -1,4 +1,5 @@
 import React from 'react';
+import {fillFor, type ShadeMode} from '../styles/gradient';
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -20,11 +21,12 @@ export const GroundShadow: React.FC<{
   maxHeight?: number;
   offsetX?: number;
   color?: string;
-}> = ({x, surfaceY, objectBottomY, radius, maxHeight = 360, offsetX = 8, color = '#000'}) => {
+  shade?: ShadeMode;
+}> = ({x, surfaceY, objectBottomY, radius, maxHeight = 360, offsetX = 8, color = '#000', shade = 'gradient'}) => {
   const height = Math.max(0, surfaceY - objectBottomY);
   const closeness = clamp01(1 - height / maxHeight);
   const rx = radius * (0.52 + closeness * 0.42);
   const ry = 7 + closeness * 8;
   const opacity = 0.04 + closeness * 0.15;
-  return <ellipse cx={x + offsetX} cy={surfaceY} rx={rx} ry={ry} fill={color} opacity={opacity} />;
+  return <ellipse cx={x + offsetX} cy={surfaceY} rx={rx} ry={ry} fill={fillFor(color, {mode: shade, strength: 'strong', kind: 'radial'})} opacity={opacity} />;
 };

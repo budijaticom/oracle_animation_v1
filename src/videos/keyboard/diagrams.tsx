@@ -3,6 +3,7 @@
 import React from 'react';
 import {MONO} from '../../components/primitives/KineticKit';
 import {manual} from './style';
+import {cssGradient, textGradient} from '../../styles/gradient';
 
 type Tone = 'ink' | 'accent' | 'dim';
 
@@ -26,8 +27,8 @@ const Key: React.FC<{label: string; tone?: Tone; w?: number; h?: number; fontSiz
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: accent ? manual.accent : dim ? 'transparent' : manual.card,
-        color: accent ? manual.paper : manual.ink,
+        background: cssGradient(accent ? manual.accent : dim ? 'transparent' : manual.card),
+        ...textGradient(accent ? manual.paper : manual.ink),
         border: `4px solid ${dim ? manual.inkSoft : manual.ink}`,
         borderRadius: 10,
         boxShadow: dim ? 'none' : `4px 4px 0 ${manual.ink}`,
@@ -97,7 +98,7 @@ export const DvorakHomeRow: React.FC = () => (
         fontSize: 22,
         fontWeight: 700,
         letterSpacing: '0.12em',
-        color: manual.inkSoft,
+        ...textGradient(manual.inkSoft),
         textTransform: 'uppercase',
         marginTop: 6,
       }}

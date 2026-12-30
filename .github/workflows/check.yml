@@ -27,6 +27,8 @@ jobs:
         run: npx remotion still src/sheet/index.tsx MotionHelpers out/ci-motion-helpers.png --frame=75
       - name: Kids cast still
         run: npx remotion still src/sheet/index.tsx KidsCast out/ci-kids-cast.png
+      - name: Gradient still
+        run: npx remotion still src/sheet/index.tsx Gradient out/ci-gradient.png
       - uses: actions/upload-artifact@v4
         with:
           name: ci-smoke-still
@@ -34,4 +36,5 @@ jobs:
             out/ci-smoke.png
             out/ci-motion-helpers.png
             out/ci-kids-cast.png
+            out/ci-gradient.png
           if-no-files-found: error

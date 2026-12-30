@@ -10,12 +10,14 @@ import {MotionDemo, MotionHelpersDemo, MOTION_FRAMES} from './motion-demo';
 import {OthersSheet} from './others';
 import {RigSheet, RIGS_HEIGHT} from './rigs';
 import {KidsCastSample} from './kids-cast';
+import {GradientSheet} from './gradient';
+import {fillFor, cssGradient, GradientDefs} from '../styles/gradient';
 
 const MOODS: Mood[] = ['neutral', 'happy', 'curious', 'surprised', 'sad'];
 const EXTRA = ['blink', 'look / wave'];
 
 const Sheet: React.FC = () => (
-  <AbsoluteFill style={{background: '#f5edda'}}>
+  <AbsoluteFill style={{background: cssGradient('#f5edda', 'strong')}}>
     <svg width={1600} height={2480}>
       {[...MOODS, ...EXTRA].map((label, i) => {
         const mood = MOODS[i] ?? 'happy';
@@ -24,7 +26,7 @@ const Sheet: React.FC = () => (
         const waving = label === 'look / wave';
         return (
           <g key={label} transform={`translate(0 ${i * 350})`}>
-            <text x={60} y={170} fontFamily={theme.fonts.sans} fontSize={44} fontWeight={800} fill="#26180e">{label}</text>
+            <text x={60} y={170} fontFamily={theme.fonts.sans} fontSize={44} fontWeight={800} fill={fillFor('#26180e')}>{label}</text>
             <g transform="translate(620 210) scale(0.42)">
               <StudentKid mood={shown} blink={blink} look={waving ? 1 : 0} wave={waving ? -8 : undefined} />
             </g>
@@ -35,6 +37,7 @@ const Sheet: React.FC = () => (
         );
       })}
     </svg>
+    <GradientDefs />
   </AbsoluteFill>
 );
 
@@ -48,6 +51,7 @@ registerRoot(() => (
     <Composition id="Rigs" component={RigSheet} durationInFrames={1} fps={30} width={2400} height={RIGS_HEIGHT} />
     <Composition id="KidsCast" component={KidsCastSample} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="MotionDemo" component={MotionDemo} durationInFrames={MOTION_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Gradient" component={GradientSheet} durationInFrames={1} fps={30} width={2000} height={2000} />
     <Composition id="MotionHelpers" component={MotionHelpersDemo} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>
 ));

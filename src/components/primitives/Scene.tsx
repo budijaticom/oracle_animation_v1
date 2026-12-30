@@ -1,6 +1,7 @@
 import {interpolate, AbsoluteFill, useCurrentFrame} from 'remotion';
 import type {ReactNode} from 'react';
 import {useEnter} from '../../lib/anim';
+import {GradientDefs} from '../../styles/gradient';
 
 type SceneProps = {
   /** Frame this scene starts at. */
@@ -42,6 +43,7 @@ export const Scene: React.FC<SceneProps> = ({
   return (
     <AbsoluteFill style={{opacity}}>
       {children}
+      <GradientDefs />
     </AbsoluteFill>
   );
 };

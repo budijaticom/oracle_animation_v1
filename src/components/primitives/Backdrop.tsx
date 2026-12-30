@@ -1,15 +1,18 @@
 import {AbsoluteFill} from 'remotion';
 import {theme} from '../../theme';
+import type {ShadeMode} from '../../styles/gradient';
+import {cssGradient} from '../../styles/gradient';
 
 type BackdropProps = {
   variant?: 'gradient' | 'grid' | 'paper';
+  shade?: ShadeMode;
 };
 
 /**
  * Reusable scene background. Swap `variant` per scene.
  */
-export const Backdrop: React.FC<BackdropProps> = ({variant = 'gradient'}) => {
-  const base: React.CSSProperties = {backgroundColor: theme.colors.bg};
+export const Backdrop: React.FC<BackdropProps> = ({variant = 'gradient', shade = 'gradient'}) => {
+  const base: React.CSSProperties = {background: cssGradient(theme.colors.bg, 'strong', 160, shade)};
 
   if (variant === 'grid') {
     return (

@@ -1,6 +1,8 @@
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {theme} from '../../theme';
 import {activeWordIndex, type NarrationWord} from '../../audio/types';
+import {textGradient, type ShadeMode} from '../../styles/gradient';
+import {cssGradient} from '../../styles/gradient';
 
 type KaraokeCaptionProps = {
   /** Word timings from narration.json (seconds). */
@@ -38,6 +40,8 @@ type KaraokeCaptionProps = {
    * original centred layout (for example a landscape export).
    */
   tiktokSafe?: boolean;
+  /** Gradient words and scrim by default; 'flat' restores solid colour. */
+  shade?: ShadeMode;
 };
 
 type Group = {start: number; end: number; items: {word: NarrationWord; index: number}[]};
@@ -85,6 +89,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
   scrim,
   hidden = false,
   tiktokSafe = true,
+  shade = 'gradient',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -126,7 +131,7 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
           columnGap: textSize * 0.28,
           rowGap: 4,
           maxWidth: tiktokSafe ? 820 : 980,
-          background: scrim ?? 'transparent',
+          background: cssGradient(scrim ?? 'transparent', 'strong', 160, shade),
           fontFamily: theme.fonts.sans,
           fontSize: textSize,
           fontWeight: 900,
@@ -143,10 +148,15 @@ export const KaraokeCaption: React.FC<KaraokeCaptionProps> = ({
             <span
               key={index}
               style={{
-                color: isActive ? highlightColor : baseColor,
+                ...(shade === 'flat'
+                  ? {color: isActive ? highlightColor : baseColor}
+                  : textGradient(isActive ? highlightColor : baseColor, isActive ? 'normal' : 'soft')),
                 opacity: isActive ? 1 : inactiveOpacity,
                 display: 'inline-block',
-                textShadow: scrim ? 'none' : textShadow,
+                // Gradient text is transparent, so the halo must be a
+                // drop-shadow filter; text-shadow would show through.
+                filter: scrim || shade === 'flat' ? undefined : `drop-shadow(${textShadow})`,
+                textShadow: scrim ? 'none' : shade === 'flat' ? textShadow : 'none',
               }}
             >
               {displayWord(word.w)}

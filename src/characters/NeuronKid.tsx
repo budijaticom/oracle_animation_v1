@@ -1,5 +1,6 @@
 import React from 'react';
 import {theme} from '../theme';
+import {fillFor, type ShadeMode} from '../styles/gradient';
 
 /**
  * "Laboratory notebook" palette for the neural-network explainer + rig.
@@ -42,6 +43,8 @@ type Props = {
   point?: number;
   /** Tilt of the whole body, degrees (negative = left). */
   tilt?: number;
+  /** Gradient shading by default; 'flat' restores solid colour. */
+  shade?: ShadeMode;
 };
 
 /**
@@ -59,6 +62,7 @@ export const NeuronKid: React.FC<Props> = ({
   showPencil = true,
   point = 0,
   tilt = 0,
+  shade = 'gradient',
 }) => {
   const m = NEURO;
   const mouth = surprised
@@ -70,12 +74,12 @@ export const NeuronKid: React.FC<Props> = ({
         : 'M -24 62 q 24 20 48 0';
   const eye = (x: number) =>
     blink ? (
-      <path key={x} d={`M ${x - 18} -4 q 18 12 36 0`} fill="none" stroke={m.ink} strokeWidth={9} strokeLinecap="round" />
+      <path key={x} d={`M ${x - 18} -4 q 18 12 36 0`} fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} strokeLinecap="round" />
     ) : (
       <g key={x} transform={`translate(${x} -4)`}>
-        <ellipse rx={surprised ? 18 : 16} ry={surprised ? 20 : 16} fill="#fff" stroke={m.ink} strokeWidth={7} />
+        <ellipse rx={surprised ? 18 : 16} ry={surprised ? 20 : 16} fill={fillFor('#fff', {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={7} />
         {/* eyes look up when thinking */}
-        <circle cy={thinking ? -5 : 3} cx={thinking ? 4 : 0} r={surprised ? 9 : 9} fill={m.ink} />
+        <circle cy={thinking ? -5 : 3} cx={thinking ? 4 : 0} r={surprised ? 9 : 9} fill={fillFor(m.ink, {mode: shade})} />
       </g>
     );
   const brow = surprised
@@ -90,83 +94,83 @@ export const NeuronKid: React.FC<Props> = ({
       {/* torso (lab coat) */}
       <path
         d="M -88 44 q -12 130 6 214 q 82 30 160 0 q 18 -84 6 -214 Z"
-        fill={m.coat}
-        stroke={m.ink}
+        fill={fillFor(m.coat, {mode: shade})}
+        stroke={fillFor(m.ink, {mode: shade})}
         strokeWidth={10}
         strokeLinejoin="round"
       />
       {/* coat lapels */}
-      <path d="M -30 44 L -6 120 L 0 60 Z" fill={m.coatShade} stroke={m.ink} strokeWidth={7} strokeLinejoin="round" />
-      <path d="M 30 44 L 6 120 L 0 60 Z" fill={m.coatShade} stroke={m.ink} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M -30 44 L -6 120 L 0 60 Z" fill={fillFor(m.coatShade, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M 30 44 L 6 120 L 0 60 Z" fill={fillFor(m.coatShade, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={7} strokeLinejoin="round" />
       {/* coat pocket */}
-      <rect x={44} y={150} width={56} height={44} rx={8} fill="none" stroke={m.ink} strokeWidth={7} />
+      <rect x={44} y={150} width={56} height={44} rx={8} fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={7} />
       <g transform="translate(0 26)">
         {/* shirt + bow tie (accents the kid's chest) */}
-        <path d="M -14 60 q 14 20 28 0 l -6 -18 h -16 Z" fill={m.teal} stroke={m.ink} strokeWidth={6} />
-        <circle cx={-16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
-        <circle cx={16} cy={54} r={9} fill={m.red} stroke={m.ink} strokeWidth={5} />
+        <path d="M -14 60 q 14 20 28 0 l -6 -18 h -16 Z" fill={fillFor(m.teal, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={6} />
+        <circle cx={-16} cy={54} r={9} fill={fillFor(m.red, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={5} />
+        <circle cx={16} cy={54} r={9} fill={fillFor(m.red, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={5} />
       </g>
 
       {/* left arm — down, or raised to point/sketch */}
       <g transform={`rotate(${110 * Math.max(0, Math.min(1, point))} -84 74)`}>
-        <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
-        <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={m.coat} strokeWidth={44} strokeLinecap="round" />
-        <circle cx={-104} cy={224} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
+        <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={60} strokeLinecap="round" />
+        <path d="M -84 74 q -30 80 -16 150" fill="none" stroke={fillFor(m.coat, {mode: shade})} strokeWidth={44} strokeLinecap="round" />
+        <circle cx={-104} cy={224} r={28} fill={fillFor(m.skin, {mode: shade, strength: 'soft', kind: 'radial'})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} />
       </g>
 
       {/* right arm — raised, holding the pencil */}
       <g>
-        <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.ink} strokeWidth={60} strokeLinecap="round" />
-        <path d="M 84 74 q 38 60 34 140" fill="none" stroke={m.coat} strokeWidth={44} strokeLinecap="round" />
+        <path d="M 84 74 q 38 60 34 140" fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={60} strokeLinecap="round" />
+        <path d="M 84 74 q 38 60 34 140" fill="none" stroke={fillFor(m.coat, {mode: shade})} strokeWidth={44} strokeLinecap="round" />
         {showPencil ? (
           <g transform="translate(118 214) rotate(24) translate(0 -10)">
             {/* red pencil */}
-            <rect x={-13} y={-110} width={26} height={150} rx={10} fill={m.red} stroke={m.ink} strokeWidth={8} />
-            <path d="M -13 40 h 26 l -13 44 Z" fill="#f7e3b0" stroke={m.ink} strokeWidth={8} strokeLinejoin="round" />
-            <rect x={-13} y={-132} width={26} height={26} rx={8} fill="#f29bb0" stroke={m.ink} strokeWidth={8} />
-            <line x1={0} y1={-106} x2={0} y2={34} stroke={m.ink} strokeWidth={5} opacity={0.25} />
+            <rect x={-13} y={-110} width={26} height={150} rx={10} fill={fillFor(m.red, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} />
+            <path d="M -13 40 h 26 l -13 44 Z" fill={fillFor('#f7e3b0', {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} strokeLinejoin="round" />
+            <rect x={-13} y={-132} width={26} height={26} rx={8} fill={fillFor('#f29bb0', {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} />
+            <line x1={0} y1={-106} x2={0} y2={34} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={5} opacity={0.25} />
           </g>
         ) : null}
-        <circle cx={118} cy={214} r={28} fill={m.skin} stroke={m.ink} strokeWidth={9} />
+        <circle cx={118} cy={214} r={28} fill={fillFor(m.skin, {mode: shade, strength: 'soft', kind: 'radial'})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} />
       </g>
 
       {/* ---- head ---- */}
       <g transform="translate(0 -18)">
         {/* neck */}
-        <rect x={-24} y={34} width={48} height={40} fill={m.skinShade} stroke={m.ink} strokeWidth={9} />
+        <rect x={-24} y={34} width={48} height={40} fill={fillFor(m.skinShade, {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} />
         {/* ears */}
-        <circle cx={-96} cy={-14} r={18} fill={m.skin} stroke={m.ink} strokeWidth={9} />
-        <circle cx={96} cy={-14} r={18} fill={m.skin} stroke={m.ink} strokeWidth={9} />
+        <circle cx={-96} cy={-14} r={18} fill={fillFor(m.skin, {mode: shade, strength: 'soft', kind: 'radial'})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} />
+        <circle cx={96} cy={-14} r={18} fill={fillFor(m.skin, {mode: shade, strength: 'soft', kind: 'radial'})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} />
         {/* head */}
-        <ellipse rx={96} ry={88} fill={m.skin} stroke={m.ink} strokeWidth={10} />
+        <ellipse rx={96} ry={88} fill={fillFor(m.skin, {mode: shade, strength: 'soft', kind: 'radial'})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={10} />
         {/* messy hair fringe */}
         <path
           d="M -92 -34 q 6 -70 40 -78 M -60 -100 q 20 -22 44 -12 M -10 -116 q 26 -6 44 10 M 40 -104 q 26 10 36 34 M 76 -80 q 16 16 20 40"
           fill="none"
-          stroke={m.hair}
+          stroke={fillFor(m.hair, {mode: shade, strength: 'soft'})}
           strokeWidth={14}
           strokeLinecap="round"
         />
         {/* round glasses pushed up on the forehead */}
         <g transform="translate(0 -56)">
-          <circle cx={-40} cy={0} r={24} fill="none" stroke={m.ink} strokeWidth={8} />
-          <circle cx={40} cy={0} r={24} fill="none" stroke={m.ink} strokeWidth={8} />
-          <line x1={-16} y1={0} x2={16} y2={0} stroke={m.ink} strokeWidth={8} />
+          <circle cx={-40} cy={0} r={24} fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} />
+          <circle cx={40} cy={0} r={24} fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} />
+          <line x1={-16} y1={0} x2={16} y2={0} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} />
         </g>
         {/* brows */}
-        <path d={brow} fill="none" stroke={m.ink} strokeWidth={10} strokeLinecap="round" />
+        <path d={brow} fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={10} strokeLinecap="round" />
         {/* eyes */}
         {eye(-38)}
         {eye(38)}
         {/* nose */}
-        <path d="M 0 6 q 11 12 0 22" fill="none" stroke={m.ink} strokeWidth={8} strokeLinecap="round" />
+        <path d="M 0 6 q 11 12 0 22" fill="none" stroke={fillFor(m.ink, {mode: shade})} strokeWidth={8} strokeLinecap="round" />
         {/* mouth */}
-        <path d={mouth} fill={surprised ? m.ink : 'none'} stroke={m.ink} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={mouth} fill={fillFor(surprised ? m.ink : 'none', {mode: shade})} stroke={fillFor(m.ink, {mode: shade})} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
         {/* cheeks when happy */}
         {happy ? (
           <>
-            <circle cx={-64} cy={40} r={12} fill={m.cheek} opacity={0.7} />
-            <circle cx={64} cy={40} r={12} fill={m.cheek} opacity={0.7} />
+            <circle cx={-64} cy={40} r={12} fill={fillFor(m.cheek, {mode: shade})} opacity={0.7} />
+            <circle cx={64} cy={40} r={12} fill={fillFor(m.cheek, {mode: shade})} opacity={0.7} />
           </>
         ) : null}
       </g>

@@ -3,6 +3,7 @@ import {pop, useT} from '../../../motion/anim';
 import {Cert, P, Peserta, Stage} from '../kit';
 import {T} from '../timing';
 import {theme} from '../../../theme';
+import {fillFor} from '../../../styles/gradient';
 
 /** Beat 3 — is a motivation seminar actually important? */
 export const Question: React.FC = () => {
@@ -32,7 +33,7 @@ export const Question: React.FC = () => {
           fontFamily={theme.fonts.sans}
           fontWeight={900}
           fontSize={520}
-          fill={P.ink}
+          fill={fillFor(P.ink)}
           opacity={0.22}
         >
           ?
@@ -42,8 +43,8 @@ export const Question: React.FC = () => {
           fontFamily={theme.fonts.sans}
           fontWeight={900}
           fontSize={520}
-          fill={P.accent}
-          stroke={P.ink}
+          fill={fillFor(P.accent)}
+          stroke={fillFor(P.ink)}
           strokeWidth={16}
           strokeLinejoin="round"
           paintOrder="stroke"
@@ -59,8 +60,8 @@ export const Question: React.FC = () => {
             fontFamily={theme.fonts.sans}
             fontWeight={900}
             fontSize={120}
-            fill={i === 1 ? P.teal : P.ink}
-            stroke={P.paper}
+            fill={fillFor(i === 1 ? P.teal : P.ink)}
+            stroke={fillFor(P.paper)}
             strokeWidth={10}
             paintOrder="stroke"
           >
@@ -71,8 +72,8 @@ export const Question: React.FC = () => {
       {/* "PENTING?" underline card pops on the question word */}
       {t >= T.penting ? (
         <g transform={`translate(540 1390) rotate(-2) scale(${0.7 + 0.3 * big})`} opacity={Math.min(1, big * 1.3)}>
-          <rect x={-172} y={-48} width={344} height={96} rx={18} fill={P.cream} stroke={P.ink} strokeWidth={8} />
-          <text y={18} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={60} fill={P.ink}>
+          <rect x={-172} y={-48} width={344} height={96} rx={18} fill={fillFor(P.cream)} stroke={fillFor(P.ink)} strokeWidth={8} />
+          <text y={18} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={60} fill={fillFor(P.ink)}>
             PENTING?
           </text>
         </g>

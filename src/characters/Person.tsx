@@ -1,4 +1,5 @@
 import React from 'react';
+import {fillFor, type ShadeMode} from '../styles/gradient';
 
 export type Role = 'student' | 'teacher' | 'mother' | 'father' | 'scammer';
 export type Pose = 'stand' | 'walk' | 'sit' | 'point' | 'wave';
@@ -17,13 +18,13 @@ const LOOKS: Record<Role, {skin: string; hair: string; top: string; legs: string
 type Point = [number, number];
 
 /** A limb: thick ink stroke, then a thinner colour stroke, so joints stay outlined. */
-const Limb: React.FC<{points: Point[]; colour: string; width: number}> = ({points, colour, width}) => {
+const Limb: React.FC<{points: Point[]; colour: string; width: number; shade?: ShadeMode}> = ({points, colour, width, shade = 'gradient'}) => {
   const d = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
   const common = {d, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   return (
     <>
-      <path {...common} stroke={INK} strokeWidth={width + 18} />
-      <path {...common} stroke={colour} strokeWidth={width} />
+      <path {...common} stroke={fillFor(INK, {mode: shade})} strokeWidth={width + 18} />
+      <path {...common} stroke={fillFor(colour, {mode: shade})} strokeWidth={width} />
     </>
   );
 };
@@ -38,12 +39,14 @@ type Props = {
   facing?: 1 | -1;
   /** Mouth opening 0..1. Drive it from the narration for lip movement. */
   open?: number;
+  /** Gradient shading by default; 'flat' restores solid colour. */
+  shade?: ShadeMode;
 };
 
 /** Full-body person, origin between the feet, about 760 px tall standing. */
-export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood = 'neutral', t = 0, facing = 1, open = 0}) => {
+export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood = 'neutral', t = 0, facing = 1, open = 0, shade = 'gradient'}) => {
   const look = LOOKS[role];
-  const ink = {stroke: INK, strokeWidth: 10, strokeLinejoin: 'round' as const};
+  const ink = {stroke: fillFor(INK, {mode: shade}), strokeWidth: 10, strokeLinejoin: 'round' as const};
   const swing = pose === 'walk' ? Math.sin(t * 7) : 0;
   const bob = pose === 'walk' ? -Math.abs(Math.cos(t * 7)) * 14 : Math.sin(t * 2.2) * 4;
   // Sitting lowers the hips; the seat is at y = -150.
@@ -67,8 +70,8 @@ export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood 
   };
   const backArm = (
     <>
-      <Limb points={arm(-1)} colour={look.top} width={46} />
-      <circle cx={arm(-1)[2][0]} cy={arm(-1)[2][1]} r={30} fill={look.skin} {...ink} />
+      <Limb shade={shade} points={arm(-1)} colour={look.top} width={46} />
+      <circle cx={arm(-1)[2][0]} cy={arm(-1)[2][1]} r={30} fill={fillFor(look.skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} />
     </>
   );
   const blink = (t + 1.7) % 3.4 < 0.12;
@@ -78,60 +81,60 @@ export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood 
 
   return (
     <g transform={`scale(${facing} 1)`}>
-      <ellipse cy={0} rx={150} ry={22} fill="#00000030" />
+      <ellipse cy={0} rx={150} ry={22} fill={fillFor('#00000030', {mode: shade})} />
       {pose === 'sit' ? (
         <g>
-          <Limb points={[[-80, -130], [-105, -10]]} colour="#a9764d" width={24} />
-          <Limb points={[[75, -130], [100, -10]]} colour="#a9764d" width={24} />
-          <rect x={-135} y={-152} width={270} height={40} rx={18} fill="#c9905f" {...ink} />
+          <Limb shade={shade} points={[[-80, -130], [-105, -10]]} colour="#a9764d" width={24} />
+          <Limb shade={shade} points={[[75, -130], [100, -10]]} colour="#a9764d" width={24} />
+          <rect x={-135} y={-152} width={270} height={40} rx={18} fill={fillFor('#c9905f', {mode: shade})} {...ink} />
         </g>
       ) : null}
       {legs.map((points, i) => (
         <g key={i}>
-          <Limb points={points} colour={look.legs} width={52} />
-          <ellipse cx={points[2][0] + 22} cy={points[2][1] + 4} rx={52} ry={26} fill="#f7f1e3" {...ink} />
+          <Limb shade={shade} points={points} colour={look.legs} width={52} />
+          <ellipse cx={points[2][0] + 22} cy={points[2][1] + 4} rx={52} ry={26} fill={fillFor('#f7f1e3', {mode: shade})} {...ink} />
         </g>
       ))}
       {pose === 'sit' ? null : backArm}
-      {look.style === 'long' ? <rect x={-150} y={headY - 120} width={300} height={300} rx={130} fill={look.hair} {...ink} /> : null}
-      {look.style === 'hood' ? <path d={`M-105 ${headY + 135} C-185 ${headY + 60} -180 ${headY - 180} 0 ${headY - 182} C180 ${headY - 180} 185 ${headY + 60} 105 ${headY + 135} Z`} fill={look.top} {...ink} /> : null}
-      <path d={`M-105 ${hip + 25} Q-125 ${shoulder} -45 ${shoulder - 12} L45 ${shoulder - 12} Q125 ${shoulder} 105 ${hip + 25} Z`} fill={look.top} {...ink} />
-      {role === 'teacher' ? <path d={`M-18 ${shoulder} L18 ${shoulder} L10 ${shoulder + 90} L0 ${shoulder + 112} L-10 ${shoulder + 90} Z`} fill="#e2a13b" {...ink} strokeWidth={7} /> : null}
-      {look.style === 'bun' ? <circle cx={105} cy={headY - 100} r={55} fill={look.hair} {...ink} /> : null}
-      <circle cy={headY} r={125} fill={look.skin} {...ink} />
+      {look.style === 'long' ? <rect x={-150} y={headY - 120} width={300} height={300} rx={130} fill={fillFor(look.hair, {mode: shade, strength: 'soft'})} {...ink} /> : null}
+      {look.style === 'hood' ? <path d={`M-105 ${headY + 135} C-185 ${headY + 60} -180 ${headY - 180} 0 ${headY - 182} C180 ${headY - 180} 185 ${headY + 60} 105 ${headY + 135} Z`} fill={fillFor(look.top, {mode: shade})} {...ink} /> : null}
+      <path d={`M-105 ${hip + 25} Q-125 ${shoulder} -45 ${shoulder - 12} L45 ${shoulder - 12} Q125 ${shoulder} 105 ${hip + 25} Z`} fill={fillFor(look.top, {mode: shade})} {...ink} />
+      {role === 'teacher' ? <path d={`M-18 ${shoulder} L18 ${shoulder} L10 ${shoulder + 90} L0 ${shoulder + 112} L-10 ${shoulder + 90} Z`} fill={fillFor('#e2a13b', {mode: shade})} {...ink} strokeWidth={7} /> : null}
+      {look.style === 'bun' ? <circle cx={105} cy={headY - 100} r={55} fill={fillFor(look.hair, {mode: shade, strength: 'soft'})} {...ink} /> : null}
+      <circle cy={headY} r={125} fill={fillFor(look.skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} />
       {look.style === 'hood' ? (
         <>
-          <ellipse cy={headY - 45} rx={105} ry={50} fill="#00000045" />
-          <path d={`M-105 ${headY + 135} C-185 ${headY + 60} -180 ${headY - 180} 0 ${headY - 182} C180 ${headY - 180} 185 ${headY + 60} 105 ${headY + 135} L68 ${headY + 115} C158 ${headY + 40} 135 ${headY - 112} 0 ${headY - 112} C-135 ${headY - 112} -158 ${headY + 40} -68 ${headY + 115} Z`} fill={look.top} {...ink} />
+          <ellipse cy={headY - 45} rx={105} ry={50} fill={fillFor('#00000045', {mode: shade})} />
+          <path d={`M-105 ${headY + 135} C-185 ${headY + 60} -180 ${headY - 180} 0 ${headY - 182} C180 ${headY - 180} 185 ${headY + 60} 105 ${headY + 135} L68 ${headY + 115} C158 ${headY + 40} 135 ${headY - 112} 0 ${headY - 112} C-135 ${headY - 112} -158 ${headY + 40} -68 ${headY + 115} Z`} fill={fillFor(look.top, {mode: shade})} {...ink} />
         </>
       ) : (
         <path
           d={`M-128 ${headY - 5} C-150 ${headY - 180} 150 ${headY - 180} 128 ${headY - 5} C105 ${headY - 70} 60 ${headY - 85} 40 ${headY - 88} C0 ${headY - 55} -80 ${headY - 55} -115 ${headY - 62} Z`}
-          fill={look.hair}
+          fill={fillFor(look.hair, {mode: shade, strength: 'soft'})}
           {...ink}
         />
       )}
       {[-46, 46].map((x, i) => (
         <g key={x}>
           {blink ? (
-            <path d={`M${x - 20} ${headY} q20 14 40 0`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+            <path d={`M${x - 20} ${headY} q20 14 40 0`} fill="none" stroke={fillFor(INK, {mode: shade})} strokeWidth={8} strokeLinecap="round" />
           ) : (
             <>
-              <ellipse cx={x} cy={headY} rx={20} ry={sly ? 13 : 25} fill="#fff" stroke={INK} strokeWidth={5} />
-              <circle cx={x + 6} cy={headY + 2} r={sly ? 9 : 13} fill={INK} />
+              <ellipse cx={x} cy={headY} rx={20} ry={sly ? 13 : 25} fill={fillFor('#fff', {mode: shade})} stroke={fillFor(INK, {mode: shade})} strokeWidth={5} />
+              <circle cx={x + 6} cy={headY + 2} r={sly ? 9 : 13} fill={fillFor(INK, {mode: shade})} />
             </>
           )}
-          <path d={`M${x - 22} ${headY - 42 + brow[i === 0 ? 1 : 0]} L${x + 22} ${headY - 42 + brow[i === 0 ? 0 : 1]}`} stroke={INK} strokeWidth={9} strokeLinecap="round" />
-          {look.glasses ? <circle cx={x} cy={headY} r={36} fill="none" stroke={INK} strokeWidth={6} /> : null}
+          <path d={`M${x - 22} ${headY - 42 + brow[i === 0 ? 1 : 0]} L${x + 22} ${headY - 42 + brow[i === 0 ? 0 : 1]}`} stroke={fillFor(INK, {mode: shade})} strokeWidth={9} strokeLinecap="round" />
+          {look.glasses ? <circle cx={x} cy={headY} r={36} fill="none" stroke={fillFor(INK, {mode: shade})} strokeWidth={6} /> : null}
         </g>
       ))}
-      {look.glasses ? <path d={`M-10 ${headY} h20`} stroke={INK} strokeWidth={6} /> : null}
+      {look.glasses ? <path d={`M-10 ${headY} h20`} stroke={fillFor(INK, {mode: shade})} strokeWidth={6} /> : null}
       {open > 0.05 ? (
-        <ellipse cy={headY + 66} rx={24} ry={5 + open * 24} fill="#8c2f45" {...ink} strokeWidth={6} />
+        <ellipse cy={headY + 66} rx={24} ry={5 + open * 24} fill={fillFor('#8c2f45', {mode: shade})} {...ink} strokeWidth={6} />
       ) : mood === 'happy' ? (
-        <path d={`M-32 ${headY + 52} Q0 ${headY + 98} 32 ${headY + 52} Z`} fill="#8c2f45" {...ink} strokeWidth={6} />
+        <path d={`M-32 ${headY + 52} Q0 ${headY + 98} 32 ${headY + 52} Z`} fill={fillFor('#8c2f45', {mode: shade})} {...ink} strokeWidth={6} />
       ) : mood === 'surprised' ? (
-        <ellipse cy={headY + 70} rx={18} ry={24} fill="#8c2f45" {...ink} strokeWidth={6} />
+        <ellipse cy={headY + 70} rx={18} ry={24} fill={fillFor('#8c2f45', {mode: shade})} {...ink} strokeWidth={6} />
       ) : (
         <path
           d={
@@ -141,14 +144,14 @@ export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood 
             : `M-24 ${headY + 60} Q0 ${headY + 76} 24 ${headY + 60}`
           }
           fill="none"
-          stroke={INK}
+          stroke={fillFor(INK, {mode: shade})}
           strokeWidth={8}
           strokeLinecap="round"
         />
       )}
-      {look.moustache ? <path d={`M-42 ${headY + 46} Q0 ${headY + 22} 42 ${headY + 46}`} fill="none" stroke={look.hair} strokeWidth={15} strokeLinecap="round" /> : null}
-      <Limb points={arm(1)} colour={look.top} width={46} />
-      <circle cx={arm(1)[2][0]} cy={arm(1)[2][1]} r={30} fill={look.skin} {...ink} />
+      {look.moustache ? <path d={`M-42 ${headY + 46} Q0 ${headY + 22} 42 ${headY + 46}`} fill="none" stroke={fillFor(look.hair, {mode: shade, strength: 'soft'})} strokeWidth={15} strokeLinecap="round" /> : null}
+      <Limb shade={shade} points={arm(1)} colour={look.top} width={46} />
+      <circle cx={arm(1)[2][0]} cy={arm(1)[2][1]} r={30} fill={fillFor(look.skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} />
       {/* sitting: both hands rest in front of the body */}
       {pose === 'sit' ? backArm : null}
     </g>

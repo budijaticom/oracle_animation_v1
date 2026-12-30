@@ -90,7 +90,7 @@ src/characters/    people, animals, mascots (reuse before drawing a new one)
 src/props/         objects a scene uses: phone, shield, money, labels
 src/backgrounds/   full-frame backdrops, kept outside the camera
 src/motion/        Camera, Transition, presets, focus, layers, timing helpers
-src/styles/        palettes: notebook.ts, vivid.ts
+src/styles/        palettes: notebook.ts, vivid.ts; gradient.tsx shading system
 src/components/    older shared pieces (captions, diagrams, brand marks)
 src/videos/<name>/ index.tsx (order + audio), timing.ts, plan.md, scenes/*.tsx
 ```
@@ -103,13 +103,48 @@ heavily. Reference implementation: `src/videos/seminar-motivasi/`.
 Pick one per video and name it in `plan.md`.
 
 - **notebook**: warm paper, dark ink, one accent. Calm, diagram-led.
-- **vivid**: a saturated background per place or mood, flat characters, white
-  cards, frequent camera moves. Story-led, made for TikTok.
+- **vivid**: a saturated background per place or mood, gradient-shaded
+  characters, white cards, frequent camera moves. Story-led, made for TikTok.
 
-`vivid` is an approved exception to the anti-slop list below for gradients,
-drifting dots and navy/violet/cyan scene colours. Still forbidden in both: glow
-on everything, the same entrance on every element, slogan copy, and icon-only
+`vivid` is an approved exception to the anti-slop list below for drifting dots
+and navy/violet/cyan scene colours. Still forbidden in both: glow on
+everything, the same entrance on every element, slogan copy, and icon-only
 scenes.
+
+## Gradient for all (required)
+
+Every visual colour area uses a gradient, not a solid fill: characters, props,
+places, backgrounds, shapes, panels, caption backgrounds and highlights,
+titles, text and icons. The gradient is derived from the base colour in the
+same hue, so notebook outlines and readability stay while flat areas gain
+soft light and a dynamic, slightly 3D feel. No new solid fills.
+
+Use the shared system in `src/styles/gradient.tsx`, never a hand-rolled
+gradient id:
+
+- SVG `fill` and `stroke`: `fillFor(colour)`; skin and hair use
+  `{strength: 'soft'}` (heads and hands also `kind: 'radial'`), clothes and
+  props use the default `normal`, walls, floors, panels and wipes use
+  `{strength: 'strong'}`. Balls and other round glossy things use radial
+  plus `SoftHighlight` where it helps.
+- HTML backgrounds and panels: `cssGradient(colour)`. HTML titles, captions
+  and labels: spread `textGradient(colour)` instead of setting `color`; pair
+  caption halos with a drop-shadow filter, not text-shadow.
+- Render `<GradientDefs />` as the last element of every composition, scene
+  or sheet. Ids are deterministic per colour, strength and kind, so instances
+  share definitions safely. If it is forgotten, shapes fall back to their
+  solid base colour instead of disappearing, but that is a bug to fix.
+- Main characters, places and props accept `shade="flat"` to restore solid
+  colour for one instance. Existing colour props are unchanged: pass the
+  same hex and the gradient is derived from it.
+- After `npm run svg` regenerates a brand icon, reapply its `color` prop and
+  gradient fills; generated `currentColor` output is not the finished asset.
+
+Only technical exceptions: `none`, `transparent`, opacity overlays and
+shadows, hairline borders and dashed check overlays where a gradient would
+be unreadable, and raw `currentColor` source icons in `src/assets/` (their
+React versions in `src/components/brand/` do use gradients). Check the
+before and after in `out/gallery/Gradient.png` after `npm run gallery`.
 
 
 ## Cast by age (required for parenting topics)
@@ -130,7 +165,7 @@ Pick the character by the child age in the topic, not by habit:
   shadow while held.
 
 The kids cast is chibi in proportion but notebook in style: big head, round
-cheeks, short limbs, complete hands and feet, same ink and flat colours as
+cheeks, short limbs, complete hands and feet, same ink and gradient colours as
 `StudentKid` and `Person`. Do not switch to a separate anime style for cute
 topics. Kids cast origin is the floor, except held baby. High-chair poses
 include the chair. Check new poses in `out/gallery/Rigs.png` and the combined
@@ -250,8 +285,8 @@ designing a video, choose a point of view — do not inherit defaults.
    risograph print / a terminal / a chalkboard / a 90s magazine ad" — and make
    every colour, type and texture choice trace back to it. `src/theme.ts` is a
    starting point, not a mandate; per-video palettes are fine.
-2. **One accent, one neutral.** Flat fills by default; effects are earned by
-   the focal element.
+2. **One accent, one neutral.** Same-hue gradient fills by default (see
+   "Gradient for all"); glow and shine effects are earned by the focal element.
 3. **Texture beats shine.** A subtle grain overlay, slight rotation, offset hard
    shadow, or hand-drawn underline reads as human.
 4. **One focal point per frame.** Squint-test the still; if three things

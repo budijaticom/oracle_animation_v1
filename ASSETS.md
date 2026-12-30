@@ -5,18 +5,21 @@ right folder, add it here, add it to the gallery, and look at the result.
 
 - `npm run gallery` renders the asset sheets and a motion demo to `out/gallery/`.
 - `npm run check:assets` fails when an export is missing from this file.
+- Gradient for all: every colour area is gradient shaded by default. Main
+  characters, places and props accept `shade="flat"` for solid colour. See
+  the Gradient section below and `out/gallery/Gradient.png`.
 
 ## Characters (`src/characters/`)
 
 | Name | Use it for | Options |
 |---|---|---|
-| `Person` | full body: student, teacher, mother, father, scammer | role, pose (stand, walk, sit, point, wave), mood, t, facing, open (mouth) |
-| `Baby` | chibi baby, age 0 to 12 months: MPASI, sleep, crawl, held, high chair | pose (lie, tummy, crawl, sit, held, highchair, reach), mood, hair (tuft, boy, girl, none), skin, hairColor, outfit, bottom, shoe, pacifier, t, facing, blink, shadow |
-| `Toddler` | chibi toddler, age 1 to 3: GTM, refusal, tantrum, sleep, gadget | pose (stand, waddle, sit-floor, sit-highchair, reach, push-plate, turn-head, hug), hold (cup, spoon, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow |
-| `Preschool` | chibi preschool child, age 3 to 5: emotions, sharing, experiments, school readiness | pose (stand, walk, run, sit, point, turn), hold (book, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow |
-| `StudentKid` | close-up student, or full body with complete legs and shoes | mood (incl. cry), look, blink, wave, body (bust, full), pose (stand, walk, sit, eat, turn), t, facing, hold (spoon, book, backpack) |
-| `HelperRobot` | AI or guide character | mood, blink, arm |
-| `Presenter` | adult talking in a video or call | open (mouth), mood, blank, blink |
+| `Person` | full body: student, teacher, mother, father, scammer | role, pose (stand, walk, sit, point, wave), mood, t, facing, open (mouth), shade |
+| `Baby` | chibi baby, age 0 to 12 months: MPASI, sleep, crawl, held, high chair | pose (lie, tummy, crawl, sit, held, highchair, reach), mood, hair (tuft, boy, girl, none), skin, hairColor, outfit, bottom, shoe, pacifier, t, facing, blink, shadow, shade |
+| `Toddler` | chibi toddler, age 1 to 3: GTM, refusal, tantrum, sleep, gadget | pose (stand, waddle, sit-floor, sit-highchair, reach, push-plate, turn-head, hug), hold (cup, spoon, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow, shade |
+| `Preschool` | chibi preschool child, age 3 to 5: emotions, sharing, experiments, school readiness | pose (stand, walk, run, sit, point, turn), hold (book, toy), mood, hair (boy, girl, tuft, none), skin, hairColor, outfit, bottom, shoe, t, facing, blink, shadow, shade |
+| `StudentKid` | close-up student, or full body with complete legs and shoes | mood (incl. cry), look, blink, wave, body (bust, full), pose (stand, walk, sit, eat, turn), t, facing, hold (spoon, book, backpack), shade |
+| `HelperRobot` | AI or guide character | mood, blink, arm, shade |
+| `Presenter` | adult talking in a video or call | open (mouth), mood, blank, blink, shade |
 | `TabbyCat` | cat examples | see file |
 | `Worker` | tired or working adult | see file |
 | `NeuronKid` | lab-coat learner | see file |
@@ -39,9 +42,11 @@ Kids cast origin is the floor: place `Baby`, `Toddler`, and `Preschool` at y = `
 | `ServerRoom` | where the AI or data lives (takes t for blinking lights) |
 | `Sky` | mood colour without a place (colors, drift, scanlines). An HTML layer: keep it outside `<svg>` |
 
-Places put the floor at `FLOOR` (y = 1400). Stand characters there.
+Places put the floor at `FLOOR` (y = 1400). Stand characters there. Every place and `Sky` accept `shade`.
 
 ## Props (`src/props/`)
+
+Every prop accepts `shade`; `Title` and `Pill` text and fill are gradient by default.
 
 | Name | Use it for |
 |---|---|
@@ -117,3 +122,25 @@ video needs one, move it into the folders above and add it here and to the galle
 Add the new pose or control to `src/sheet/rigs.tsx`, run `npm run gallery` and look at
 `out/gallery/Rigs.png` at both ends of every control: hands visible, props held, nothing
 crossing the face or body. Then check a frame of each video that uses the character.
+
+## Gradient (`src/styles/gradient.tsx`)
+
+Gradient for all: no new solid fills. Derive every gradient from its base
+colour with this module instead of hand-rolling ids.
+
+| Name | Use it for |
+|---|---|
+| `fillFor` | SVG fill and stroke paint: `fillFor(colour)`, with `strength` soft, normal or strong, `kind` linear or radial, and `mode` from a `shade` prop |
+| `GradientDefs` | all registered gradient definitions; render it last in every composition, scene or sheet |
+| `cssGradient` | HTML background and panel gradient string |
+| `textGradient` | HTML title, caption and label gradient text style; spread it instead of setting `color` |
+| `SoftHighlight` | soft white gloss for balls, cups, screens and other glossy props |
+| `useGradientScope` | local per-instance gradients with useId ids for a standalone component |
+| `shadeStops` / `lighten` / `darken` | light, base and dark stops derived from one colour |
+| `ShadeMode` | `'gradient'` (default) or `'flat'` solid opt-out on main characters, places and props |
+
+Skin and hair use soft, clothes and props normal, walls, floors and panels
+strong. Only exceptions: none, transparent, opacity overlays and shadows,
+hairline borders and dashed check overlays, and raw currentColor source
+icons in `src/assets/`. The `Gradient` gallery still shows flat beside
+gradient for Person, Toddler, StudentKid, props, DiningRoom and a caption.

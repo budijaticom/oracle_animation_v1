@@ -24,6 +24,7 @@ import {Step} from './scenes/Step';
 import {TooMany} from './scenes/TooMany';
 import {FPS} from '../../theme';
 import {T, narration} from './timing';
+import {cssGradient, GradientDefs} from '../../styles/gradient';
 
 export const SEMINAR_FRAMES = Math.ceil((narration.duration + 1.6) * FPS);
 
@@ -58,7 +59,7 @@ export const SeminarMotivasi: React.FC = () => {
   const {at, kind, Scene} = SCENES[i];
   const Prev = i > 0 ? SCENES[i - 1].Scene : null;
   return (
-    <AbsoluteFill style={{backgroundColor: P.paper}}>
+    <AbsoluteFill style={{background: cssGradient(P.paper, 'strong')}}>
       {Prev && kind && t < at + HALF ? (
         <Transition at={at} kind={kind} seconds={HALF * 2} from={<Prev />} to={<Scene />} />
       ) : (
@@ -80,6 +81,7 @@ export const SeminarMotivasi: React.FC = () => {
         inactiveOpacity={0.45}
         scrim={P.cream}
       />
+      <GradientDefs />
     </AbsoluteFill>
   );
 };

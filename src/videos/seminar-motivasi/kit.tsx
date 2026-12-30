@@ -4,6 +4,7 @@ import {Camera, type CameraKey} from '../../motion/Camera';
 import {pop, prog, useT} from '../../motion/anim';
 import {StudentKid, type Mood} from '../../characters/StudentKid';
 import {theme} from '../../theme';
+import {fillFor, cssGradient} from '../../styles/gradient';
 
 /** Notebook/risograph study-club palette: warm paper, ink, one vermilion accent. */
 export const P = {
@@ -43,13 +44,13 @@ export const PaperBG: React.FC<{tone?: Tone}> = ({tone = 'paper'}) => {
         cx={Math.abs(x) * 1080}
         cy={Math.abs(y) * 1920}
         r={i % 5 === 0 ? 3 : 2}
-        fill={line}
+        fill={fillFor(line)}
         opacity={0.055}
       />
     );
   }
   return (
-    <AbsoluteFill style={{backgroundColor: BG[tone]}}>
+    <AbsoluteFill style={{background: cssGradient(BG[tone], 'strong')}}>
       <svg width={1080} height={1920} style={{position: 'absolute'}}>
         {Array.from({length: 30}).map((_, i) => (
           <line
@@ -58,12 +59,12 @@ export const PaperBG: React.FC<{tone?: Tone}> = ({tone = 'paper'}) => {
             y1={70 + i * 64}
             x2={1080}
             y2={70 + i * 64}
-            stroke={line}
+            stroke={fillFor(line)}
             strokeWidth={2}
             opacity={dark ? 0.045 : 0.055}
           />
         ))}
-        <line x1={76} y1={0} x2={76} y2={1920} stroke={P.accent} strokeWidth={3} opacity={dark ? 0.25 : 0.22} />
+        <line x1={76} y1={0} x2={76} y2={1920} stroke={fillFor(P.accent)} strokeWidth={3} opacity={dark ? 0.25 : 0.22} />
         {dots}
       </svg>
     </AbsoluteFill>
@@ -112,10 +113,10 @@ export const Headline: React.FC<{
   };
   return (
     <g transform={`translate(540 ${y}) rotate(${rotate}) scale(${0.72 + 0.28 * s})`}>
-      <text {...common} y={size * 0.85 + 7} fill={shadow}>
+      <text {...common} y={size * 0.85 + 7} fill={fillFor(shadow)}>
         {children}
       </text>
-      <text {...common} y={size * 0.85} fill={color}>
+      <text {...common} y={size * 0.85} fill={fillFor(color)}>
         {children}
       </text>
     </g>
@@ -138,15 +139,15 @@ export const Tag: React.FC<{
   const h = size * 1.85;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
-      <rect x={-w / 2 + 5} y={-h / 2 + 6} width={w} height={h} rx={h / 2} fill={P.ink} opacity={0.35} />
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill={fill} stroke={stroke} strokeWidth={6} />
+      <rect x={-w / 2 + 5} y={-h / 2 + 6} width={w} height={h} rx={h / 2} fill={fillFor(P.ink)} opacity={0.35} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill={fillFor(fill)} stroke={fillFor(stroke)} strokeWidth={6} />
       <text
         y={size * 0.36}
         textAnchor="middle"
         fontFamily={theme.fonts.sans}
         fontWeight={900}
         fontSize={size}
-        fill={color}
+        fill={fillFor(color)}
       >
         {text}
       </text>
@@ -168,10 +169,10 @@ export const Cert: React.FC<{
   if (scale <= 0.001) return null;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={dim ? 0.45 : 1}>
-      {glow > 0 ? <rect x={-190} y={-140} width={380} height={280} rx={18} fill={P.gold} opacity={0.25 * glow} /> : null}
-      <rect x={-172} y={-122} width={344} height={244} rx={10} fill={P.ink} opacity={0.22} />
-      <rect x={-180} y={-134} width={344} height={244} rx={10} fill={P.cream} stroke={P.ink} strokeWidth={7} />
-      <rect x={-152} y={-106} width={288} height={188} rx={4} fill="none" stroke={P.ink} strokeWidth={3} opacity={0.55} />
+      {glow > 0 ? <rect x={-190} y={-140} width={380} height={280} rx={18} fill={fillFor(P.gold)} opacity={0.25 * glow} /> : null}
+      <rect x={-172} y={-122} width={344} height={244} rx={10} fill={fillFor(P.ink)} opacity={0.22} />
+      <rect x={-180} y={-134} width={344} height={244} rx={10} fill={fillFor(P.cream)} stroke={fillFor(P.ink)} strokeWidth={7} />
+      <rect x={-152} y={-106} width={288} height={188} rx={4} fill="none" stroke={fillFor(P.ink)} strokeWidth={3} opacity={0.55} />
       <text
         y={-62}
         textAnchor="middle"
@@ -179,23 +180,23 @@ export const Cert: React.FC<{
         fontWeight={900}
         fontSize={29}
         letterSpacing="0.06em"
-        fill={P.ink}
+        fill={fillFor(P.ink)}
       >
         {label}
       </text>
-      <line x1={-108} y1={-30} x2={108} y2={-30} stroke={P.ink} strokeWidth={4} opacity={0.5} />
-      <line x1={-88} y1={-2} x2={88} y2={-2} stroke={P.ink} strokeWidth={4} opacity={0.35} />
-      <line x1={-66} y1={24} x2={66} y2={24} stroke={P.ink} strokeWidth={4} opacity={0.35} />
+      <line x1={-108} y1={-30} x2={108} y2={-30} stroke={fillFor(P.ink)} strokeWidth={4} opacity={0.5} />
+      <line x1={-88} y1={-2} x2={88} y2={-2} stroke={fillFor(P.ink)} strokeWidth={4} opacity={0.35} />
+      <line x1={-66} y1={24} x2={66} y2={24} stroke={fillFor(P.ink)} strokeWidth={4} opacity={0.35} />
       {/* orange door stamp on the certificate */}
       <g transform="translate(0 72)">
-        <rect x={-25} y={-32} width={50} height={64} rx={3} fill={P.accent} />
-        <rect x={-15} y={-22} width={30} height={54} rx={2} fill={P.cream} />
-        <circle cx={8} cy={4} r={3.5} fill={P.accent} />
+        <rect x={-25} y={-32} width={50} height={64} rx={3} fill={fillFor(P.accent)} />
+        <rect x={-15} y={-22} width={30} height={54} rx={2} fill={fillFor(P.cream)} />
+        <circle cx={8} cy={4} r={3.5} fill={fillFor(P.accent)} />
       </g>
       {stamp ? (
         <g transform="translate(108 78) rotate(-12)">
-          <circle r={42} fill={P.accent} stroke={P.ink} strokeWidth={5} />
-          <path d="M-18 2 L-4 16 L20 -16" fill="none" stroke={P.cream} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+          <circle r={42} fill={fillFor(P.accent)} stroke={fillFor(P.ink)} strokeWidth={5} />
+          <path d="M-18 2 L-4 16 L20 -16" fill="none" stroke={fillFor(P.cream)} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       ) : null}
     </g>
@@ -238,25 +239,25 @@ export const Desk: React.FC<{x?: number; y?: number; w?: number; laptop?: boolea
   mug = true,
 }) => (
   <g transform={`translate(${x} ${y})`}>
-    <rect x={-w / 2} y={0} width={w} height={58} rx={10} fill={P.ink} />
-    <rect x={-w / 2} y={58} width={w} height={22} rx={6} fill={P.accentDark} opacity={0.85} />
-    <rect x={-w / 2 + 60} y={80} width={44} height={310} fill={P.ink} />
-    <rect x={w / 2 - 104} y={80} width={44} height={310} fill={P.ink} />
+    <rect x={-w / 2} y={0} width={w} height={58} rx={10} fill={fillFor(P.ink)} />
+    <rect x={-w / 2} y={58} width={w} height={22} rx={6} fill={fillFor(P.accentDark)} opacity={0.85} />
+    <rect x={-w / 2 + 60} y={80} width={44} height={310} fill={fillFor(P.ink)} />
+    <rect x={w / 2 - 104} y={80} width={44} height={310} fill={fillFor(P.ink)} />
     {mug ? (
       <g transform={`translate(${w / 2 - 150} -80)`}>
-        <rect x={-34} y={0} width={68} height={78} rx={12} fill={P.cream} stroke={P.ink} strokeWidth={8} />
-        <path d="M34 16 q38 4 0 44" fill="none" stroke={P.ink} strokeWidth={8} strokeLinecap="round" />
-        <path d="M-12 -24 q10 -18 0 -34 M12 -24 q10 -18 0 -34" fill="none" stroke={P.grey} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+        <rect x={-34} y={0} width={68} height={78} rx={12} fill={fillFor(P.cream)} stroke={fillFor(P.ink)} strokeWidth={8} />
+        <path d="M34 16 q38 4 0 44" fill="none" stroke={fillFor(P.ink)} strokeWidth={8} strokeLinecap="round" />
+        <path d="M-12 -24 q10 -18 0 -34 M12 -24 q10 -18 0 -34" fill="none" stroke={fillFor(P.grey)} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
       </g>
     ) : null}
     {laptop ? (
       <g transform="translate(-w / 2 + 190 -70)">
-        <rect x={-160} y={0} width={320} height={210} rx={16} fill={P.ink} />
-        <rect x={-140} y={18} width={280} height={170} rx={8} fill={P.teal} />
-        <rect x={-118} y={44} width={130} height={12} rx={6} fill={P.cream} opacity={0.8} />
-        <rect x={-118} y={72} width={190} height={12} rx={6} fill={P.cream} opacity={0.55} />
-        <rect x={-118} y={100} width={100} height={12} rx={6} fill={P.gold} opacity={0.9} />
-        <rect x={-188} y={206} width={376} height={22} rx={10} fill={P.ink} />
+        <rect x={-160} y={0} width={320} height={210} rx={16} fill={fillFor(P.ink)} />
+        <rect x={-140} y={18} width={280} height={170} rx={8} fill={fillFor(P.teal)} />
+        <rect x={-118} y={44} width={130} height={12} rx={6} fill={fillFor(P.cream)} opacity={0.8} />
+        <rect x={-118} y={72} width={190} height={12} rx={6} fill={fillFor(P.cream)} opacity={0.55} />
+        <rect x={-118} y={100} width={100} height={12} rx={6} fill={fillFor(P.gold)} opacity={0.9} />
+        <rect x={-188} y={206} width={376} height={22} rx={10} fill={fillFor(P.ink)} />
       </g>
     ) : null}
   </g>
@@ -271,15 +272,15 @@ export const Flame: React.FC<{x?: number; y?: number; scale?: number; wobble?: n
   dim = 1,
 }) => (
   <g transform={`translate(${x} ${y}) rotate(${wobble}) scale(${scale})`} opacity={dim}>
-    <path d="M0 70 C-64 66 -84 8 -52 -44 C-42 -12 -28 -10 -24 -38 C-18 -92 6 -118 18 -154 C40 -102 78 -74 68 -10 C86 14 68 66 0 70 Z" fill={P.accent} stroke={P.ink} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M4 52 C-28 48 -34 14 -16 -14 C-10 2 -4 0 -2 -12 C2 -42 14 -54 18 -76 C32 -44 48 -30 40 -4 C48 18 34 50 4 52 Z" fill={P.gold} />
+    <path d="M0 70 C-64 66 -84 8 -52 -44 C-42 -12 -28 -10 -24 -38 C-18 -92 6 -118 18 -154 C40 -102 78 -74 68 -10 C86 14 68 66 0 70 Z" fill={fillFor(P.accent)} stroke={fillFor(P.ink)} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M4 52 C-28 48 -34 14 -16 -14 C-10 2 -4 0 -2 -12 C2 -42 14 -54 18 -76 C32 -44 48 -30 40 -4 C48 18 34 50 4 52 Z" fill={fillFor(P.gold)} />
   </g>
 );
 
 export const Pin: React.FC<{x: number; y: number}> = ({x, y}) => (
   <g transform={`translate(${x} ${y})`}>
-    <circle r={20} fill={P.accent} stroke={P.ink} strokeWidth={6} />
-    <circle cx={-6} cy={-6} r={6} fill={P.cream} opacity={0.8} />
+    <circle r={20} fill={fillFor(P.accent)} stroke={fillFor(P.ink)} strokeWidth={6} />
+    <circle cx={-6} cy={-6} r={6} fill={fillFor(P.cream)} opacity={0.8} />
   </g>
 );
 
@@ -299,38 +300,38 @@ export const Door: React.FC<{x?: number; y?: number; scale?: number; open?: numb
       {o > 0.02 ? (
         <path
           d={`M -170 -50 L 170 -50 L ${210 + 250 * o} 260 L ${-210 - 250 * o} 260 Z`}
-          fill={P.gold}
+          fill={fillFor(P.gold)}
           opacity={0.35 * o * glow}
         />
       ) : null}
       {/* frame */}
-      <rect x={-216} y={-690} width={432} height={690} rx={10} fill={P.ink} />
+      <rect x={-216} y={-690} width={432} height={690} rx={10} fill={fillFor(P.ink)} />
       {/* opening (lit room) */}
-      <rect x={-178} y={-650} width={356} height={620} rx={6} fill={o > 0.05 ? P.gold : P.darkLine} />
+      <rect x={-178} y={-650} width={356} height={620} rx={6} fill={fillFor(o > 0.05 ? P.gold : P.darkLine)} />
       {o > 0.05 ? (
         <>
-          <circle cx={0} cy={-210} r={120} fill={P.cream} opacity={0.85 * o} />
-          <path d="M-150 0 Q-80 -170 0 -130 Q90 -190 150 0 Z" fill={P.accent} opacity={0.28 * o} />
-          <path d="M-70 0 Q-30 -90 0 -70 Q40 -100 70 0 Z" fill={P.cream} opacity={0.55 * o} />
+          <circle cx={0} cy={-210} r={120} fill={fillFor(P.cream)} opacity={0.85 * o} />
+          <path d="M-150 0 Q-80 -170 0 -130 Q90 -190 150 0 Z" fill={fillFor(P.accent)} opacity={0.28 * o} />
+          <path d="M-70 0 Q-30 -90 0 -70 Q40 -100 70 0 Z" fill={fillFor(P.cream)} opacity={0.55 * o} />
         </>
       ) : null}
       {/* door leaf, hinged on the left */}
       <polygon
         points={`-178,-650 ${-178 + leafEdge},${-650 - 30 * (1 - o)} ${-178 + leafEdge},${-30 + 40 * (1 - o)} -178,-30`}
-        fill={P.accent}
-        stroke={P.ink}
+        fill={fillFor(P.accent)}
+        stroke={fillFor(P.ink)}
         strokeWidth={12}
         strokeLinejoin="round"
       />
       {o < 0.7 ? (
         <>
-          <rect x={-132} y={-580} width={leafEdge - 78} height={200} rx={8} fill={P.accentDark} stroke={P.ink} strokeWidth={7} opacity={1 - o} />
-          <rect x={-132} y={-330} width={leafEdge - 78} height={230} rx={8} fill={P.accentDark} stroke={P.ink} strokeWidth={7} opacity={1 - o} />
-          <circle cx={-178 + leafEdge - 40} cy={-320} r={17} fill={P.gold} stroke={P.ink} strokeWidth={7} />
+          <rect x={-132} y={-580} width={leafEdge - 78} height={200} rx={8} fill={fillFor(P.accentDark)} stroke={fillFor(P.ink)} strokeWidth={7} opacity={1 - o} />
+          <rect x={-132} y={-330} width={leafEdge - 78} height={230} rx={8} fill={fillFor(P.accentDark)} stroke={fillFor(P.ink)} strokeWidth={7} opacity={1 - o} />
+          <circle cx={-178 + leafEdge - 40} cy={-320} r={17} fill={fillFor(P.gold)} stroke={fillFor(P.ink)} strokeWidth={7} />
         </>
       ) : null}
       {/* threshold */}
-      <rect x={-240} y={0} width={480} height={22} rx={6} fill={P.cream} stroke={P.ink} strokeWidth={8} />
+      <rect x={-240} y={0} width={480} height={22} rx={6} fill={fillFor(P.cream)} stroke={fillFor(P.ink)} strokeWidth={8} />
     </g>
   );
 };
@@ -350,7 +351,7 @@ export const Check: React.FC<{x: number; y: number; scale?: number; color?: stri
       <path
         d="M-26 2 L-6 24 L30 -24"
         fill="none"
-        stroke={color}
+        stroke={fillFor(color)}
         strokeWidth={width}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -372,7 +373,7 @@ export const Underline: React.FC<{x: number; y: number; w: number; color?: strin
   <path
     d={`M${x - w / 2} ${y} q ${w / 8} -16 ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0`}
     fill="none"
-    stroke={color}
+    stroke={fillFor(color)}
     strokeWidth={12}
     strokeLinecap="round"
     strokeDasharray={w * 1.2}

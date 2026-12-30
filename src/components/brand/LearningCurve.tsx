@@ -1,4 +1,5 @@
 import React, {useId} from 'react';
+import {fillFor, GradientDefs} from '../../styles/gradient';
 
 type LearningCurveProps = React.SVGProps<SVGSVGElement> & {
   color?: string;
@@ -49,12 +50,12 @@ export const LearningCurve: React.FC<LearningCurveProps> = ({
           y1={y}
           x2="620"
           y2={y}
-          stroke="rgba(255,255,255,0.08)"
+          stroke={fillFor('rgba(255,255,255,0.08)')}
           strokeWidth="2"
         />
       ))}
-      <line x1="40" y1="40" x2="40" y2="330" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-      <line x1="40" y1="330" x2="630" y2="330" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
+      <line x1="40" y1="40" x2="40" y2="330" stroke={fillFor('rgba(255,255,255,0.14)')} strokeWidth="2" />
+      <line x1="40" y1="330" x2="630" y2="330" stroke={fillFor('rgba(255,255,255,0.14)')} strokeWidth="2" />
 
       {/* area under the curve */}
       <g clipPath={`url(#clip-${id})`}>
@@ -64,14 +65,15 @@ export const LearningCurve: React.FC<LearningCurveProps> = ({
       {/* animated stroke */}
       <path
         d={line}
-        stroke={color}
+        stroke={fillFor(color)}
         strokeWidth="8"
         strokeLinecap="round"
         pathLength={1}
         strokeDasharray={1}
         strokeDashoffset={1 - p}
       />
-      <circle cx="610" cy="80" r={12 * p} fill={color} />
+      <circle cx="610" cy="80" r={12 * p} fill={fillFor(color)} />
+          <GradientDefs />
     </svg>
   );
 };

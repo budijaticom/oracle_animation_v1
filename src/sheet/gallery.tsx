@@ -13,15 +13,17 @@ import {theme} from '../theme';
 import {Sky} from '../backgrounds/Sky';
 import {Pill, Title} from '../props/Label';
 import {vivid} from '../styles/vivid';
+import {fillFor, cssGradient, GradientDefs} from '../styles/gradient';
 
 const Label: React.FC<{x: number; y: number; children: string; size?: number}> = ({x, y, children, size = 28}) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={800} fontSize={size} fill="#26180e" stroke="#fff" strokeWidth={8} paintOrder="stroke">{children}</text>
+  <text x={x} y={y} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={800} fontSize={size} fill={fillFor('#26180e')} stroke={fillFor('#fff')} strokeWidth={8} paintOrder="stroke">{children}</text>
 );
 
 const Sheet: React.FC<{width: number; height: number; under?: React.ReactNode; children: React.ReactNode}> = ({width, height, under, children}) => (
-  <AbsoluteFill style={{background: '#f5edda'}}>
+  <AbsoluteFill style={{background: cssGradient('#f5edda', 'strong')}}>
     {under}
     <svg width={width} height={height} style={{position: 'absolute'}}>{children}</svg>
+    <GradientDefs />
   </AbsoluteFill>
 );
 
@@ -98,7 +100,7 @@ export const PropsSheet: React.FC = () => (
         <Label x={250 + (i % 4) * 500} y={610 + Math.floor(i / 4) * 620}>{name}</Label>
       </g>
     ))}
-    <g transform="translate(250 2180) scale(0.42)"><Phone screen={['#4a7dff', '#161433']}><circle r={150} fill="#ffd166" /></Phone></g>
+    <g transform="translate(250 2180) scale(0.42)"><Phone screen={['#4a7dff', '#161433']}><circle r={150} fill={fillFor('#ffd166')} /></Phone></g>
     <Label x={250} y={2480}>Phone</Label>
     <g transform="translate(750 2160)"><Shield /></g>
     <Label x={750} y={2480}>Shield</Label>

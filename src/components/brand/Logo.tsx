@@ -1,4 +1,5 @@
 import React, {useId} from 'react';
+import {fillFor, GradientDefs} from '../../styles/gradient';
 
 type LogoProps = React.SVGProps<SVGSVGElement> & {
   color?: string;
@@ -34,9 +35,10 @@ export const Logo: React.FC<LogoProps> = ({
         </linearGradient>
       </defs>
       <rect x="8" y="8" width="104" height="104" rx="30" fill={`url(#${id})`} />
-      <rect x="8" y="8" width="104" height="104" rx="30" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
-      <path d="M52 38 L86 60 L52 82 Z" fill="#0a0f1e" stroke="#0a0f1e" strokeWidth="6" strokeLinejoin="round" />
-      <circle cx="40" cy="60" r="7" fill="#0a0f1e" opacity="0.5" />
+      <rect x="8" y="8" width="104" height="104" rx="30" stroke={fillFor('rgba(255,255,255,0.22)')} strokeWidth="2" />
+      <path d="M52 38 L86 60 L52 82 Z" fill={fillFor('#0a0f1e')} stroke={fillFor('#0a0f1e')} strokeWidth="6" strokeLinejoin="round" />
+      <circle cx="40" cy="60" r="7" fill={fillFor('#0a0f1e')} opacity="0.5" />
+          <GradientDefs />
     </svg>
   );
 };

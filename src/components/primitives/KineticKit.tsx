@@ -14,6 +14,7 @@ import {theme} from '../../theme';
 import {SfxCue} from '../../audio/SfxCue';
 import {KaraokeCaption} from './KaraokeCaption';
 import type {NarrationWord} from '../../audio/types';
+import {fillFor, cssGradient, textGradient, GradientDefs} from '../../styles/gradient';
 
 /**
  * Kinetic-typography kit — the "1970s technical report / risograph print"
@@ -217,7 +218,7 @@ export const PaperStage: React.FC<{palette: KineticPalette; background?: Kinetic
     [1036, 1876, -1, -1],
   ];
   return (
-    <AbsoluteFill style={{backgroundColor: palette.paper}}>
+    <AbsoluteFill style={{background: cssGradient(palette.paper, 'strong')}}>
       {background === 'dots' ? (
         <AbsoluteFill
           style={{
@@ -229,7 +230,7 @@ export const PaperStage: React.FC<{palette: KineticPalette; background?: Kinetic
       ) : null}
       <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         {corners.map(([x, y, dx, dy], i) => (
-          <g key={i} stroke={palette.ink} strokeWidth="2" opacity="0.35">
+          <g key={i} stroke={fillFor(palette.ink)} strokeWidth="2" opacity="0.35">
             <line x1={x} y1={y} x2={x + 28 * dx} y2={y} />
             <line x1={x} y1={y} x2={x} y2={y + 28 * dy} />
           </g>
@@ -285,8 +286,7 @@ export const SceneChrome: React.FC<{label: string; no: string; palette: KineticP
       >
         <span
           style={{
-            background: palette.accent,
-            color: palette.paper,
+            background: cssGradient(palette.accent),
             fontFamily: MONO,
             fontSize: 24,
             fontWeight: 700,
@@ -297,9 +297,9 @@ export const SceneChrome: React.FC<{label: string; no: string; palette: KineticP
             transform: 'rotate(-1.2deg)',
           }}
         >
-          {label}
+          <span style={textGradient(palette.paper)}>{label}</span>
         </span>
-        <span style={{fontFamily: MONO, fontSize: 24, fontWeight: 700, letterSpacing: '0.12em', color: palette.inkSoft, marginTop: 10}}>
+        <span style={{fontFamily: MONO, fontSize: 24, fontWeight: 700, letterSpacing: '0.12em', ...textGradient(palette.inkSoft), marginTop: 10}}>
           {no}
         </span>
       </div>
@@ -322,8 +322,8 @@ export const SceneChrome: React.FC<{label: string; no: string; palette: KineticP
         whiteSpace: 'nowrap',
       }}
     >
-      <span>{label}</span>
-      <span>{no}</span>
+      <span style={textGradient(palette.ink)}>{label}</span>
+      <span style={textGradient(palette.inkSoft)}>{no}</span>
     </div>
   );
 };
@@ -332,8 +332,7 @@ export const Badge: React.FC<{children: React.ReactNode; palette: KineticPalette
   <span
     style={{
       display: 'inline-block',
-      background: palette.accent,
-      color: palette.paper,
+      background: cssGradient(palette.accent),
       fontFamily: MONO,
       fontWeight: 700,
       fontSize: 28,
@@ -344,7 +343,7 @@ export const Badge: React.FC<{children: React.ReactNode; palette: KineticPalette
       whiteSpace: 'nowrap',
     }}
   >
-    {children}
+    <span style={textGradient(palette.paper)}>{children}</span>
   </span>
 );
 
@@ -355,7 +354,7 @@ export const KickerRow: React.FC<{badge?: string; children: React.ReactNode; pal
   align,
 }) => (
   <div style={{display: 'flex', alignItems: 'center', justifyContent: align === 'center' ? 'center' : undefined, gap: 18}}>
-    {badge ? <Badge palette={palette}>{badge}</Badge> : <span style={{width: 20, height: 20, background: palette.accent}} />}
+    {badge ? <Badge palette={palette}>{badge}</Badge> : <span style={{width: 20, height: 20, background: cssGradient(palette.accent)}} />}
     <span
       style={{
         fontFamily: MONO,
@@ -363,6 +362,7 @@ export const KickerRow: React.FC<{badge?: string; children: React.ReactNode; pal
         fontWeight: 700,
         letterSpacing: '0.14em',
         textTransform: 'uppercase',
+        ...textGradient(palette.ink),
       }}
     >
       {children}
@@ -385,7 +385,7 @@ export const Strike: React.FC<{s: number; color?: string; height?: number; top?:
       right: -12,
       top,
       height,
-      background: color,
+      background: cssGradient(color),
       transformOrigin: 'left center',
       transform: `rotate(${rotate}deg) scaleX(${s})`,
     }}
@@ -553,13 +553,13 @@ const Head: React.FC<{block: Extract<BodyBlock, {kind: 'head'}>; palette: Kineti
   const text = block.hollow ? (
     <span style={{color: 'transparent', WebkitTextStroke: `3px ${palette.accent}`}}>{block.text}</span>
   ) : block.bg ? (
-    <span style={{background: palette.accent, color: palette.paper, padding: '2px 18px 8px', boxShadow: `6px 6px 0 ${palette.ink}`, display: 'inline-block'}}>
-      {block.text}
+    <span style={{background: cssGradient(palette.accent), padding: '2px 18px 8px', boxShadow: `6px 6px 0 ${palette.ink}`, display: 'inline-block'}}>
+      <span style={textGradient(palette.paper)}>{block.text}</span>
     </span>
   ) : block.accent ? (
-    <span style={{color: palette.accent}}>{block.text}</span>
+    <span style={{...textGradient(palette.accent)}}>{block.text}</span>
   ) : (
-    block.text
+    <span style={textGradient(palette.ink)}>{block.text}</span>
   );
   return (
     <div style={{fontSize: size, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginTop: block.mt, ...base, transform: `${base.transform ?? ''}${rot}`}}>
@@ -587,12 +587,12 @@ const Type: React.FC<{block: Extract<BodyBlock, {kind: 'type'}>; palette: Kineti
         fontWeight: 700,
         letterSpacing: '0.02em',
         whiteSpace: 'nowrap',
-        color: block.accent ? palette.accent : palette.ink,
+        ...textGradient(block.accent ? palette.accent : palette.ink),
         ...stamp(s, 'left center', block, frame, fps),
       }}
     >
       {block.text.slice(0, chars)}
-      <span style={{color: palette.accent, opacity: cursorOn || !done ? 1 : 0}}>|</span>
+      <span style={{...textGradient(palette.accent), opacity: cursorOn || !done ? 1 : 0}}>|</span>
     </div>
   );
 };
@@ -627,7 +627,7 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
                 fontWeight: 800,
                 letterSpacing: it.ls ?? '-0.05em',
                 lineHeight: 0.92,
-                color: it.accent ? palette.accent : undefined,
+                ...textGradient(it.accent ? palette.accent : undefined),
                 opacity: it.dimAt && frame >= it.dimAt ? 0.42 : 1,
               }}
             >
@@ -644,7 +644,7 @@ const Lines: React.FC<{block: Extract<BodyBlock, {kind: 'lines'}>; palette: Kine
                   right: 0,
                   bottom: -8,
                   height: 10,
-                  background: palette.accent,
+                  background: cssGradient(palette.accent),
                   transformOrigin: 'left center',
                   transform: `scaleX(${interpolate(frame, it.underline, [0, 1], CLAMP)})`,
                 }}
@@ -671,7 +671,7 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
               display: 'flex',
               alignItems: 'center',
               gap: 22,
-              background: palette.card,
+              background: cssGradient(palette.card, 'strong'),
               border: `4px solid ${palette.ink}`,
               boxShadow: `8px 8px 0 ${palette.ink}`,
               padding: '18px 26px 16px',
@@ -679,11 +679,11 @@ const Rows: React.FC<{block: Extract<BodyBlock, {kind: 'rows'}>; palette: Kineti
             }}
           >
             {row.no ? (
-              <span style={{fontFamily: MONO, fontSize: 34, fontWeight: 700, color: block.noColor === false ? palette.inkSoft : palette.accent, width: 50}}>
+              <span style={{fontFamily: MONO, fontSize: 34, fontWeight: 700, ...textGradient(block.noColor === false ? palette.inkSoft : palette.accent), width: 50}}>
                 {row.no}
               </span>
             ) : (
-              <span style={{width: 26, height: 26, border: `4px solid ${palette.ink}`, background: palette.accent, flexShrink: 0}} />
+              <span style={{width: 26, height: 26, border: `4px solid ${palette.ink}`, background: cssGradient(palette.accent), flexShrink: 0}} />
             )}
             <span style={{fontSize: 46, fontWeight: 800, letterSpacing: '-0.02em'}}>{row.label}</span>
           </div>
@@ -703,8 +703,7 @@ const Card: React.FC<{block: CardBlock; palette: KineticPalette; opts?: BlockOpt
       style={{
         position: 'relative',
         marginTop: 30,
-        background: accent ? palette.ink : palette.card,
-        color: accent ? palette.paper : palette.ink,
+        background: cssGradient(accent ? palette.ink : palette.card, 'strong'),
         border: `4px solid ${accent ? palette.accent : palette.ink}`,
         boxShadow: accent ? `14px 14px 0 ${palette.accent}` : `12px 12px 0 ${palette.ink}`,
         padding: '30px 38px 34px',
@@ -722,6 +721,7 @@ const Card: React.FC<{block: CardBlock; palette: KineticPalette; opts?: BlockOpt
             fontWeight: 700,
             letterSpacing: '0.12em',
             opacity: accent ? 0.7 : 1,
+            ...textGradient(accent ? palette.paper : palette.ink),
           }}
         >
           <span>{block.head[0]}</span>
@@ -730,15 +730,15 @@ const Card: React.FC<{block: CardBlock; palette: KineticPalette; opts?: BlockOpt
       ) : null}
       {block.big ? (
         <div style={{position: 'relative', display: 'inline-block', marginTop: 14}}>
-          <span style={{fontSize: 150, fontWeight: 800, letterSpacing: '-0.06em', lineHeight: 0.9, color: accent ? palette.paper : palette.ink}}>
+          <span style={{fontSize: 150, fontWeight: 800, letterSpacing: '-0.06em', lineHeight: 0.9, ...textGradient(accent ? palette.paper : palette.ink)}}>
             {block.big.value}
           </span>
-          {block.big.unit ? <span style={{fontSize: 76, letterSpacing: '-0.03em'}}> {block.big.unit}</span> : null}
+          {block.big.unit ? <span style={{fontSize: 76, letterSpacing: '-0.03em', ...textGradient(accent ? palette.paper : palette.ink)}}> {block.big.unit}</span> : null}
           {block.big.strike ? <Strike s={s} color={accent ? palette.accent : palette.accentBright} height={18} top="50%" /> : null}
         </div>
       ) : null}
       {block.foot ? (
-        <div style={{marginTop: 8, fontFamily: MONO, fontSize: 30, fontWeight: 700, color: block.footColor === 'accent' ? palette.accentBright : accent ? palette.accentBright : palette.inkSoft}}>
+        <div style={{marginTop: 8, fontFamily: MONO, fontSize: 30, fontWeight: 700, ...textGradient(block.footColor === 'accent' ? palette.accentBright : accent ? palette.accentBright : palette.inkSoft)}}>
           {block.foot}
         </div>
       ) : null}
@@ -760,7 +760,7 @@ const Stamp: React.FC<{block: StampBlock; palette: KineticPalette}> = ({block, p
             position: 'relative',
             display: 'inline-block',
             border: `7px solid ${palette.ink}`,
-            color: palette.ink,
+            ...textGradient(palette.ink),
             fontWeight: 800,
             fontFamily: MONO,
             fontSize: 54,
@@ -779,8 +779,7 @@ const Stamp: React.FC<{block: StampBlock; palette: KineticPalette}> = ({block, p
             position: 'relative',
             display: 'inline-block',
             border: `9px solid ${block.accent ? palette.accent : palette.ink}`,
-            background: block.accent ? palette.paper : 'transparent',
-            color: block.accent ? palette.accent : undefined,
+            background: cssGradient(block.accent ? palette.paper : 'transparent'),
             fontWeight: 800,
             fontSize: size,
             lineHeight: 1,
@@ -791,7 +790,7 @@ const Stamp: React.FC<{block: StampBlock; palette: KineticPalette}> = ({block, p
             transform: `rotate(${block.rotate ?? -3}deg)`,
           }}
         >
-          {block.text}
+          <span style={textGradient(block.accent ? palette.accent : palette.ink)}>{block.text}</span>
         </div>
       )}
     </div>
@@ -876,7 +875,7 @@ export const Kinetic: React.FC<KineticProps> = ({
   const hideCaptions = captionsHiddenFrom !== undefined && frame >= S(captionsHiddenFrom);
 
   return (
-    <AbsoluteFill style={{backgroundColor: look.palette.paper}}>
+    <AbsoluteFill style={{background: cssGradient(look.palette.paper, 'strong')}}>
       <PaperStage palette={look.palette} background={look.background} />
       {beats.map((b, i) => (
         <Sequence key={i} from={S(b.start)} durationInFrames={S(b.end - b.start)}>
@@ -899,6 +898,7 @@ export const Kinetic: React.FC<KineticProps> = ({
           hidden={hideCaptions}
         />
       ) : null}
+      <GradientDefs />
     </AbsoluteFill>
   );
 };

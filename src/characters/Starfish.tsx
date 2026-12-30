@@ -1,5 +1,6 @@
 import React from 'react';
 import {theme} from '../theme';
+import {fillFor, type ShadeMode} from '../styles/gradient';
 
 /**
  * A flat, friendly 2D sea star (starfish), centre at (0,0), radius `r` px.
@@ -30,6 +31,8 @@ type StarfishProps = {
   worried?: boolean;
   /** If set, draw this text centred instead of the face. */
   label?: string;
+  /** Gradient shading by default; 'flat' restores solid colour. Named shading because shade is the spine colour. */
+  shading?: ShadeMode;
 };
 
 const Starfish: React.FC<StarfishProps> = ({
@@ -40,6 +43,7 @@ const Starfish: React.FC<StarfishProps> = ({
   blink,
   worried,
   label,
+  shading = 'gradient',
 }) => {
   const pts = (radius: number) =>
     Array.from({length: 10}, (_, i) => {
@@ -50,37 +54,37 @@ const Starfish: React.FC<StarfishProps> = ({
   const ink = outline ? STAR.ink : shade;
   return (
     <g>
-      <polygon points={pts(r)} fill={outline ? 'none' : fill} stroke={ink} strokeWidth={10} strokeLinejoin="round" />
+      <polygon points={pts(r)} fill={fillFor(outline ? 'none' : fill, {mode: shading})} stroke={fillFor(ink, {mode: shading})} strokeWidth={10} strokeLinejoin="round" />
       {Array.from({length: 5}).map((_, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
         return (
           <g key={i}>
             {[0.35, 0.55, 0.75].map((f, k) => (
-              <circle key={k} cx={Math.cos(a) * r * f} cy={Math.sin(a) * r * f} r={8} fill={shade} opacity={0.75} />
+              <circle key={k} cx={Math.cos(a) * r * f} cy={Math.sin(a) * r * f} r={8} fill={fillFor(shade, {mode: shading})} opacity={0.75} />
             ))}
           </g>
         );
       })}
-      <circle r={r * 0.34} fill={shade} opacity={0.5} />
+      <circle r={r * 0.34} fill={fillFor(shade, {mode: shading})} opacity={0.5} />
       {label ? (
-        <text x={0} y={r * 0.14} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={r * 0.34} fill={STAR.cream}>
+        <text x={0} y={r * 0.14} textAnchor="middle" fontFamily={theme.fonts.sans} fontWeight={900} fontSize={r * 0.34} fill={fillFor(STAR.cream, {mode: shading})}>
           {label}
         </text>
       ) : (
         <g>
           {[-1, 1].map((s) =>
             blink ? (
-              <path key={s} d={`M${s * r * 0.03} ${-r * 0.05} q${s * r * 0.1} ${r * 0.06} ${s * r * 0.2} 0`} fill="none" stroke={STAR.ink} strokeWidth={9} strokeLinecap="round" />
+              <path key={s} d={`M${s * r * 0.03} ${-r * 0.05} q${s * r * 0.1} ${r * 0.06} ${s * r * 0.2} 0`} fill="none" stroke={fillFor(STAR.ink, {mode: shading})} strokeWidth={9} strokeLinecap="round" />
             ) : (
               <g key={s} transform={`translate(${s * r * 0.13} ${-r * 0.04})`}>
-                <ellipse rx={r * 0.07} ry={worried ? r * 0.085 : r * 0.07} fill="#fff" stroke={STAR.ink} strokeWidth={7} />
-                <circle cy={r * 0.02} r={r * 0.03} fill={STAR.ink} />
+                <ellipse rx={r * 0.07} ry={worried ? r * 0.085 : r * 0.07} fill={fillFor('#fff', {mode: shading})} stroke={fillFor(STAR.ink, {mode: shading})} strokeWidth={7} />
+                <circle cy={r * 0.02} r={r * 0.03} fill={fillFor(STAR.ink, {mode: shading})} />
               </g>
             ),
           )}
           <path
             d={worried ? `M${-r * 0.09} ${r * 0.14} q${r * 0.09} ${-r * 0.07} ${r * 0.18} 0` : `M${-r * 0.09} ${r * 0.12} q${r * 0.09} ${r * 0.07} ${r * 0.18} 0`}
-            fill="none" stroke={STAR.ink} strokeWidth={9} strokeLinecap="round"
+            fill="none" stroke={fillFor(STAR.ink, {mode: shading})} strokeWidth={9} strokeLinecap="round"
           />
         </g>
       )}
