@@ -20,6 +20,7 @@
     "typecheck": "tsc --noEmit",
     "gallery": "node scripts/gallery.mjs",
     "check:assets": "node scripts/check-assets.mjs",
+    "check:paired": "node scripts/check-paired-colors.mjs",
     "check:renders": "node scripts/check-renders.mjs",
     "check:audio": "node scripts/check-audio.mjs",
     "check:motion": "node scripts/check-motion.mjs"

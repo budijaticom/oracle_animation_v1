@@ -1,5 +1,5 @@
 import React from 'react';
-import {fillFor, type ShadeMode} from '../styles/gradient';
+import {darken, fillFor, type ShadeMode} from '../styles/gradient';
 
 export const CAT = {fur: '#f08a35', dark: '#c4601c', belly: '#ffe2bd', line: '#2a1a12'};
 
@@ -43,8 +43,8 @@ export const TabbyCat: React.FC<Props> = ({part = 'whole', legs = 1, hindLegs = 
       ) : null}
       {part === 'whole' ? (
         <>
-          <Leg shade={shade} x={-120} angle={30 + spread(hindLegs)} length={len(hindLegs)} color={CAT.dark} />
-          <Leg shade={shade} x={120} angle={-30 - spread(hindLegs)} length={len(hindLegs)} color={CAT.dark} />
+          <Leg shade={shade} x={-120} angle={30 + spread(hindLegs)} length={len(hindLegs)} color={darken(CAT.fur, 'strong')} />
+          <Leg shade={shade} x={120} angle={-30 - spread(hindLegs)} length={len(hindLegs)} color={darken(CAT.fur, 'strong')} />
         </>
       ) : null}
       <Leg shade={shade} x={-75} angle={spread(legs)} length={len(legs)} color={CAT.fur} />

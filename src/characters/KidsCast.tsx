@@ -7,7 +7,7 @@
  */
 import React from 'react';
 import {Cup, HighChair, Plate, Spoon} from '../props/parenting';
-import {fillFor, SoftHighlight, type ShadeMode} from '../styles/gradient';
+import {darken, fillFor, SoftHighlight, type ShadeMode} from '../styles/gradient';
 
 export type KidsMood = 'neutral' | 'happy' | 'laugh' | 'cry' | 'sleepy' | 'surprised' | 'sad' | 'curious';
 export type KidsHair = 'boy' | 'girl' | 'tuft' | 'none';
@@ -32,6 +32,7 @@ type Common = {
   skin?: string;
   hairColor?: string;
   outfit?: string;
+  /** Pants, shorts or diaper colour. Both legs and the shorts derive from it; the back leg is a darker shade of the same hue. */
   bottom?: string;
   shoe?: string;
   /** Seconds. Drives walk, crawl, kicking, blinking and small reactions. */
@@ -60,8 +61,8 @@ const Hand: React.FC<{at: Pt; skin: string; r?: number; shade?: ShadeMode}> = ({
 
 const Shoe: React.FC<{at: Pt; colour: string; flip?: boolean; shade?: ShadeMode}> = ({at, colour, flip, shade = 'gradient'}) => (
   <g transform={`translate(${at[0]} ${at[1]}) scale(${flip ? -1 : 1} 1)`}>
-    <path d="M-38 0 q-4 -34 30 -38 l42 3 q34 4 34 22 q0 14 -22 15 l-70 3 q-15 0 -14 -5 Z" fill={fillFor(colour, {mode: shade})} {...line} />
-    <path d="M-40 3 h108" stroke={fillFor(INK, {mode: shade})} strokeWidth={11} strokeLinecap="round" />
+    <path d="M-40 14 q-6 -44 30 -50 l44 3 q36 4 36 26 q0 18 -24 20 l-72 3 q-16 0 -14 -2 Z" fill={fillFor(colour, {mode: shade})} {...line} />
+    <path d="M-42 18 h114" stroke={fillFor(INK, {mode: shade})} strokeWidth={11} strokeLinecap="round" />
   </g>
 );
 
@@ -288,11 +289,11 @@ export const Toddler: React.FC<ToddlerProps> = ({
       {pose === 'sit-highchair' || pose === 'push-plate' ? <g transform="translate(0 -270) scale(0.75)"><HighChair shade={shade} /></g> : null}
       {legs.map((points, i) => (
         <g key={i}>
-          <Limb shade={shade} points={points} colour={i ? bottom : '#2f6b73'} width={54} />
+          <Limb shade={shade} points={points} colour={i ? bottom : darken(bottom, 'soft')} width={54} />
           <Shoe shade={shade} at={[points[2][0], points[2][1] + (pose === 'sit-highchair' || pose === 'push-plate' ? 8 : 0)]} colour={shoe} flip={i === 0 && pose === 'sit-floor'} />
         </g>
       ))}
-      <Limb shade={shade} points={backArm} colour={outfit} width={46} />
+      <Limb shade={shade} points={backArm} colour={darken(outfit, 'soft')} width={46} />
       <Hand shade={shade} at={backArm[2]} skin={skin} />
       <path
         d={`M-104 ${hipY + 42} Q-122 ${shoulderY + 8} -58 ${shoulderY - 18} H58 Q122 ${shoulderY + 8} 104 ${hipY + 42} Q52 ${hipY + 76} 0 ${hipY + 58} Q-52 ${hipY + 76} -104 ${hipY + 42} Z`}
@@ -319,7 +320,7 @@ export const Toddler: React.FC<ToddlerProps> = ({
       <HeldProp hold={hold} at={propAt} shade={shade} />
       <Limb shade={shade} points={frontArm} colour={outfit} width={46} />
       <Hand shade={shade} at={frontArm[2]} skin={skin} />
-      {pose === 'hug' || hold === 'cup' || hold === 'toy' ? <><Limb shade={shade} points={backArm} colour={outfit} width={46} /><Hand shade={shade} at={backArm[2]} skin={skin} /></> : null}
+      {pose === 'hug' || hold === 'cup' || hold === 'toy' ? <><Limb shade={shade} points={backArm} colour={darken(outfit, 'soft')} width={46} /><Hand shade={shade} at={backArm[2]} skin={skin} /></> : null}
     </g>
   );
 };
@@ -374,10 +375,10 @@ export const Baby: React.FC<BabyProps> = ({
         {legs.map((points, i) => (
           <g key={i}>
             <Limb shade={shade} points={points} colour={skin} width={48} />
-            <ellipse cx={points[2][0] + 18} cy={points[2][1]} rx={42} ry={25} fill={fillFor(shoe, {mode: shade})} {...line} />
+            <ellipse cx={points[2][0] + 18} cy={points[2][1] - 6} rx={42} ry={25} fill={fillFor(shoe, {mode: shade})} {...line} />
           </g>
         ))}
-        <Limb shade={shade} points={backArm} colour={outfit} width={42} />
+        <Limb shade={shade} points={backArm} colour={darken(outfit, 'soft')} width={42} />
         <Hand shade={shade} at={backArm[2]} skin={skin} r={25} />
         <path
           d={`M-128 ${bodyY - 62} Q28 ${bodyY - 92} 126 ${bodyY - 28} Q164 ${bodyY + 42} 92 ${bodyY + 82} Q-42 ${bodyY + 96} -118 ${bodyY + 42} Q-158 ${bodyY - 18} -128 ${bodyY - 62} Z`}
@@ -429,10 +430,10 @@ export const Baby: React.FC<BabyProps> = ({
       {legs.map((points, i) => (
         <g key={i}>
           <Limb shade={shade} points={points} colour={skin} width={50} />
-          <ellipse cx={points[2][0] + (i ? 16 : -16)} cy={points[2][1]} rx={43} ry={26} fill={fillFor(shoe, {mode: shade})} {...line} />
+          <ellipse cx={points[2][0] + (i ? 16 : -16)} cy={points[2][1] - 6} rx={43} ry={26} fill={fillFor(shoe, {mode: shade})} {...line} />
         </g>
       ))}
-      <Limb shade={shade} points={backArm} colour={outfit} width={44} />
+      <Limb shade={shade} points={backArm} colour={darken(outfit, 'soft')} width={44} />
       <Hand shade={shade} at={backArm[2]} skin={skin} r={26} />
       <path
         d={`M-98 ${hipY + 38} Q-112 ${shoulderY + 4} -52 ${shoulderY - 16} H52 Q112 ${shoulderY + 4} 98 ${hipY + 38} Q48 ${hipY + 72} 0 ${hipY + 54} Q-48 ${hipY + 72} -98 ${hipY + 38} Z`}
@@ -518,11 +519,11 @@ export const Preschool: React.FC<PreschoolProps> = ({
       ) : null}
       {legs.map((points, i) => (
         <g key={i}>
-          <Limb shade={shade} points={points} colour={i ? bottom : '#b8432d'} width={58} />
+          <Limb shade={shade} points={points} colour={i ? bottom : darken(bottom, 'soft')} width={58} />
           <Shoe shade={shade} at={points[2]} colour={shoe} />
         </g>
       ))}
-      <Limb shade={shade} points={backArm} colour={outfit} width={48} />
+      <Limb shade={shade} points={backArm} colour={darken(outfit, 'soft')} width={48} />
       <Hand shade={shade} at={backArm[2]} skin={skin} r={28} />
       <g transform={`rotate(${lean} 0 ${hipY})`}>
         <path

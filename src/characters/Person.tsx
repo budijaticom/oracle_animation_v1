@@ -1,5 +1,5 @@
 import React from 'react';
-import {fillFor, type ShadeMode} from '../styles/gradient';
+import {darken, fillFor, type ShadeMode} from '../styles/gradient';
 
 export type Role = 'student' | 'teacher' | 'mother' | 'father' | 'scammer';
 export type Pose = 'stand' | 'walk' | 'sit' | 'point' | 'wave';
@@ -70,7 +70,7 @@ export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood 
   };
   const backArm = (
     <>
-      <Limb shade={shade} points={arm(-1)} colour={look.top} width={46} />
+      <Limb shade={shade} points={arm(-1)} colour={darken(look.top, 'soft')} width={46} />
       <circle cx={arm(-1)[2][0]} cy={arm(-1)[2][1]} r={30} fill={fillFor(look.skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} />
     </>
   );
@@ -91,8 +91,9 @@ export const Person: React.FC<Props> = ({role = 'student', pose = 'stand', mood 
       ) : null}
       {legs.map((points, i) => (
         <g key={i}>
-          <Limb shade={shade} points={points} colour={look.legs} width={52} />
-          <ellipse cx={points[2][0] + 22} cy={points[2][1] + 4} rx={52} ry={26} fill={fillFor('#f7f1e3', {mode: shade})} {...ink} />
+          {/* leg ends short of the ankle so the round cap stays inside the shoe */}
+          <Limb shade={shade} points={[points[0], points[1], [points[2][0], points[2][1] - 16]]} colour={i ? look.legs : darken(look.legs, 'soft')} width={52} />
+          <ellipse cx={points[2][0] + 22} cy={points[2][1] - 6} rx={54} ry={28} fill={fillFor('#f7f1e3', {mode: shade})} {...ink} />
         </g>
       ))}
       {pose === 'sit' ? null : backArm}

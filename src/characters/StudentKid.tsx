@@ -1,5 +1,5 @@
 import React from 'react';
-import {fillFor, type ShadeMode} from '../styles/gradient';
+import {darken, fillFor, type ShadeMode} from '../styles/gradient';
 
 export const STUDENT = {
   line: '#2a1a12',
@@ -68,7 +68,7 @@ const limbPath = (pts: Pt[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y
 /** One complete leg: shorts thigh, skin shin, sock, shoe with a sole on the ground line. */
 const Leg: React.FC<{hip: Pt; knee: Pt; ankle: Pt; back?: boolean; shade?: ShadeMode}> = ({hip, knee, ankle, back, shade = 'gradient'}) => {
   const ink = {stroke: fillFor(STUDENT.line, {mode: shade}), strokeWidth: 10, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
-  const pants = back ? STUDENT.pantsShade : STUDENT.pants;
+  const pants = back ? darken(STUDENT.pants, 'soft') : STUDENT.pants;
   const shoeX = ankle[0];
   const shoeY = ankle[1] + 18;
   return (
@@ -100,13 +100,13 @@ const Stool: React.FC<{shade?: ShadeMode}> = ({shade = 'gradient'}) => (
 
 /** Student, origin at the base of the neck. Default is the original head-and-shoulders bust, origin at the base of the neck, about 700 px tall. body="full" extends to shoes at about y = 650. */
 export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, wave, body = 'bust', pose = 'stand', t = 0, facing = 1, hold = 'none', shade = 'gradient'}) => {
-  const {line, skin, hair, shirt, shirtShade} = STUDENT;
+  const {line, skin, hair, shirt} = STUDENT;
   const ink = {stroke: fillFor(line, {mode: shade}), strokeWidth: 11, strokeLinejoin: 'round' as const};
   const [left, right, both] = BROW[mood];
-  const sleeve = (d: string) => (
+  const sleeve = (d: string, back = false) => (
     <>
       <path d={d} fill="none" stroke={fillFor(line, {mode: shade})} strokeWidth={86} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={fillFor(shirt, {mode: shade})} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={fillFor(back ? darken(shirt, 'soft') : shirt, {mode: shade})} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
   const full = body === 'full';
@@ -141,13 +141,13 @@ export const StudentKid: React.FC<Props> = ({mood = 'neutral', look = 0, blink, 
       {/* arms hang from the shoulders, behind the shirt; the right one lifts to wave */}
       {[-1, 1].map((side) =>
         side === 1 && wave !== undefined ? null : (
-          <g key={side}>{sleeve(`M${side * 125} 95 Q${side * 212} 130 ${side * 215} 287`)}<circle cx={side * 215} cy={300} r={38} fill={fillFor(skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} /></g>
+          <g key={side}>{sleeve(`M${side * 125} 95 Q${side * 212} 130 ${side * 215} 287`, side === -1)}<circle cx={side * 215} cy={300} r={38} fill={fillFor(skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} /></g>
         ),
       )}
       <path d={full ? "M-190 292 Q-190 20 -60 -5 L60 -5 Q190 20 190 292 Z" : "M-190 330 Q-190 20 -60 -5 L60 -5 Q190 20 190 330 Z"} fill={fillFor(shirt, {mode: shade})} {...ink} />
       {full ? <path d="M-132 258 h264 l-10 42 h-244 Z" fill={fillFor(STUDENT.pants, {mode: shade})} {...ink} /> : null}
       <rect x={-36} y={-55} width={72} height={80} rx={30} fill={fillFor(skin, {mode: shade, strength: 'soft', kind: 'radial'})} {...ink} />
-      <path d="M-70 -8 Q0 70 70 -8" fill="none" stroke={fillFor(shirtShade, {mode: shade})} strokeWidth={26} strokeLinecap="round" />
+      <path d="M-70 -8 Q0 70 70 -8" fill="none" stroke={fillFor(darken(shirt, 'soft'), {mode: shade})} strokeWidth={26} strokeLinecap="round" />
       {wave === undefined ? null : (
         <g>
           {sleeve('M140 105 L265 160')}

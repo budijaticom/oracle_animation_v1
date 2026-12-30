@@ -1,6 +1,6 @@
 import React from 'react';
 import {theme} from '../theme';
-import {fillFor, type ShadeMode} from '../styles/gradient';
+import {darken, fillFor, type ShadeMode} from '../styles/gradient';
 
 /**
  * A flat, friendly 2D sea star (starfish), centre at (0,0), radius `r` px.
@@ -21,7 +21,7 @@ type StarfishProps = {
   r?: number;
   /** Outer fill. Default coral. */
   fill?: string;
-  /** Darker shade for the arm spines / centre. Default darker coral. */
+  /** Darker shade for the arm spines / centre. Defaults to a darker shade of `fill`, same hue. */
   shade?: string;
   /** Draw the body as an outline only (no fill). */
   outline?: boolean;
@@ -38,7 +38,7 @@ type StarfishProps = {
 const Starfish: React.FC<StarfishProps> = ({
   r = 200,
   fill = '#ff5d5d',
-  shade = '#d94848',
+  shade,
   outline,
   blink,
   worried,
@@ -51,7 +51,7 @@ const Starfish: React.FC<StarfishProps> = ({
       const rr = i % 2 === 0 ? radius : radius * 0.46;
       return `${Math.cos(a) * rr},${Math.sin(a) * rr}`;
     }).join(' ');
-  const ink = outline ? STAR.ink : shade;
+  const ink = outline ? STAR.ink : (shade ?? darken(fill, 'soft'));
   return (
     <g>
       <polygon points={pts(r)} fill={fillFor(outline ? 'none' : fill, {mode: shading})} stroke={fillFor(ink, {mode: shading})} strokeWidth={10} strokeLinejoin="round" />

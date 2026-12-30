@@ -28,7 +28,7 @@ right folder, add it here, add it to the gallery, and look at the result.
 
 `Person` and full-body `StudentKid` bring their own stool when sitting. `StudentKid` full-body shoes land at about y = 650 from the neck-base origin, so place the origin about 650 px above the floor, scaled. In a scene, scale it to about 1.3 or more so it is the subject.
 
-Kids cast origin is the floor: place `Baby`, `Toddler`, and `Preschool` at y = `FLOOR`, then scale the group. Heights at scale 1 are about Baby sitting 430 px, Toddler standing 540 px, and Preschool standing 650 px. `Baby` pose `held` is the exception: its origin is below the dangling feet and it has no ground shadow by default, so place it at the parent chest height. Toddler `sit-highchair` and `push-plate`, and Baby `highchair`, include the `HighChair`; do not draw a second chair under them. The `KidsCast` gallery still shows the cast together in `DiningRoom`.
+Kids cast origin is the floor: place `Baby`, `Toddler`, and `Preschool` at y = `FLOOR`, then scale the group. Heights at scale 1 are about Baby sitting 430 px, Toddler standing 540 px, and Preschool standing 650 px. `Baby` pose `held` is the exception: its origin is below the dangling feet and it has no ground shadow by default, so place it at the parent chest height. Toddler `sit-highchair` and `push-plate`, and Baby `highchair`, include the `HighChair`; do not draw a second chair under them. The `KidsCast` gallery still shows the cast together in `DiningRoom`. The `bottom` prop drives the shorts or diaper and both pant legs; the back leg is a darker shade of the same hue, never a second hardcoded colour.
 
 ## Places (`src/backgrounds/`)
 

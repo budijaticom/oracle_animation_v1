@@ -46,13 +46,13 @@ export const KidsCastSample: React.FC = () => (
 
       {/* Toddler includes the high chair and pushes the plate away. */}
       <g transform={`translate(620 ${FLOOR}) scale(0.84)`}>
-        <Toddler pose="push-plate" mood="sad" t={0.4} />
+        <Toddler pose="push-plate" mood="sad" t={0.4} bottom="#e56b9f" />
       </g>
       <Label x={620} y={1458}>Toddler push plate</Label>
 
       {/* Preschool child reacts and points at the plate. */}
       <g transform={`translate(925 ${FLOOR}) scale(0.68)`}>
-        <Preschool pose="point" mood="surprised" facing={-1} t={0.4} />
+        <Preschool pose="point" mood="surprised" facing={-1} t={0.4} bottom="#3b5b8c" shoe="#e56b9f" />
       </g>
       <Label x={905} y={1458}>Preschool point</Label>
 

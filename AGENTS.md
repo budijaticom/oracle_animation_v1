@@ -171,6 +171,26 @@ topics. Kids cast origin is the floor, except held baby. High-chair poses
 include the chair. Check new poses in `out/gallery/Rigs.png` and the combined
 scene in `out/gallery/KidsCast.png` after `npm run gallery`.
 
+## Pants and paired colours (required)
+
+Both legs of a pair come from one colour. The `bottom` prop on `Baby`,
+`Toddler` and `Preschool` drives the shorts, diaper and both pant legs;
+`Person` legs come from the role look and `StudentKid` legs from
+`STUDENT.pants`. The back leg or back sleeve may be darker for depth, but
+only as `darken(colour, 'soft')` from `src/styles/gradient.tsx`, the same
+hue derived from the same base colour. Never hardcode a second hex for the
+back leg, back arm or spine shade: when a scene changes `bottom`, a
+hardcoded back leg keeps the old colour and the character ends up in
+mismatched pants (blue shorts, one red leg, one blue leg). The same rule
+covers skin legs below shorts, socks and shoes: one colour per pair, both
+sides. Leg ends must stay inside the shoe, with the sole on the floor
+origin when standing, so no round limb cap peeks out below the shoe.
+
+Check it in the gallery: the `Rigs` rows and the `KidsCast` sample use
+non-default `bottom` colours (pink Toddler, blue Preschool) on purpose, so
+a mismatched leg is visible at once. `npm run check:paired` greps the
+characters for the hardcoded back-limb pattern and fails if it returns.
+
 ## Motion by default (required)
 
 A video is not a static diagram with captions. Motion is the default system,

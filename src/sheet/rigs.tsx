@@ -40,7 +40,7 @@ const ROWS: Row[] = [
   ]},
 
   {name: 'Toddler', scale: 0.52, y: 350, poses: [
-    ['stand', <Toddler />], ['waddle', <Toddler pose="waddle" t={0.24} />], ['sit floor', <Toddler pose="sit-floor" mood="curious" />],
+    ['stand pink pants', <Toddler bottom="#e56b9f" shoe="#3b5b8c" />], ['waddle blue pants', <Toddler pose="waddle" t={0.24} bottom="#3b5b8c" />], ['sit floor', <Toddler pose="sit-floor" mood="curious" />],
     ['highchair', <Toddler pose="sit-highchair" mood="cry" hair="boy" outfit="#8fc3e8" />], ['reach', <Toddler pose="reach" mood="surprised" />], ['push plate', <Toddler pose="push-plate" mood="sad" />],
   ]},
   {name: 'Toddler', scale: 0.52, y: 350, poses: [
@@ -49,15 +49,15 @@ const ROWS: Row[] = [
   ]},
   {name: 'Baby', scale: 0.52, y: 350, poses: [
     ['lie', <Baby pose="lie" t={0.24} />], ['tummy', <Baby pose="tummy" mood="curious" />], ['crawl', <Baby pose="crawl" t={0.24} />],
-    ['sit', <Baby pose="sit" />], ['held', <Baby pose="held" pacifier t={0.24} />], ['highchair', <Baby pose="highchair" mood="laugh" outfit="#f4a7b9" />],
+    ['sit pink bottom', <Baby pose="sit" bottom="#f4a7b9" />], ['held', <Baby pose="held" pacifier t={0.24} />], ['highchair', <Baby pose="highchair" mood="laugh" outfit="#f4a7b9" />],
   ]},
   {name: 'Baby', scale: 0.52, y: 350, poses: [
     ['reach', <Baby pose="reach" mood="surprised" />], ['cry', <Baby pose="sit" mood="cry" />], ['sleep', <Baby pose="lie" mood="sleepy" pacifier />],
     ['smile boy', <Baby pose="sit" hair="boy" outfit="#7fb069" />], ['girl', <Baby pose="sit" hair="girl" outfit="#f4a7b9" />], ['no pacifier', <Baby pose="held" mood="curious" />],
   ]},
   {name: 'Preschool', scale: 0.46, y: 360, poses: [
-    ['stand', <Preschool />], ['walk', <Preschool pose="walk" t={0.24} />], ['run', <Preschool pose="run" mood="laugh" t={0.24} />],
-    ['sit', <Preschool pose="sit" mood="curious" />], ['point', <Preschool pose="point" mood="surprised" />], ['turn', <Preschool pose="turn" mood="sad" />],
+    ['stand blue pants', <Preschool bottom="#3b5b8c" shoe="#e56b9f" />], ['walk green pants', <Preschool pose="walk" t={0.24} bottom="#4e7d3a" />], ['run', <Preschool pose="run" mood="laugh" t={0.24} />],
+    ['sit', <Preschool pose="sit" mood="curious" />], ['point purple pants', <Preschool pose="point" mood="surprised" bottom="#7a4e9e" />], ['turn', <Preschool pose="turn" mood="sad" />],
   ]},
   {name: 'Preschool', scale: 0.46, y: 360, poses: [
     ['hold book', <Preschool hold="book" hair="girl" outfit="#f4a7b9" />], ['hold toy', <Preschool hold="toy" />], ['cry', <Preschool mood="cry" />],
@@ -73,7 +73,7 @@ const ROWS: Row[] = [
   ]},
   {name: 'Starfish', scale: 0.65, y: 180, poses: [
     ['open', <Starfish />], ['blink', <Starfish blink />], ['worried', <Starfish worried />],
-    ['worried, blink', <Starfish worried blink />], ['r 110', <Starfish r={110} />], ['outline', <Starfish outline fill="none" />],
+    ['worried, blink', <Starfish worried blink />], ['teal fill r 110', <Starfish r={110} fill="#2e8b7d" />], ['outline', <Starfish outline fill="none" />],
   ]},
   {name: 'Person', scale: 0.42, y: 340, poses: [
     ['sit', <Person pose="sit" />], ['walk a', <Person pose="walk" t={0.22} />], ['walk b', <Person pose="walk" t={0.67} />],
